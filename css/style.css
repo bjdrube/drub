@@ -767,3 +767,26 @@
     text-shadow: 0 1px 8px rgba(0,0,0,.7);
   }
 }
+
+
+/* DRUB — contactknop rechtsboven, direct links van het menu */
+.drub-top-contact{
+  position:fixed;z-index:41;top:25px;right:calc(5.2% + 112px);
+  display:inline-flex;align-items:center;gap:10px;padding:13px 15px;
+  color:#f8f7f3;border:1px solid rgba(255,255,255,.42);
+  background:rgba(23,24,22,.24);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);font-family:var(--sans);
+  font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .25s,border-color .25s,color .25s;
+}
+.drub-top-contact span{color:#d0a98d;font-size:15px;transition:transform .25s}
+.drub-top-contact:hover{background:rgba(208,169,141,.16);border-color:#d0a98d}
+.drub-top-contact:hover span{transform:translate(2px,-2px)}
+.drub-top-contact:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
+@media(max-width:650px){
+  .drub-top-contact{top:17px;right:calc(7% + 100px);padding:11px 10px;gap:7px;font-size:8px;white-space:nowrap}
+}
+@media(max-width:360px){
+  .drub-top-contact{right:calc(7% + 91px);padding:10px 7px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.drub-top-contact,.drub-top-contact span{transition:none}}
