@@ -438,3 +438,24 @@
     text-shadow:0 2px 12px rgba(0,0,0,.42);
   }
 }
+
+/* DRUB — transparante hero-titel met extra contrast en leesbaarheid */
+.showreel-hero .hero h1,
+.showreel-hero .hero h1 em{
+  color:transparent!important;
+  background:none!important;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:1.45px rgba(255,255,255,.96);
+  text-shadow:0 2px 3px rgba(0,0,0,.62),0 0 18px rgba(0,0,0,.32);
+  filter:none;
+}
+.showreel-hero .hero h1 em{
+  -webkit-text-stroke:1.35px rgba(255,255,255,.92);
+}
+.showreel-hero .hero-shade{
+  background:
+    linear-gradient(90deg,rgba(17,18,16,.72),rgba(17,18,16,.34) 54%,rgba(17,18,16,.12)),
+    linear-gradient(0deg,rgba(17,18,16,.48),transparent 46%);
+}
