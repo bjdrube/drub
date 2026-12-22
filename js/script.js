@@ -82,3 +82,37 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   carousel.querySelector(".carousel-next").addEventListener("click", () => showImage(current + 1));
   showImage(0);
 });
+
+
+// Typewriter in de afsluitende contactsectie; start zodra deze in beeld komt.
+const typewriter = document.querySelector(".typewriter-text");
+const contactSection = document.querySelector(".showreel-end");
+if (typewriter && contactSection) {
+  const fullText = typewriter.dataset.text || "";
+  const typeText = () => {
+    if (reduceMotion) {
+      typewriter.textContent = fullText;
+      return;
+    }
+    let position = 0;
+    const typeNext = () => {
+      if (position < fullText.length) {
+        typewriter.textContent += fullText.charAt(position);
+        position += 1;
+        window.setTimeout(typeNext, fullText.charAt(position - 1) === " " ? 105 : 58);
+      }
+    };
+    typeNext();
+  };
+  if ("IntersectionObserver" in window) {
+    const typingObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        typeText();
+        observer.disconnect();
+      }
+    }, { threshold: 0.45 });
+    typingObserver.observe(contactSection);
+  } else {
+    typeText();
+  }
+}
