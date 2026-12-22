@@ -2,6 +2,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 // Scrolltour: activeer elk project zodra het de centrale kijkzone binnenkomt.
 const showreelProjects = document.querySelectorAll(".showreel-project");
+const portfolioIntro = document.querySelector(".portfolio-intro");
 const progressFill = document.querySelector(".showreel-progress span");
 if ("IntersectionObserver" in window) {
   const projectObserver = new IntersectionObserver((entries) => {
@@ -11,8 +12,10 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.32, rootMargin: "-10% 0px -10% 0px" });
   showreelProjects.forEach((project) => projectObserver.observe(project));
+  if (portfolioIntro) projectObserver.observe(portfolioIntro);
 } else {
   showreelProjects.forEach((project) => project.classList.add("is-active"));
+  if (portfolioIntro) portfolioIntro.classList.add("is-active");
 }
 
 // Cinematische scrollbeweging: de projectcompositie reageert subtiel op de positie in beeld.
@@ -21,6 +24,12 @@ const updateTourMotion = () => {
   tourFrame = 0;
   const viewportCenter = window.innerHeight / 2;
   const travel = window.innerHeight * 0.92;
+  if (portfolioIntro) {
+    const introRect = portfolioIntro.getBoundingClientRect();
+    const introCenter = introRect.top + introRect.height / 2;
+    const introDistance = Math.min(1, Math.abs(introCenter - viewportCenter) / travel);
+    portfolioIntro.style.setProperty("--intro-progress", (1 - introDistance).toFixed(3));
+  }
   showreelProjects.forEach((project) => {
     const rect = project.getBoundingClientRect();
     const projectCenter = rect.top + rect.height / 2;
