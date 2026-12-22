@@ -530,3 +530,22 @@
 .tiktok-icon{fill:none;stroke:#d0a98d;stroke-width:1.7}
 .social-links a:hover .social-icon{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){.social-icon{transition:none}}
+
+
+/* DRUB — subtiele contactknop in de homepage-hero */
+.showreel-hero .hero-actions{display:flex;align-items:center;gap:26px}
+.showreel-hero .hero-contact-link{
+  display:inline-flex;align-items:center;gap:13px;padding:12px 16px;
+  border:1px solid rgba(255,255,255,.42);color:#f8f7f3;
+  font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(20,21,19,.12);transition:background .25s,border-color .25s,color .25s;
+}
+.showreel-hero .hero-contact-link span{color:#d0a98d;font-size:15px;transition:transform .25s}
+.showreel-hero .hero-contact-link:hover{background:rgba(208,169,141,.16);border-color:#d0a98d}
+.showreel-hero .hero-contact-link:hover span{transform:translate(2px,-2px)}
+.showreel-hero .hero-contact-link:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
+@media(max-width:650px){
+  .showreel-hero .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .showreel-hero .hero-contact-link{padding:10px 12px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.showreel-hero .hero-contact-link,.showreel-hero .hero-contact-link span{transition:none}}
