@@ -22,21 +22,21 @@ if (menuButton && navigation) {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealTargets = document.querySelectorAll(
-  ".section-meta, .intro-grid, .project, .statement, .service-list article, .about-copy, .contact-main"
+  ".section-meta, .intro-grid, .work-title, .statement, .services-layout, .service-list article, .about-image, .about-copy, .contact-heading, .project-form"
 );
+document.querySelectorAll(".service-list article").forEach((item, index) => {
+  item.style.setProperty("--reveal-delay", (index * 90) + "ms");
+});
 
 if (reduceMotion || !("IntersectionObserver" in window)) {
   revealTargets.forEach((element) => element.classList.add("is-visible"));
 } else {
   revealTargets.forEach((element) => element.classList.add("reveal"));
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        currentObserver.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) entry.target.classList.add("is-visible");
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
 
   revealTargets.forEach((element) => observer.observe(element));
 }
