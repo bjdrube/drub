@@ -404,3 +404,13 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
 @media(max-width:650px){
   .project-content,.project-two .project-content,.project-four .project-content{border-bottom-color:rgba(208,169,141,.24)}
 }
+
+
+/* DRUB — uitsluitend scheidingslijnen tussen projectslides */
+.project-topline{border-bottom:0!important}
+.project-content,.project-two .project-content,.project-four .project-content{border-left:0!important;border-right:0!important}
+.project-bottomline{border-top:0!important}
+.showreel-project:not(.project-four) .project-bottomline{border-top:1px solid rgba(255,255,255,.18)!important}
+@media(max-width:650px){
+  .project-content,.project-two .project-content,.project-four .project-content{border:0!important}
+}
