@@ -1,6 +1,6 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Markeer het project dat in beeld komt voor de rustige beeldanimatie.
+// Scrolltour: activeer elk project zodra het de centrale kijkzone binnenkomt.
 const showreelProjects = document.querySelectorAll(".showreel-project");
 const progressFill = document.querySelector(".showreel-progress span");
 if ("IntersectionObserver" in window) {
@@ -9,11 +9,13 @@ if ("IntersectionObserver" in window) {
       if (entry.isIntersecting) entry.target.classList.add("is-active");
       else entry.target.classList.remove("is-active");
     });
-  }, { threshold: 0.55 });
+  }, { threshold: 0.32, rootMargin: "-10% 0px -10% 0px" });
   showreelProjects.forEach((project) => projectObserver.observe(project));
+} else {
+  showreelProjects.forEach((project) => project.classList.add("is-active"));
 }
 
-// Dunne voortgangsindicator langs de rechterrand.
+// Verticale voortgangsindicator volgt de volledige route door de showreel.
 if (progressFill) {
   const updateProgress = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -30,7 +32,6 @@ if (reduceMotion) {
   const video = document.querySelector(".hero-video");
   if (video) video.pause();
 }
-
 
 // Losse fotocarrousel per project; pijlen veranderen alleen de foto's van dat project.
 document.querySelectorAll("[data-carousel]").forEach((carousel) => {
