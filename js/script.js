@@ -40,3 +40,20 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 
   revealTargets.forEach((element) => observer.observe(element));
 }
+
+
+// Eenvoudige intake: zet de ingevulde antwoorden klaar in het e-mailprogramma van de bezoeker.
+const projectForm = document.getElementById("project-form");
+if (projectForm) {
+  projectForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!projectForm.reportValidity()) return;
+    const data = new FormData(projectForm);
+    const labels = { name: "Naam", email: "E-mailadres", company: "Bedrijf of merk", project: "Type fotografie", timing: "Planning", budget: "Budgetindicatie", details: "Toelichting" };
+    const body = Array.from(data.entries()).filter(([, value]) => String(value).trim()).map(([key, value]) => labels[key] + ":\n" + value).join("\n\n");
+    const subject = "Projectaanvraag DRUB — " + data.get("name");
+    const mailto = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById("form-feedback").textContent = "Je e-mailprogramma wordt geopend met je projectaanvraag. Vul het e-mailadres van DRUB in en verstuur je bericht.";
+    window.location.href = mailto;
+  });
+}
