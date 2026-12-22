@@ -147,3 +147,28 @@ document.querySelectorAll(".showreel-hero .hero h1").forEach((heading) => {
     heading.classList.remove("is-pressed");
   });
 });
+
+
+// Mobiele fotogalerijen: swipe naar links/rechts wisselt de foto.
+document.querySelectorAll("[data-carousel] .project-carousel-stage").forEach((stage) => {
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+    startX = event.clientX;
+    startY = event.clientY;
+    tracking = true;
+  }, { passive: true });
+  stage.addEventListener("pointerup", (event) => {
+    if (!tracking || event.pointerType !== "touch") return;
+    tracking = false;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    const carousel = stage.closest("[data-carousel]");
+    const control = carousel && carousel.querySelector(dx < 0 ? ".carousel-next" : ".carousel-prev");
+    if (control) control.click();
+  }, { passive: true });
+  stage.addEventListener("pointercancel", () => { tracking = false; }, { passive: true });
+});
