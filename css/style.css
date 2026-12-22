@@ -66,3 +66,40 @@
 @media(prefers-reduced-motion:reduce){.portfolio-scroll{height:auto}.portfolio-sticky{height:auto;position:relative;overflow:visible}.portfolio-track{height:auto;display:block;transform:none!important}.portfolio-slide{width:100%;height:auto;min-height:0;padding:40px 7%;display:grid;grid-template-columns:1fr;gap:20px}.slide-gallery{height:360px}.portfolio-controls{display:none}}
 
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+
+/* Zachte, doorlopende sectie-overgangen */
+:root{scroll-behavior:smooth}
+.reveal{
+  opacity:0;
+  filter:blur(7px);
+  transform:translate3d(0,34px,0);
+  transition:
+    opacity 1s cubic-bezier(.22,.61,.36,1),
+    transform 1.15s cubic-bezier(.22,.61,.36,1),
+    filter 1.05s cubic-bezier(.22,.61,.36,1);
+  will-change:opacity,transform,filter;
+}
+.reveal.is-visible{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+.section-meta.reveal{transform:translate3d(0,16px,0);transition-delay:.04s}
+.intro-grid.reveal,.work-title.reveal,.services-layout.reveal,.contact-main.reveal{transition-delay:.12s}
+.about-image.reveal{transform:translate3d(0,24px,0) scale(.985);transition:opacity 1.1s ease,transform 1.25s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+.about-image.reveal.is-visible{transform:translate3d(0,0,0) scale(1)}
+.service-list article.reveal{transition-delay:var(--reveal-delay,0ms)}
+.statement.reveal{transform:translate3d(0,25px,0) scale(.99)}
+.statement.reveal.is-visible{transform:translate3d(0,0,0) scale(1)}
+.hero-content>*{animation:hero-copy-in 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-content .eyebrow{animation-delay:.15s}
+.hero-content h1{animation-delay:.28s}
+.hero-content .hero-bottom{animation-delay:.43s}
+@keyframes hero-copy-in{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:650px){
+  .reveal{transform:translate3d(0,24px,0);filter:blur(4px);transition-duration:.8s,.9s,.8s}
+  .about-image.reveal{transform:translate3d(0,18px,0) scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal.is-visible,.about-image.reveal,.about-image.reveal.is-visible,.statement.reveal,.statement.reveal.is-visible{
+    opacity:1;filter:none;transform:none;transition:none;animation:none
+  }
+  .hero-content>*{animation:none}
+}
