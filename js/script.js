@@ -86,3 +86,21 @@ if (portfolioScroll && !reduceMotion) {
   window.addEventListener("resize", requestPortfolioUpdate);
   updatePortfolio();
 }
+
+
+// Laat complete secties rustig in beeld komen, aanvullend op de animaties
+// van de afzonderlijke onderdelen.
+const flowSections = document.querySelectorAll("main > section:not(.hero)");
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  flowSections.forEach((section) => section.classList.add("section-flow-visible"));
+} else {
+  const flowObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("section-flow-visible");
+        flowObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.02, rootMargin: "0px 0px -5% 0px" });
+  flowSections.forEach((section) => flowObserver.observe(section));
+}
