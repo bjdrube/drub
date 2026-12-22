@@ -383,3 +383,25 @@
   .portfolio-orbit{width:85vw}
   .portfolio-orbit-two{width:65vw}
 }
+
+
+/* DRUB — directe navigatie naar het volgende project */
+.project-next-link{
+  position:absolute;z-index:3;right:10.4%;bottom:82px;
+  display:inline-flex;align-items:center;gap:22px;
+  padding:12px 0;color:#f8f7f3;
+  font-size:9px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  border-bottom:1px solid rgba(208,169,141,.55);
+  transition:color .25s,border-color .25s,transform .25s;
+}
+.project-next-link b{display:flex;align-items:center;gap:12px;color:#d0a98d;font-size:12px;font-weight:500;letter-spacing:.08em}
+.project-next-link i{font-style:normal;font-size:17px;font-weight:300;transition:transform .25s}
+.project-next-link:hover{color:#d0a98d;border-color:#d0a98d;transform:translateY(-2px)}
+.project-next-link:hover i{transform:translateY(4px)}
+.project-next-link:focus-visible{outline:2px solid #d0a98d;outline-offset:5px}
+@media(max-width:650px){
+  .project-next-link{right:7%;bottom:60px;gap:14px;font-size:8px;padding:9px 0}
+  .project-next-link b{font-size:10px}
+  .project-next-link i{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.project-next-link,.project-next-link i{transition:none}}
