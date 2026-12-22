@@ -394,3 +394,13 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
     border-bottom:1px solid rgba(208,169,141,.62);
   }
 }
+
+
+/* DRUB — subtielere scheidingslijnen */
+.project-topline{border-bottom-color:rgba(255,255,255,.14)}
+.project-bottomline{border-top-color:rgba(255,255,255,.14)}
+.project-content{border-right-color:rgba(208,169,141,.26)}
+.project-two .project-content,.project-four .project-content{border-left-color:rgba(208,169,141,.26)}
+@media(max-width:650px){
+  .project-content,.project-two .project-content,.project-four .project-content{border-bottom-color:rgba(208,169,141,.24)}
+}
