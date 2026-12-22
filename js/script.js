@@ -149,6 +149,57 @@ document.querySelectorAll(".showreel-hero .hero h1").forEach((heading) => {
 });
 
 
+// Vergroot projectfoto's in een toegankelijke fullscreen lightbox.
+const lightbox = document.createElement("div");
+lightbox.className = "drub-lightbox";
+lightbox.setAttribute("role", "dialog");
+lightbox.setAttribute("aria-modal", "true");
+lightbox.setAttribute("aria-label", "Vergrote projectfoto");
+lightbox.setAttribute("aria-hidden", "true");
+lightbox.innerHTML = '<button class="drub-lightbox-close" type="button" aria-label="Foto sluiten">×</button><img class="drub-lightbox-image" alt=""><p class="drub-lightbox-caption"></p>';
+document.body.appendChild(lightbox);
+const lightboxImage = lightbox.querySelector(".drub-lightbox-image");
+const lightboxCaption = lightbox.querySelector(".drub-lightbox-caption");
+const lightboxClose = lightbox.querySelector(".drub-lightbox-close");
+let lastFocusedImage = null;
+const closeLightbox = () => {
+  if (!lightbox.classList.contains("is-open")) return;
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lightbox-open");
+  if (lastFocusedImage) lastFocusedImage.focus?.();
+};
+const openLightbox = (image) => {
+  lastFocusedImage = image;
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt || "Vergrote projectfoto";
+  lightboxCaption.textContent = image.alt || "";
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lightbox-open");
+  lightboxClose.focus();
+};
+document.querySelectorAll(".project-carousel-image").forEach((image) => {
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.setAttribute("aria-label", (image.alt || "Projectfoto") + " — vergroten");
+  image.addEventListener("click", () => openLightbox(image));
+  image.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(image);
+    }
+  });
+});
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("is-open")) return;
+  if (event.key === "Escape") closeLightbox();
+});
+
 // Mobiele fotogalerijen: swipe naar links/rechts wisselt de foto.
 document.querySelectorAll("[data-carousel] .project-carousel-stage").forEach((stage) => {
   let startX = 0;
