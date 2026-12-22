@@ -549,3 +549,14 @@
   .showreel-hero .hero-contact-link{padding:10px 12px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.showreel-hero .hero-contact-link,.showreel-hero .hero-contact-link span{transition:none}}
+
+
+/* DRUB — compacte, originele social media-logo's */
+.social-platform{gap:8px}
+.social-icon{
+  display:block;width:13px;height:13px;flex:0 0 13px;
+  opacity:.68;transition:opacity .25s,transform .25s;
+}
+.instagram-icon,.tiktok-icon{fill:currentColor;stroke:none}
+.social-links a:hover .social-icon{opacity:1;transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.social-icon{transition:none}}
