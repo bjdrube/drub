@@ -30,3 +30,24 @@ if (reduceMotion) {
   const video = document.querySelector(".hero-video");
   if (video) video.pause();
 }
+
+
+// Losse fotocarrousel per project; pijlen veranderen alleen de foto's van dat project.
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const images = Array.from(carousel.querySelectorAll(".project-carousel-image"));
+  const currentLabel = carousel.querySelector(".carousel-current");
+  let current = 0;
+  const showImage = (next) => {
+    current = (next + images.length) % images.length;
+    images.forEach((image, index) => {
+      const active = index === current;
+      image.hidden = !active;
+      image.classList.toggle("is-current", active);
+      image.setAttribute("aria-hidden", String(!active));
+    });
+    currentLabel.textContent = String(current + 1).padStart(2, "0");
+  };
+  carousel.querySelector(".carousel-prev").addEventListener("click", () => showImage(current - 1));
+  carousel.querySelector(".carousel-next").addEventListener("click", () => showImage(current + 1));
+  showImage(0);
+});
