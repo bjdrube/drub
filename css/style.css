@@ -341,3 +341,45 @@
 @media(prefers-reduced-motion:reduce){
   .typewriter-cursor{animation:none;visibility:hidden}
 }
+
+
+/* DRUB — compactere overgang van introductie naar uitgelichte projecten */
+.portfolio-intro{
+  height:48svh;
+  min-height:390px;
+  padding:76px 10.4% 66px;
+  background:#1a1b19;
+  scroll-snap-stop:normal;
+}
+.portfolio-intro::before{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(168,121,92,.12),transparent 38%),
+    linear-gradient(180deg,rgba(255,255,255,.012),transparent 65%,rgba(0,0,0,.12));
+}
+.portfolio-intro-top{top:25px}
+.portfolio-intro-bottom{bottom:20px}
+.portfolio-intro-center{transform:translateY(calc((1 - var(--intro-progress))*10px))}
+.portfolio-overline{margin-bottom:17px}
+.portfolio-intro h2{
+  font-size:clamp(58px,8.2vw,112px);
+  line-height:.9;
+  letter-spacing:-.09em;
+}
+.portfolio-intro-copy{margin-top:20px;font-size:10px}
+.portfolio-orbit{width:min(48vw,620px);opacity:.62}
+.portfolio-orbit-two{width:min(34vw,440px)}
+.portfolio-vertical-word{opacity:.65}
+@media(max-width:650px){
+  .portfolio-intro{
+    height:43svh;
+    min-height:330px;
+    padding:76px 7% 58px;
+  }
+  .portfolio-intro-top{top:23px}
+  .portfolio-intro-bottom{bottom:15px}
+  .portfolio-intro h2{font-size:clamp(48px,11vw,76px);line-height:.96}
+  .portfolio-overline{margin-bottom:14px;font-size:7px}
+  .portfolio-intro-copy{margin-top:15px;font-size:9px}
+  .portfolio-orbit{width:85vw}
+  .portfolio-orbit-two{width:65vw}
+}
