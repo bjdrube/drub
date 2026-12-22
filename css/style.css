@@ -459,3 +459,23 @@
     linear-gradient(90deg,rgba(17,18,16,.72),rgba(17,18,16,.34) 54%,rgba(17,18,16,.12)),
     linear-gradient(0deg,rgba(17,18,16,.48),transparent 46%);
 }
+
+/* DRUB — subtiele aandachtspuls voor 'Ontdek de projecten' */
+.showreel-hero .round-link span{
+  animation:discover-pulse 2.2s ease-in-out infinite;
+}
+.showreel-hero .round-link b{
+  animation:discover-arrow-pulse 2.2s ease-in-out infinite;
+}
+@keyframes discover-pulse{
+  0%,100%{opacity:.72;text-shadow:0 0 0 rgba(255,255,255,0)}
+  50%{opacity:1;text-shadow:0 0 12px rgba(255,255,255,.48)}
+}
+@keyframes discover-arrow-pulse{
+  0%,100%{border-color:rgba(255,255,255,.42);box-shadow:0 0 0 rgba(208,169,141,0);transform:translateY(0)}
+  50%{border-color:rgba(208,169,141,.95);box-shadow:0 0 18px rgba(208,169,141,.28);transform:translateY(3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .showreel-hero .round-link span,
+  .showreel-hero .round-link b{animation:none}
+}
