@@ -433,3 +433,38 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
     padding-bottom:17px;
   }
 }
+
+
+/* DRUB — accentlijn circa 1 cm verder onder de projecttekst */
+.project-content,
+.project-two .project-content,
+.project-four .project-content{
+  position:relative;
+  border-bottom:0!important;
+}
+.project-content::after,
+.project-two .project-content::after,
+.project-four .project-content::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:clamp(24px,3vw,48px);
+  bottom:-38px;
+  height:1px;
+  background:rgba(208,169,141,.38);
+  pointer-events:none;
+}
+.project-two .project-content::after,
+.project-four .project-content::after{
+  left:clamp(24px,3vw,48px);
+  right:0;
+}
+@media(max-width:650px){
+  .project-content::after,
+  .project-two .project-content::after,
+  .project-four .project-content::after{
+    left:0;
+    right:0;
+    bottom:-30px;
+  }
+}
