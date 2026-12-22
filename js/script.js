@@ -95,11 +95,25 @@ if (typewriter && contactSection) {
       return;
     }
     let position = 0;
+    let deleting = false;
     const typeNext = () => {
-      if (position < fullText.length) {
-        typewriter.textContent += fullText.charAt(position);
-        position += 1;
-        window.setTimeout(typeNext, fullText.charAt(position - 1) === " " ? 105 : 58);
+      if (!deleting) {
+        if (position < fullText.length) {
+          typewriter.textContent = fullText.slice(0, position + 1);
+          const delay = fullText.charAt(position) === " " ? 105 : 58;
+          position += 1;
+          window.setTimeout(typeNext, delay);
+        } else {
+          deleting = true;
+          window.setTimeout(typeNext, 1800);
+        }
+      } else if (position > 0) {
+        position -= 1;
+        typewriter.textContent = fullText.slice(0, position);
+        window.setTimeout(typeNext, 32);
+      } else {
+        deleting = false;
+        window.setTimeout(typeNext, 450);
       }
     };
     typeNext();
