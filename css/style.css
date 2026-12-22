@@ -479,3 +479,45 @@
   .showreel-hero .round-link span,
   .showreel-hero .round-link b{animation:none}
 }
+
+
+/* DRUB — social media na de geselecteerde projecten */
+.social-section{
+  min-height:72svh;position:relative;display:flex;align-items:center;
+  padding:110px 10.4% 100px;overflow:hidden;color:#f8f7f3;background:#20211e;
+  scroll-snap-align:start;scroll-snap-stop:normal;
+}
+.social-section::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 82% 45%,rgba(168,121,92,.16),transparent 42%),
+    linear-gradient(120deg,rgba(255,255,255,.025),transparent 55%);
+}
+.social-inner{position:relative;width:100%;max-width:1440px;margin:0 auto}
+.social-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 42px;color:#c5bdb3;font-size:8px;letter-spacing:.22em;text-transform:uppercase}
+.social-eyebrow span{width:26px;height:1px;background:#d0a98d}
+.social-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:65px}
+.social-heading h2{margin:0;font:500 clamp(65px,8.5vw,116px)/.86 var(--display);letter-spacing:-.09em}
+.social-heading h2 em{font-family:var(--serif);font-weight:400;color:#d0a98d}
+.social-heading>p{max-width:290px;margin:0 0 5px;color:#c5c2ba;font-size:12px;line-height:1.9}
+.social-links{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.2)}
+.social-links a{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:25px 24px 25px 0;border-bottom:1px solid rgba(255,255,255,.2);transition:padding .3s,color .3s}
+.social-links a+a{padding-left:28px;border-left:1px solid rgba(255,255,255,.2)}
+.social-platform{grid-column:1/-1;color:#b8afa5;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.social-links strong{font-size:clamp(19px,2.4vw,28px);font-weight:500;letter-spacing:-.045em}
+.social-links b{font-size:20px;font-weight:300;color:#d0a98d;transition:transform .3s}
+.social-links a:hover{padding-top:31px;padding-bottom:19px;color:#d0a98d}
+.social-links a:hover b{transform:translate(4px,-4px)}
+.social-links a:focus-visible{outline:2px solid #d0a98d;outline-offset:5px}
+.social-signature{display:block;margin-top:38px;color:rgba(255,255,255,.38);font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+@media(max-width:650px){
+  .social-section{min-height:75svh;padding:95px 7% 85px}
+  .social-eyebrow{margin-bottom:32px}
+  .social-heading{display:block;margin-bottom:45px}
+  .social-heading h2{font-size:clamp(62px,15vw,90px)}
+  .social-heading>p{margin-top:24px;font-size:11px}
+  .social-links{grid-template-columns:1fr}
+  .social-links a,.social-links a+a{padding:20px 0;border-left:0}
+  .social-links a:hover{padding-top:24px;padding-bottom:16px}
+  .social-signature{margin-top:30px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.social-links a,.social-links b{transition:none}}
