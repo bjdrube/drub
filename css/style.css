@@ -468,3 +468,58 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
     bottom:-30px;
   }
 }
+
+
+/* DRUB — scheidingslijnen vervangen door zachte, gelaagde overgangen */
+.showreel-project,
+.showreel-project.project-two,
+.showreel-project.project-three,
+.showreel-project.project-four{
+  border:0!important;
+  background-color:#1a1b19;
+  background-image:
+    radial-gradient(ellipse at 50% 108%,rgba(168,121,92,.105),transparent 42%),
+    linear-gradient(145deg,rgba(255,255,255,.018),transparent 46%);
+}
+.showreel-project.project-two,
+.showreel-project.project-four{
+  background-color:#1e1f1c;
+  background-image:
+    radial-gradient(ellipse at 8% 50%,rgba(168,121,92,.09),transparent 38%),
+    linear-gradient(325deg,rgba(255,255,255,.018),transparent 48%);
+}
+/* Alle bestaande lijnen en de losse accentlijn vervallen */
+.project-topline,
+.project-bottomline{
+  border:0!important;
+}
+.project-content,
+.project-two .project-content,
+.project-four .project-content{
+  border:0!important;
+  padding-left:0;
+  padding-right:0;
+}
+.project-content::after,
+.project-two .project-content::after,
+.project-four .project-content::after{
+  content:none!important;
+}
+/* Een klein warm lichtaccent vormt het rustige visuele eindpunt */
+.showreel-project:not(.project-four)::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:50%;
+  bottom:17px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#c39b7e;
+  box-shadow:0 0 0 5px rgba(195,155,126,.08),0 0 22px rgba(195,155,126,.42);
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+@media(max-width:650px){
+  .showreel-project:not(.project-four)::after{bottom:9px}
+}
