@@ -320,3 +320,24 @@
  .portfolio-intro h2,.portfolio-intro-copy,.portfolio-overline span,.portfolio-orbit,.portfolio-intro-center{opacity:1;clip-path:none;transform:none;transition:none;animation:none}
  .showreel-project.is-active .project-carousel-image.is-current{animation:none}
 }
+
+
+/* DRUB — typanimatie voor de afsluitende boodschap */
+.showreel-end .typewriter-heading{
+  max-width:100%;
+  min-height:2em;
+}
+.typewriter-text{white-space:normal}
+.typewriter-cursor{
+  display:inline-block;
+  width:2px;
+  height:.78em;
+  margin-left:.12em;
+  vertical-align:-.02em;
+  background:var(--accent);
+  animation:typewriter-blink .8s steps(2,start) infinite;
+}
+@keyframes typewriter-blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .typewriter-cursor{animation:none;visibility:hidden}
+}
