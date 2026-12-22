@@ -275,3 +275,43 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
  .carousel-count{right:13px;bottom:13px}
 }
 @media(prefers-reduced-motion:reduce){.project-carousel-image{transition:none;transform:none}}
+
+
+/* DRUB — afwisselende projectcompositie en typografische scheidingslijnen */
+.showreel-project{
+  border-top:1px solid rgba(255,255,255,.16);
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+.project-showcase{position:relative}
+.project-content{
+  position:relative;
+  padding-right:clamp(22px,3vw,48px);
+  border-right:1px solid rgba(208,169,141,.55);
+}
+.project-two .project-content,
+.project-four .project-content{
+  order:2;
+  padding-right:0;
+  padding-left:clamp(22px,3vw,48px);
+  border-right:0;
+  border-left:1px solid rgba(208,169,141,.55);
+}
+.project-two .project-carousel,
+.project-four .project-carousel{order:1}
+.project-topline span:last-child,
+.project-bottomline span:first-child{font-variant-numeric:tabular-nums}
+.project-topline{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.project-bottomline{padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+@media(max-width:650px){
+  .project-content,
+  .project-two .project-content,
+  .project-four .project-content{
+    order:0;
+    padding:0 0 16px;
+    border:0;
+    border-bottom:1px solid rgba(208,169,141,.55);
+  }
+  .project-carousel,
+  .project-two .project-carousel,
+  .project-four .project-carousel{order:1}
+}
