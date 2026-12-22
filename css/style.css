@@ -560,3 +560,20 @@
 .instagram-icon,.tiktok-icon{fill:currentColor;stroke:none}
 .social-links a:hover .social-icon{opacity:1;transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.social-icon{transition:none}}
+
+
+/* DRUB — zachte indrukking van de hero-titel bij hover */
+.showreel-hero .hero h1{
+  display:inline-block;
+  transform-origin:50% 65%;
+  transition:transform .28s cubic-bezier(.2,.8,.25,1),filter .28s ease;
+  will-change:transform;
+}
+.showreel-hero .hero h1:hover{
+  transform:perspective(520px) rotateX(7deg) scaleX(.985) scaleY(.94) skewX(-.6deg);
+  filter:drop-shadow(0 5px 2px rgba(0,0,0,.2));
+}
+@media(hover:none), (prefers-reduced-motion:reduce){
+  .showreel-hero .hero h1{transition:none}
+  .showreel-hero .hero h1:hover{transform:none;filter:none}
+}
