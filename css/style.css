@@ -538,3 +538,48 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
   border-bottom:0!important;
   box-shadow:none!important;
 }
+
+
+/* DRUB — scrolltour: projectdetails komen vloeiend in beeld */
+.showreel-project::after{content:none!important;display:none!important}
+.showreel-project .project-content,
+.showreel-project .project-carousel{
+  opacity:0;
+  transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform 1.15s cubic-bezier(.22,.61,.36,1),filter 1s ease;
+  filter:blur(5px);
+  will-change:opacity,transform,filter;
+}
+.showreel-project .project-content{transform:translate3d(-42px,18px,0)}
+.showreel-project .project-carousel{transform:translate3d(42px,0,0) scale(.965)}
+.showreel-project.is-active .project-content,
+.showreel-project.is-active .project-carousel{
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(0,0,0) scale(1);
+}
+.showreel-project .project-topline,
+.showreel-project .project-bottomline{
+  opacity:.45;
+  transition:opacity .8s ease;
+}
+.showreel-project.is-active .project-topline,
+.showreel-project.is-active .project-bottomline{opacity:1}
+.project-carousel-stage{clip-path:inset(5% 4% 5% 4%);transition:clip-path 1.25s cubic-bezier(.2,.7,.2,1)}
+.showreel-project.is-active .project-carousel-stage{clip-path:inset(0)}
+.project-carousel-image{transform:scale(1.055);transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+.showreel-project.is-active .project-carousel-image.is-current{transform:scale(1)}
+.project-two .project-content,.project-four .project-content{transform:translate3d(42px,18px,0)}
+.project-two.is-active .project-content,.project-four.is-active .project-content{transform:translate3d(0,0,0)}
+@media(max-width:650px){
+ .showreel-project .project-content{transform:translate3d(0,22px,0)}
+ .showreel-project .project-carousel{transform:translate3d(0,28px,0) scale(.97)}
+ .project-two .project-content,.project-four .project-content{transform:translate3d(0,22px,0)}
+ .project-carousel-stage{clip-path:inset(3% 3% 3% 3%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .showreel-project .project-content,.showreel-project .project-carousel,
+ .showreel-project .project-topline,.showreel-project .project-bottomline,
+ .project-carousel-stage,.project-carousel-image{
+  opacity:1;filter:none;transform:none;clip-path:none;transition:none;will-change:auto
+ }
+}
