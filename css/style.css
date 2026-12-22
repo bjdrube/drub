@@ -523,3 +523,18 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
 @media(max-width:650px){
   .showreel-project:not(.project-four)::after{bottom:9px}
 }
+
+
+/* Definitieve verwijdering van de resterende project-scheidingslijn */
+.showreel-project:not(.project-four) .project-bottomline{
+  border-top:0!important;
+  box-shadow:none!important;
+}
+.showreel-project,
+.showreel-project.project-two,
+.showreel-project.project-three,
+.showreel-project.project-four{
+  border-top:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
