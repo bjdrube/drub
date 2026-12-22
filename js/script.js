@@ -57,3 +57,32 @@ if (projectForm) {
     window.location.href = mailto;
   });
 }
+
+
+// Koppel de voortgang van de projectpresentatie aan de verticale pagina-scroll.
+const portfolioScroll = document.getElementById("portfolio-scroll");
+if (portfolioScroll && !reduceMotion) {
+  const portfolioTrack = portfolioScroll.querySelector(".portfolio-track");
+  const portfolioSlides = Array.from(portfolioScroll.querySelectorAll(".portfolio-slide"));
+  const currentLabel = portfolioScroll.querySelector(".portfolio-current");
+  const progressFill = portfolioScroll.querySelector(".portfolio-progress i");
+  let portfolioFrame = 0;
+  const updatePortfolio = () => {
+    portfolioFrame = 0;
+    const bounds = portfolioScroll.getBoundingClientRect();
+    const travel = Math.max(1, portfolioScroll.offsetHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -bounds.top / travel));
+    const maxShift = Math.max(0, portfolioTrack.scrollWidth - window.innerWidth);
+    portfolioTrack.style.transform = "translate3d(" + (-progress * maxShift) + "px,0,0)";
+    const activeIndex = Math.min(portfolioSlides.length - 1, Math.floor(progress * portfolioSlides.length));
+    portfolioSlides.forEach((slide, index) => slide.classList.toggle("is-active", index === activeIndex));
+    if (currentLabel) currentLabel.textContent = String(activeIndex + 1).padStart(2, "0");
+    if (progressFill) progressFill.style.width = ((activeIndex + 1) / portfolioSlides.length * 100) + "%";
+  };
+  const requestPortfolioUpdate = () => {
+    if (!portfolioFrame) portfolioFrame = window.requestAnimationFrame(updatePortfolio);
+  };
+  window.addEventListener("scroll", requestPortfolioUpdate, { passive: true });
+  window.addEventListener("resize", requestPortfolioUpdate);
+  updatePortfolio();
+}
