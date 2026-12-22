@@ -15,6 +15,27 @@ if ("IntersectionObserver" in window) {
   showreelProjects.forEach((project) => project.classList.add("is-active"));
 }
 
+// Cinematische scrollbeweging: de projectcompositie reageert subtiel op de positie in beeld.
+let tourFrame = 0;
+const updateTourMotion = () => {
+  tourFrame = 0;
+  const viewportCenter = window.innerHeight / 2;
+  const travel = window.innerHeight * 0.92;
+  showreelProjects.forEach((project) => {
+    const rect = project.getBoundingClientRect();
+    const projectCenter = rect.top + rect.height / 2;
+    const distance = Math.min(1, Math.abs(projectCenter - viewportCenter) / travel);
+    const progress = 1 - distance;
+    project.style.setProperty("--tour-progress", progress.toFixed(3));
+  });
+};
+const requestTourMotion = () => {
+  if (!tourFrame) tourFrame = window.requestAnimationFrame(updateTourMotion);
+};
+window.addEventListener("scroll", requestTourMotion, { passive: true });
+window.addEventListener("resize", requestTourMotion);
+updateTourMotion();
+
 // Verticale voortgangsindicator volgt de volledige route door de showreel.
 if (progressFill) {
   const updateProgress = () => {
