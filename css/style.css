@@ -171,3 +171,68 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
 .portfolio-page-footer .footer-line{border-top:1px solid #ffffff30;padding-top:20px}
 @media(max-width:900px){.portfolio-page-intro,.chess-portfolio{padding-left:7%;padding-right:7%}.portfolio-page-intro .portfolio-page-title{align-items:start;flex-direction:column;gap:28px}.chessboard{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.portfolio-page-intro{padding-top:75px;padding-bottom:45px}.portfolio-page-intro .portfolio-page-title{padding-top:48px}.portfolio-page-title h1{font-size:clamp(65px,18vw,100px)}.chess-portfolio{padding-bottom:85px}.chessboard{grid-template-columns:repeat(2,minmax(0,1fr))}.chess-cell{aspect-ratio:1}.photo-slot-label{font-size:7px}.photo-slot-label b{font-size:23px}.chess-cell.photo-slot::before{inset:8px}.portfolio-page-note{font-size:7px;line-height:1.7}}
+
+
+/* DRUB — minimalistische fullscreen project showreel */
+.showreel-page{background:#171816;color:#f8f7f3;scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden}
+.showreel-page main>section{scroll-snap-align:start;scroll-snap-stop:always}
+.showreel-logo{position:fixed;z-index:30;top:34px;left:5.2%;font:800 28px/.9 var(--display);letter-spacing:-.105em;color:#fff;mix-blend-mode:difference}
+.showreel-logo span{font:500 9px var(--sans);letter-spacing:0;vertical-align:top;margin-left:5px}
+.showreel-hero{height:100svh;min-height:600px}
+.showreel-hero .hero-content{left:10.4%;width:min(800px,80%)}
+.showreel-hero .hero h1{font-size:clamp(78px,11vw,158px)}
+.showreel-hero .hero-caption{left:auto;right:5.2%}
+.hero-scroll-cue{position:absolute;left:10.4%;bottom:32px;display:flex;align-items:center;gap:14px;color:#dedbd4;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.hero-scroll-cue i{display:block;width:45px;height:1px;background:#ffffff80}
+.showreel-project{height:100svh;min-height:650px;position:relative;overflow:hidden;background:#1a1b19;color:#fff;isolation:isolate}
+.project-backdrop,.project-overlay{position:absolute;inset:0}
+.project-backdrop img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(.78);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.showreel-project.is-active .project-backdrop img{transform:scale(1)}
+.project-overlay{background:linear-gradient(90deg,rgba(13,14,13,.76) 0%,rgba(13,14,13,.35) 48%,rgba(13,14,13,.08) 100%),linear-gradient(0deg,rgba(13,14,13,.35),transparent 30%,rgba(13,14,13,.2))}
+.project-topline,.project-bottomline{position:absolute;left:5.2%;right:5.2%;display:flex;justify-content:space-between;color:#ffffffb8;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.project-topline{top:48px}.project-bottomline{bottom:34px}
+.project-content{position:absolute;left:10.4%;top:50%;transform:translateY(-43%);max-width:680px}
+.project-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e3d6ca;margin:0 0 30px}
+.project-content h2{font:500 clamp(65px,9vw,126px)/.88 var(--display);letter-spacing:-.09em;margin:0 0 32px}
+.project-content h2 em,.showreel-end h2 em{font-family:var(--serif);font-weight:400;color:#d0a98d;letter-spacing:-.07em}
+.project-content>p:last-child{max-width:330px;font-size:13px;line-height:1.9;color:#e2dfd8;margin:0}
+.project-two .project-overlay{background:linear-gradient(90deg,rgba(13,14,13,.72),rgba(13,14,13,.22) 70%),linear-gradient(0deg,rgba(13,14,13,.28),transparent 45%)}
+.project-three .project-overlay{background:linear-gradient(90deg,rgba(13,14,13,.78),rgba(13,14,13,.25) 60%),linear-gradient(0deg,rgba(13,14,13,.32),transparent 40%)}
+.project-four .project-overlay{background:linear-gradient(90deg,rgba(13,14,13,.74),rgba(13,14,13,.22) 65%),linear-gradient(0deg,rgba(13,14,13,.35),transparent 40%)}
+.showreel-end{height:100svh;min-height:600px;padding:12vh 10.4%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#efeee9;color:#191a18;position:relative}
+.showreel-end .eyebrow{margin-bottom:38px}
+.showreel-end h2{font:500 clamp(68px,9vw,124px)/.88 var(--display);letter-spacing:-.09em;margin:0 0 55px}
+.showreel-end h2 em{color:var(--accent)}
+.project-cta{display:flex;align-items:center;justify-content:space-between;gap:60px;min-width:290px;padding:19px 0;border-bottom:1px solid #aaa79e;font-size:12px;font-weight:600}
+.project-cta b{font-size:20px;font-weight:400;color:var(--accent);transition:transform .3s}
+.project-cta:hover b{transform:translate(5px,-5px)}
+.end-signature{position:absolute;left:10.4%;bottom:35px;font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:#85827a}
+.showreel-progress{position:fixed;z-index:25;right:24px;top:50%;height:110px;width:1px;background:#ffffff55;transform:translateY(-50%)}
+.showreel-progress span{display:block;width:1px;height:0;background:#d0a98d;transition:height .25s}
+@media(max-width:650px){
+ .showreel-logo{top:24px;left:7%;font-size:25px}
+ .showreel-hero{min-height:620px}
+ .showreel-hero .hero-content{left:7%;width:86%}
+ .showreel-hero .hero h1{font-size:clamp(68px,16vw,105px);margin:32px 0}
+ .showreel-hero .hero-bottom{align-items:flex-start;gap:25px;flex-direction:column}
+ .showreel-hero .hero-bottom>p{font-size:12px;max-width:290px}
+ .hero-scroll-cue{left:7%;bottom:28px;font-size:7px}
+ .showreel-project{min-height:620px}
+ .project-topline,.project-bottomline{left:7%;right:7%;font-size:7px}
+ .project-topline{top:76px}.project-bottomline{bottom:25px}
+ .project-content{left:7%;right:7%;top:49%;max-width:100%}
+ .project-kicker{font-size:8px;margin-bottom:22px}
+ .project-content h2{font-size:clamp(57px,14vw,88px);margin-bottom:24px}
+ .project-content>p:last-child{font-size:12px;max-width:290px}
+ .showreel-end{padding:10vh 7%}
+ .showreel-end h2{font-size:clamp(61px,15vw,95px);margin-bottom:45px}
+ .showreel-end .eyebrow{font-size:8px}
+ .project-cta{min-width:0;width:100%;gap:25px;font-size:11px}
+ .end-signature{left:7%;bottom:25px;font-size:7px}
+ .showreel-progress{right:10px;height:75px}
+}
+@media(prefers-reduced-motion:reduce){
+ .showreel-page{scroll-behavior:auto;scroll-snap-type:y proximity}
+ .project-backdrop img{transform:none!important;transition:none}
+ .showreel-progress span{transition:none}
+}
