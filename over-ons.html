@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171816">
+  <meta name="description" content="Over DRUB — zakelijke fotografie met aandacht voor karakter, mensen en details.">
+  <title>Over DRUB — Fotografie met karakter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-page{min-height:100vh;background:#171816;color:#f8f7f3;overflow-x:hidden}
+    .about-nav{position:fixed;z-index:10;top:30px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center}
+    .about-nav .showreel-logo{position:static}
+    .about-nav a.back-link{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #ffffff70;padding:13px 16px;background:#17181655;backdrop-filter:blur(10px)}
+    .about-nav a.back-link span{color:#d0a98d;padding-left:16px}
+    .about-hero{min-height:82vh;padding:180px 10.4% 100px;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(90deg,#171816 0%,rgba(23,24,22,.92) 42%,rgba(23,24,22,.35) 100%),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=85') center/cover}
+    .about-eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d0a98d;margin:0 0 34px}
+    .about-hero h1{font:500 clamp(68px,10vw,138px)/.88 var(--display);letter-spacing:-.095em;max-width:950px;margin:0}
+    .about-hero h1 em,.about-statement em{font-family:var(--serif);font-weight:400;color:#d0a98d}
+    .about-hero>p:last-child{max-width:430px;color:#d5d2ca;font-size:14px;line-height:1.9;margin:38px 0 0}
+    .about-story{padding:125px 10.4%;display:grid;grid-template-columns:.75fr 1.25fr;gap:12%;align-items:start;background:#efeee9;color:#191a18}
+    .about-story .eyebrow{font-size:9px;letter-spacing:.18em;color:#a8795c;text-transform:uppercase;margin:8px 0}
+    .about-story h2{font:500 clamp(42px,5vw,68px)/1 var(--display);letter-spacing:-.075em;margin:0}
+    .about-story h2 em{font-family:var(--serif);font-weight:400;color:#a8795c}
+    .about-story-copy{max-width:570px}
+    .about-story-copy p{font-size:14px;line-height:2;color:#66665f;margin:0 0 22px}
+    .about-statement{padding:115px 10.4%;background:#22231f}
+    .about-statement p{font:500 clamp(38px,6vw,78px)/1.08 var(--display);letter-spacing:-.07em;max-width:1000px;margin:0}
+    .about-values{padding:105px 10.4% 125px;background:#efeee9;color:#191a18}
+    .about-values-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+    .about-values h2{font:500 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.07em;margin:0}
+    .about-values-head>p{max-width:300px;color:#77766f;font-size:12px;line-height:1.8;margin:0}
+    .about-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .about-value{border-top:1px solid #c9c6bd;padding-top:20px}
+    .about-value small{font-size:9px;letter-spacing:.16em;color:#a8795c}
+    .about-value h3{font-size:20px;letter-spacing:-.04em;margin:20px 0 10px}
+    .about-value p{font-size:12px;line-height:1.9;color:#77766f;max-width:300px;margin:0}
+    .about-contact{padding:110px 10.4%;background:#171816;color:#f8f7f3}
+    .about-contact .eyebrow{color:#c9c6bd;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .about-contact h2{font:500 clamp(58px,8vw,108px)/.9 var(--display);letter-spacing:-.09em;margin:28px 0 42px}
+    .about-contact h2 em{font-family:var(--serif);font-weight:400;color:#d0a98d}
+    .about-contact a{display:inline-flex;gap:40px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff70;font-size:11px}
+    .about-contact a span{font-size:18px;color:#d0a98d}
+    @media(max-width:700px){.about-nav{top:20px;left:7%;right:7%}.about-nav a.back-link{padding:11px 12px;font-size:9px}.about-hero{min-height:78vh;padding:145px 7% 75px;background-position:60% center}.about-hero h1{font-size:clamp(62px,15vw,94px)}.about-hero>p:last-child{font-size:12px}.about-story{padding:85px 7%;grid-template-columns:1fr;gap:35px}.about-story-copy p{font-size:13px}.about-statement{padding:85px 7%}.about-values{padding:85px 7%}.about-values-head{display:block}.about-values-head>p{margin-top:20px}.about-values-grid{grid-template-columns:1fr;gap:35px}.about-contact{padding:85px 7%}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body class="about-page">
+  <header class="about-nav">
+    <a class="showreel-logo" href="index.html" aria-label="DRUB — naar home">DRUB<span>®</span></a>
+    <a class="back-link" href="index.html">Terug naar home <span>↗</span></a>
+  </header>
+  <main>
+    <section class="about-hero">
+      <p class="about-eyebrow">Over DRUB · Zakelijke fotografie</p>
+      <h1>Een sterk beeld<br>begint met <em>aandacht.</em></h1>
+      <p>DRUB maakt fotografie voor merken en organisaties die niet zomaar gezien willen worden, maar iets willen vertellen.</p>
+    </section>
+    <section class="about-story">
+      <div><p class="eyebrow">01 / Het verhaal</p><h2>Beelden met<br><em>een bedoeling.</em></h2></div>
+      <div class="about-story-copy">
+        <p>Goede fotografie laat meer zien dan wat er voor de camera staat. Het brengt sfeer over, maakt mensen zichtbaar en geeft een merk een herkenbaar gezicht.</p>
+        <p>Van een karaktervol interieur tot een portret op de werkvloer of een zorgvuldig gestileerd product: ieder beeld begint met kijken, luisteren en begrijpen wat je wilt vertellen.</p>
+        <p>Daarom draait DRUB niet om zoveel mogelijk foto's, maar om het juiste beeld. Met oog voor compositie, licht en detail ontstaat fotografie die past bij het verhaal achter jouw organisatie.</p>
+      </div>
+    </section>
+    <section class="about-statement"><p>Niet alleen vastleggen <em>wat je doet.</em><br>Maar zichtbaar maken <em>waar je voor staat.</em></p></section>
+    <section class="about-values">
+      <div class="about-values-head"><h2>De basis van DRUB.</h2><p>Een heldere aanpak, met aandacht voor het verhaal én het resultaat.</p></div>
+      <div class="about-values-grid">
+        <article class="about-value"><small>01 — AANDACHT</small><h3>Eerst begrijpen</h3><p>Wat maakt jouw merk bijzonder? Vanuit dat vertrekpunt bepalen we welke beelden het verhaal echt versterken.</p></article>
+        <article class="about-value"><small>02 — KARAKTER</small><h3>Eigen en herkenbaar</h3><p>Geen beelden om de beelden, maar fotografie met een duidelijke stijl die past bij jouw organisatie.</p></article>
+        <article class="about-value"><small>03 — KWALITEIT</small><h3>Oog voor detail</h3><p>Van het eerste idee tot de uiteindelijke selectie: compositie, licht en afwerking verdienen aandacht.</p></article>
+      </div>
+    </section>
+    <section class="about-contact">
+      <p class="eyebrow">Samen iets zichtbaar maken?</p>
+      <h2>Vertel me<br><em>jouw verhaal.</em></h2>
+      <a href="mailto:?subject=Een%20project%20bespreken%20met%20DRUB">Start een project <span>↗</span></a>
+    </section>
+  </main>
+</body>
+</html>
