@@ -10,11 +10,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .drub-menu{position:fixed;z-index:40;top:25px;right:5.2%;color:#fff;font-family:var(--sans)}
+    .drub-menu summary{list-style:none;display:flex;align-items:center;gap:22px;padding:13px 16px;border:1px solid rgba(255,255,255,.58);background:rgba(23,24,22,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .drub-menu summary::-webkit-details-marker{display:none}
+    .drub-menu summary span{font-size:17px;font-weight:300;color:#d0a98d;transition:transform .25s}
+    .drub-menu[open] summary span{transform:rotate(45deg)}
+    .drub-menu-panel{position:absolute;top:calc(100% + 8px);right:0;width:210px;padding:9px;background:rgba(23,24,22,.94);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 18px 50px #0003}
+    .drub-menu-panel a{display:flex;justify-content:space-between;align-items:center;padding:15px 12px;color:#f8f7f3;font-size:11px;letter-spacing:.04em;transition:background .2s,color .2s}
+    .drub-menu-panel a+a{border-top:1px solid #ffffff20}
+    .drub-menu-panel a:hover{background:#ffffff0d;color:#d0a98d}
+    .drub-menu-panel a span{color:#d0a98d;font-size:15px}
+    @media(max-width:650px){.drub-menu{top:17px;right:7%}.drub-menu summary{padding:11px 12px;gap:13px;font-size:9px}.drub-menu-panel{width:190px}}
+  </style>
   <script src="js/script.js" defer></script>
 </head>
 <body class="showreel-page">
   <a class="showreel-logo" href="#home" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
-  <a class="showreel-contact-link" href="#contact">Start een project <span aria-hidden="true">↗</span></a>
+  <details class="drub-menu">
+    <summary>Menu <span aria-hidden="true">＋</span></summary>
+    <nav class="drub-menu-panel" aria-label="Hoofdnavigatie">
+      <a href="over-ons.html">Over DRUB <span>↗</span></a>
+      <a href="#contact">Start een project <span>↗</span></a>
+    </nav>
+  </details>
   <main id="home">
     <section class="hero showreel-hero" aria-label="Introductie DRUB">
       <div class="hero-image" role="img" aria-label="De zee met rustig bewegende golven"></div>
