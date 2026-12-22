@@ -521,3 +521,12 @@
   .social-signature{margin-top:30px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.social-links a,.social-links b{transition:none}}
+
+
+/* DRUB — herkenbare social media iconen */
+.social-platform{display:flex;align-items:center;gap:11px}
+.social-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:#d0a98d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s,color .3s}
+.social-icon .icon-dot{fill:#d0a98d;stroke:none}
+.tiktok-icon{fill:none;stroke:#d0a98d;stroke-width:1.7}
+.social-links a:hover .social-icon{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){.social-icon{transition:none}}
