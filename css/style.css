@@ -405,3 +405,36 @@
   .project-next-link i{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.project-next-link,.project-next-link i{transition:none}}
+
+
+/* DRUB — transparante hero-typografie met bewegende zee erdoorheen */
+.showreel-hero .hero h1{
+  color:transparent;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.98),rgba(239,234,225,.86));
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.58);
+  filter:drop-shadow(0 3px 14px rgba(0,0,0,.38));
+  paint-order:stroke fill;
+}
+.showreel-hero .hero h1 em{
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.96),rgba(222,207,193,.78));
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-stroke:1px rgba(255,255,255,.62);
+}
+.showreel-hero .hero-shade{
+  background:linear-gradient(90deg,rgba(17,18,16,.68),rgba(17,18,16,.3) 52%,rgba(17,18,16,.1)),linear-gradient(0deg,rgba(17,18,16,.42),transparent 42%);
+}
+@supports ((-webkit-text-fill-color: transparent) and (-webkit-background-clip: text)){
+  .showreel-hero .hero h1,
+  .showreel-hero .hero h1 em{
+    background-image:none;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:1.15px rgba(255,255,255,.92);
+    text-shadow:0 2px 12px rgba(0,0,0,.42);
+  }
+}
