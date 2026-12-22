@@ -577,3 +577,23 @@
   .showreel-hero .hero h1{transition:none}
   .showreel-hero .hero h1:hover{transform:none;filter:none}
 }
+
+
+/* DRUB — betrouwbare indrukanimatie op de hero-titel */
+.showreel-hero .hero h1{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  transform:perspective(700px) translateY(0) scale(1,1);
+  transform-origin:50% 60%;
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),filter .32s ease;
+  cursor:default;
+}
+.showreel-hero .hero h1.is-pressed{
+  transform:perspective(700px) translateY(5px) rotateX(9deg) scale(.975,.91) !important;
+  filter:drop-shadow(0 7px 3px rgba(0,0,0,.34));
+}
+@media(hover:none), (prefers-reduced-motion:reduce){
+  .showreel-hero .hero h1{transition:none}
+  .showreel-hero .hero h1.is-pressed{transform:none!important;filter:none}
+}
