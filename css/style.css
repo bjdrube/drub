@@ -103,3 +103,26 @@
   }
   .hero-content>*{animation:none}
 }
+
+
+/* Doorlopende overgangen tussen de grote pagina-secties */
+.intro{background:linear-gradient(to bottom,#efeee9 0%,#efeee9 92%,#e5e3dc 100%)}
+.work-section{background:linear-gradient(to bottom,#efeee9 0%,#e5e3dc 3%,#e5e3dc 97%,#191a18 100%)}
+.portfolio-sticky{background:#e5e3dc}
+.statement{background:linear-gradient(to bottom,#e5e3dc 0%,#191a18 20%,#191a18 80%,#efeee9 100%)}
+.services{background:linear-gradient(to bottom,#191a18 0%,#efeee9 16%,#efeee9 91%,#dedbd3 100%)}
+.about{background:linear-gradient(to bottom,#efeee9 0%,#dedbd3 16%,#dedbd3 88%,#f5f4ef 100%)}
+.contact-section{background:linear-gradient(to bottom,#dedbd3 0%,#f5f4ef 17%,#f5f4ef 100%)}
+main>section:not(.hero){opacity:.96;transform:translate3d(0,18px,0);transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.25s cubic-bezier(.22,.61,.36,1)}
+main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(max-width:650px){
+  main>section:not(.hero){transform:translate3d(0,12px,0);transition-duration:.85s,1s}
+  .work-section{background:linear-gradient(to bottom,#efeee9 0%,#e5e3dc 1.5%,#e5e3dc 98%,#191a18 100%)}
+  .statement{background:linear-gradient(to bottom,#e5e3dc 0%,#191a18 15%,#191a18 85%,#efeee9 100%)}
+  .services{background:linear-gradient(to bottom,#191a18 0%,#efeee9 13%,#efeee9 90%,#dedbd3 100%)}
+  .about{background:linear-gradient(to bottom,#efeee9 0%,#dedbd3 12%,#dedbd3 90%,#f5f4ef 100%)}
+  .contact-section{background:linear-gradient(to bottom,#dedbd3 0%,#f5f4ef 13%,#f5f4ef 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  main>section:not(.hero),main>section:not(.hero).section-flow-visible{opacity:1;transform:none;transition:none}
+}
