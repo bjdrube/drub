@@ -790,3 +790,38 @@
   .drub-top-contact{right:calc(7% + 91px);padding:10px 7px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.drub-top-contact,.drub-top-contact span{transition:none}}
+
+
+/* DRUB — fullscreen vergroting van projectfotografie */
+.project-carousel-image{cursor:zoom-in}
+.project-carousel-image:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
+body.lightbox-open{overflow:hidden}
+.drub-lightbox{
+  position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:64px 5vw 34px;
+  background:rgba(10,11,10,.96);opacity:0;visibility:hidden;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+.drub-lightbox.is-open{opacity:1;visibility:visible}
+.drub-lightbox-image{
+  display:block;max-width:90vw;max-height:calc(100vh - 125px);
+  width:auto;height:auto;object-fit:contain;box-shadow:0 18px 70px #0008;
+}
+.drub-lightbox-caption{
+  margin:0;color:rgba(255,255,255,.72);font-family:var(--sans);
+  font-size:11px;letter-spacing:.04em;text-align:center;
+}
+.drub-lightbox-close{
+  position:absolute;top:20px;right:28px;width:44px;height:44px;
+  border:1px solid rgba(255,255,255,.35);border-radius:50%;
+  color:#fff;background:rgba(255,255,255,.06);font-size:30px;
+  font-weight:300;line-height:1;cursor:pointer;
+}
+.drub-lightbox-close:hover{background:rgba(255,255,255,.16)}
+.drub-lightbox-close:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
+@media(max-width:650px){
+  .drub-lightbox{padding:60px 12px 24px}
+  .drub-lightbox-image{max-width:100%;max-height:calc(100vh - 112px)}
+  .drub-lightbox-close{top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){.drub-lightbox{transition:none}}
