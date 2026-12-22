@@ -414,3 +414,22 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
 @media(max-width:650px){
   .project-content,.project-two .project-content,.project-four .project-content{border:0!important}
 }
+
+
+/* DRUB — accentlijn onder de projecttekst, los van de tekst */
+.project-content,
+.project-two .project-content,
+.project-four .project-content{
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:1px solid rgba(208,169,141,.38)!important;
+  padding-bottom:24px;
+}
+@media(max-width:650px){
+  .project-content,
+  .project-two .project-content,
+  .project-four .project-content{
+    border-bottom:1px solid rgba(208,169,141,.38)!important;
+    padding-bottom:17px;
+  }
+}
