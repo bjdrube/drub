@@ -315,3 +315,82 @@ main>section:not(.hero).section-flow-visible{opacity:1;transform:translate3d(0,0
   .project-two .project-carousel,
   .project-four .project-carousel{order:1}
 }
+
+/* DRUB — consistente projectkaders en duidelijke projectidentiteit */
+.showreel-project{
+  border:0;
+}
+.project-topline{
+  left:10.4%;
+  right:10.4%;
+  top:42px;
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  padding:0 0 13px;
+  border-bottom:1px solid rgba(255,255,255,.32);
+}
+.project-topline .project-number{
+  color:#d0a98d;
+  font-size:13px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.2em;
+}
+.project-topline .project-edition{
+  color:rgba(255,255,255,.58);
+  font-size:8px;
+  letter-spacing:.16em;
+}
+.project-bottomline{
+  left:10.4%;
+  right:10.4%;
+  bottom:27px;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.32);
+  color:rgba(255,255,255,.58);
+}
+.project-showcase{
+  align-items:stretch;
+  gap:clamp(34px,5vw,76px);
+}
+.project-content{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-self:stretch;
+  max-width:none;
+  padding:20px clamp(24px,3vw,48px) 20px 0;
+  border-right:1px solid rgba(208,169,141,.62);
+}
+.project-two .project-content,
+.project-four .project-content{
+  padding:20px 0 20px clamp(24px,3vw,48px);
+  border-left:1px solid rgba(208,169,141,.62);
+  border-right:0;
+}
+.project-carousel{align-self:center}
+@media(max-width:900px){
+  .project-topline,.project-bottomline{left:7%;right:7%}
+  .project-showcase{gap:4vw}
+}
+@media(max-width:650px){
+  .project-topline{
+    left:7%;right:7%;top:75px;
+    min-height:0;padding-bottom:11px;
+  }
+  .project-topline .project-number{font-size:11px}
+  .project-topline .project-edition{font-size:7px}
+  .project-bottomline{left:7%;right:7%;bottom:22px}
+  .project-showcase{align-items:initial;gap:22px}
+  .project-content,
+  .project-two .project-content,
+  .project-four .project-content{
+    display:block;
+    align-self:initial;
+    max-width:100%;
+    padding:0 0 17px;
+    border:0;
+    border-bottom:1px solid rgba(208,169,141,.62);
+  }
+}
