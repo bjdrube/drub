@@ -130,3 +130,20 @@ if (typewriter && contactSection) {
     typeText();
   }
 }
+
+
+// Tactiele hover op de hero-titel: indrukken bij aanraken, soepel terugveren.
+document.querySelectorAll(".showreel-hero .hero h1").forEach((heading) => {
+  if (reduceMotion) return;
+  heading.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") {
+      heading.classList.add("is-pressed");
+    }
+  });
+  heading.addEventListener("pointerleave", () => {
+    heading.classList.remove("is-pressed");
+  });
+  heading.addEventListener("pointercancel", () => {
+    heading.classList.remove("is-pressed");
+  });
+});
