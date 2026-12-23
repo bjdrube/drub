@@ -231,6 +231,8 @@ const contactModal = document.querySelector("#drub-contact-modal");
 const contactCloseButtons = contactModal ? contactModal.querySelectorAll("[data-contact-close]") : [];
 const intakeToggle = document.querySelector("#drub-intake-toggle");
 const intakeForm = document.querySelector("#drub-intake-form");
+const pigeonToggle = document.querySelector("#drub-pigeon-toggle");
+const pigeonMessage = document.querySelector("#drub-pigeon-message");
 let contactFocusReturn = null;
 const closeContactModal = () => {
   if (!contactModal) return;
@@ -248,6 +250,13 @@ if (contactTrigger && contactModal) {
     contactModal.querySelector(".drub-contact-close")?.focus();
   });
   contactCloseButtons.forEach((button) => button.addEventListener("click", closeContactModal));
+  pigeonToggle?.addEventListener("click", () => {
+    const isHidden = pigeonMessage.hidden;
+    pigeonMessage.hidden = !isHidden;
+    pigeonToggle.setAttribute("aria-expanded", String(isHidden));
+    pigeonToggle.classList.toggle("is-selected", isHidden);
+    if (isHidden) pigeonMessage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  });
   intakeToggle?.addEventListener("click", () => {
     const isHidden = intakeForm.hidden;
     intakeForm.hidden = !isHidden;
