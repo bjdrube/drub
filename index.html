@@ -70,7 +70,7 @@
   <main id="home">
     <section class="hero showreel-hero" aria-label="Introductie DRUB">
       <div class="hero-image" role="img" aria-label="De zee met rustig bewegende golven"></div>
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/4725048/4725048-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
+      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/4725048/4725048-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
       <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow light"><span></span> Zakelijke fotografie</p>
@@ -171,5 +171,30 @@
       <span class="end-signature">DRUB® · Zakelijke fotografie</span>
     </section>
   </main><div class="showreel-progress" aria-hidden="true"><span></span></div>
+  <script>
+    // Probeer de hero-video ook op mobiele Safari direct te starten.
+    (() => {
+      const video = document.querySelector('.showreel-hero .hero-video');
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      const startVideo = () => {
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+          playAttempt.catch(() => {});
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startVideo, { once: true });
+      } else {
+        startVideo();
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && video.paused) startVideo();
+      });
+      window.addEventListener('pageshow', startVideo);
+    })();
+  </script>
 </body>
 </html>
