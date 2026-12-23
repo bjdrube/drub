@@ -1,84 +1,59 @@
-/* DRUB — vloeiende scrollgestuurde klantreis */
+/* DRUB — één scrollanimatie die de zes fotografiediensten toont */
 (() => {
- const section=document.querySelector('.journey-redesign');
+ const section=document.querySelector('.services-scroll');
  if(!section)return;
- const track=section.querySelector('.journey-scroll-track');
- const stage=section.querySelector('.journey-stage');
- const counter=section.querySelector('.journey-step-counter strong');
- const label=section.querySelector('.journey-step-label');
- const title=section.querySelector('.journey-step-title');
- const description=section.querySelector('.journey-step-description');
- const result=section.querySelector('.journey-step-result strong');
- const progress=section.querySelector('.journey-progress-fill');
- const path=section.querySelector('.journey-route-progress-path');
- const photographer=section.querySelector('.journey-photographer');
- const waypoints=[...section.querySelectorAll('.journey-waypoint')];
- const sceneIndex=section.querySelector('.journey-scene-index');
+ const track=section.querySelector('.services-scroll-track');
+ const stage=section.querySelector('.services-stage');
+ const number=section.querySelector('.services-number');
+ const category=section.querySelector('.services-category');
+ const title=section.querySelector('.services-feature h3');
+ const description=section.querySelector('.services-description');
+ const tags=section.querySelector('.services-tags');
+ const fill=section.querySelector('.services-progress span');
+ const aperture=section.querySelector('.services-aperture');
+ const artNumber=section.querySelector('.services-art-symbol>b');
+ const artName=section.querySelector('.services-art-name');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const points=[{x:9,y:72},{x:28,y:28},{x:48,y:72},{x:67,y:28},{x:87,y:72},{x:96,y:43}];
- const steps=[
-  {label:'DE KENNISMAKING',title:'Alles begint<br><em>met een idee.</em>',description:'We beginnen met een goed gesprek. We leren jouw organisatie kennen, bespreken je wensen en ontdekken wat je met de fotografie wilt vertellen.',result:'Heldere doelen en wensen'},
-  {label:'DE RICHTING BEPALEN',title:'Een plan met<br><em>karakter.</em>',description:'We vertalen jouw verhaal naar een creatief beeldconcept. We bepalen de sfeer, stijl, locaties en welke beelden jouw merk het beste laten zien.',result:'Een helder beeldconcept'},
-  {label:'DE VOORBEREIDING',title:'Alles op<br><em>zijn plek.</em>',description:'We werken de planning uit en bereiden de shoot voor. Denk aan de shotlist, locaties, mensen en praktische details. Zo weet iedereen waar hij aan toe is.',result:'Een duidelijke shootplanning'},
-  {label:'DE FOTOGRAFIE',title:'Van plan<br><em>naar beeld.</em>',description:'Op de shootdag brengen we het concept tot leven. Met aandacht voor licht, compositie en echte momenten maken we beelden die bij jouw organisatie passen.',result:'Een serie authentieke beelden'},
-  {label:'SELECTIE & NABEWERKING',title:'Selecteren.<br><em>Versterken.</em>',description:'We kiezen de sterkste foto’s en werken ze zorgvuldig af. Kleur, contrast en details worden verfijnd, zodat de hele serie één herkenbare uitstraling krijgt.',result:'Een sterke, consistente beeldserie'},
-  {label:'DE OPLEVERING',title:'Klaar om<br><em>te spreken.</em>',description:'Je ontvangt de definitieve foto’s digitaal in hoge kwaliteit. Klaar voor je website, social media, campagnes of drukwerk. Jouw verhaal kan de wereld in.',result:'Beelden klaar voor gebruik'}
+ const data=[
+  {category:'BEDRIJF',title:'Bedrijfs-<em>fotografie.</em>',description:'De werkvloer, dagelijkse praktijk en de mensen die jouw bedrijf bijzonder maken. Authentieke beelden die laten zien hoe het er écht aan toegaat.',tags:'Bedrijfsreportage · Werkprocessen · Beeldbank'},
+  {category:'MENSEN',title:'Portret &amp; <em>team.</em>',description:'De mensen achter je merk verdienen een gezicht. Van professionele portretten tot spontane teambeelden: persoonlijk, toegankelijk en herkenbaar.',tags:'Zakelijke portretten · Teamfotografie · Directie'},
+  {category:'RUIMTE',title:'Interieur &amp; <em>architectuur.</em>',description:'Laat zien waar je werkt, ontvangt of creëert. Met aandacht voor lijnen, licht, materiaal en sfeer breng ik ruimtes overtuigend in beeld.',tags:'Kantoren · Bedrijfsruimtes · Architectuur'},
+  {category:'PRODUCT',title:'Product &amp; <em>detail.</em>',description:'Van het totaalbeeld tot de kleinste afwerking. Fotografie die vorm, kwaliteit en karakter benadrukt en jouw aanbod aantrekkelijk presenteert.',tags:'Productfotografie · Details · Sfeerbeelden'},
+  {category:'MERK',title:'Campagne &amp; <em>branding.</em>',description:'Een herkenbare beeldstijl voor jouw merk of campagne. Beelden die samenhang brengen in je communicatie en blijven hangen.',tags:'Campagnebeelden · Merkidentiteit · Contentseries'},
+  {category:'CONTENT',title:'Content voor <em>online.</em>',description:'Een veelzijdige selectie foto’s voor je website en social media. Consistente content die jouw verhaal op ieder kanaal vertelt.',tags:'Website · Social media · Online communicatie'}
  ];
- let current=-1,raf=0,lastProgress=0;
- const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
- const setStep=index=>{
-  if(index===current)return;
-  current=index;
-  const s=steps[index];
-  counter.textContent=String(index+1).padStart(2,'0');
-  label.textContent=s.label;
-  title.innerHTML=s.title;
-  description.textContent=s.description;
-  result.textContent=s.result;
-  sceneIndex.innerHTML=String(index+1).padStart(2,'0')+' <i>/</i> 06';
-  waypoints.forEach((point,i)=>{
-   point.classList.toggle('is-current',i===index);
-   point.classList.toggle('is-done',i<index);
-  });
+ let active=-1,raf=0;
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ const render=(i,p)=>{
+  if(i!==active){
+   active=i;const item=data[i];
+   number.innerHTML=String(i+1).padStart(2,'0')+' <i>/ 06</i>';
+   category.textContent=item.category;
+   title.innerHTML=item.title;
+   description.textContent=item.description;
+   tags.textContent=item.tags;
+   artNumber.textContent=String(i+1).padStart(2,'0');
+   artName.textContent=item.category;
+  }
+  fill.style.width=(p*100)+'%';
+  aperture.style.transform='rotate('+(p*210)+'deg) scale('+(1+Math.sin(p*Math.PI)*.035)+')';
  };
  const update=()=>{
   raf=0;
-  const total=Math.max(1,track.offsetHeight-stage.offsetHeight);
-  const rect=track.getBoundingClientRect();
-  const p=clamp(-rect.top/total,0,1);
-  lastProgress=p;
-  progress.style.width=(p*100)+'%';
-  if(path)path.style.strokeDashoffset=String(1-p);
-  const scaled=p*(points.length-1);
-  const segment=Math.min(points.length-2,Math.floor(scaled));
-  const local=scaled-segment;
-  const from=points[segment],to=points[segment+1];
-  const eased=local*local*(3-2*local);
-  const x=from.x+(to.x-from.x)*eased;
-  const y=from.y+(to.y-from.y)*eased;
-  photographer.style.left=x+'%';
-  photographer.style.top=y+'%';
-  photographer.classList.toggle('is-moving',Math.abs(p-(photographer.dataset.lastP||p))>.0005);
-  photographer.dataset.lastP=String(p);
-  setStep(Math.min(5,Math.round(scaled)));
+  const distance=Math.max(1,track.offsetHeight-stage.offsetHeight);
+  const p=clamp(-track.getBoundingClientRect().top/distance,0,1);
+  render(Math.min(5,Math.floor(p*6)),p);
  };
- const requestUpdate=()=>{if(!raf)raf=requestAnimationFrame(update)};
- if(path){
-  path.style.strokeDasharray='1';
-  path.style.strokeDashoffset='1';
- }
+ const request=()=>{if(!raf)raf=requestAnimationFrame(update)};
  if(reduced){
-  setStep(0);
-  progress.style.width='0%';
-  photographer.style.left=points[0].x+'%';
-  photographer.style.top=points[0].y+'%';
+  render(0,0);
   track.style.height='auto';
   stage.style.position='relative';
   stage.style.height='auto';
-  stage.style.minHeight='640px';
+  stage.style.minHeight='620px';
  }else{
-  window.addEventListener('scroll',requestUpdate,{passive:true});
-  window.addEventListener('resize',requestUpdate,{passive:true});
-  requestUpdate();
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request,{passive:true});
+  request();
  }
 })();
