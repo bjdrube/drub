@@ -930,3 +930,19 @@ body.contact-modal-open{overflow:hidden}
 .drub-pigeon-message small{color:#96958d;font-size:8px;letter-spacing:.06em}
 @keyframes pigeon-arrival{from{opacity:0;transform:translateY(9px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.drub-pigeon-message{animation:none}}
+
+
+/* DRUB — consistente vectorpijlen, ook op mobiele schermen */
+.drub-arrow-icon{display:inline-block;width:1em;height:1em;vertical-align:-.16em;overflow:visible;flex:0 0 auto}
+.drub-arrow-icon path{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.drub-menu-panel a span .drub-arrow-icon{width:15px;height:15px}
+.drub-top-contact .drub-arrow-icon{width:15px;height:15px;color:#d0a98d;transition:transform .25s}
+.drub-top-contact:hover .drub-arrow-icon{transform:translate(2px,-2px)}
+.project-next-link i .drub-arrow-icon,.round-link b .drub-arrow-icon{width:17px;height:17px}
+.project-next-link b .drub-arrow-icon{width:15px;height:15px}
+.archive-viewer-controls button .drub-arrow-icon{width:19px;height:19px}
+@media(max-width:650px){
+ .drub-arrow-icon{width:1em;height:1em}
+ .drub-top-contact .drub-arrow-icon{width:13px;height:13px}
+}
+@media(prefers-reduced-motion:reduce){.drub-top-contact .drub-arrow-icon{transition:none}}
