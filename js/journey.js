@@ -1,26 +1,46 @@
-/* DRUB — interactieve klantreis met reizende fotograaf */
+/* DRUB — scrollgestuurde klantreis met reizende fotograaf */
 (() => {
  const section=document.querySelector('.journey-redesign'); if(!section)return;
- const map=section.querySelector('.journey-map'),path=section.querySelector('.journey-route-progress');
- const stops=[...section.querySelectorAll('.journey-stop')],traveler=section.querySelector('.journey-traveler');
- const number=section.querySelector('.journey-detail-index strong'),kicker=section.querySelector('.journey-detail-kicker');
- const title=section.querySelector('.journey-detail-copy h3'),copy=section.querySelector('.journey-detail-text'),output=section.querySelector('.journey-detail-output strong');
- if(!map||!stops.length||!traveler)return;
- if(path){const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;requestAnimationFrame(()=>path.style.strokeDashoffset=0)}
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let active=0,pausedUntil=0,timer=null;
- const move=(i)=>{const m=map.getBoundingClientRect(),r=stops[i].getBoundingClientRect();if(window.matchMedia('(max-width: 700px)').matches){traveler.style.left='5px';traveler.style.top=(r.top-m.top-45)+'px';}else{traveler.style.left=(r.left-m.left+r.width/2)+'px';const y=i<3?(r.top-m.top-38):(r.bottom-m.top-38);traveler.style.top=y+'px';}};
- const select=(i,user=false)=>{
-  active=(i+stops.length)%stops.length;const s=stops[active];
-  stops.forEach((el,n)=>{el.classList.toggle('is-active',n===active);el.setAttribute('aria-pressed',String(n===active))});
-  number.innerHTML=String(active+1).padStart(2,'0')+' <i>/ 06</i>';
-  kicker.textContent=s.querySelector('.journey-step-label').textContent.toUpperCase();
-  title.textContent=s.dataset.title;copy.textContent=s.dataset.detail;output.textContent=s.dataset.output;move(active);
-  if(user)pausedUntil=Date.now()+8500;
+ const track=section.querySelector('.journey-scroll-track');
+ const stage=section.querySelector('.journey-stage');
+ const counter=section.querySelector('.journey-step-counter strong');
+ const label=section.querySelector('.journey-step-label');
+ const title=section.querySelector('.journey-step-title');
+ const description=section.querySelector('.journey-step-description');
+ const result=section.querySelector('.journey-step-result strong');
+ const progress=section.querySelector('.journey-progress-fill');
+ const pathFill=section.querySelector('.journey-path-fill');
+ const photographer=section.querySelector('.journey-photographer');
+ const waypoints=[...section.querySelectorAll('.journey-waypoint')];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const steps=[
+  {label:'DE KENNISMAKING',title:'Alles begint<br><em>met een idee.</em>',description:'We beginnen met een goed gesprek. We leren jouw organisatie kennen, bespreken je wensen en ontdekken wat je met de fotografie wilt vertellen.',result:'Heldere doelen en wensen'},
+  {label:'DE RICHTING BEPALEN',title:'Een plan met<br><em>karakter.</em>',description:'We vertalen jouw verhaal naar een creatief beeldconcept. We bepalen de sfeer, stijl, locaties en welke beelden jouw merk het beste laten zien.',result:'Een helder beeldconcept'},
+  {label:'DE VOORBEREIDING',title:'Alles op<br><em>zijn plek.</em>',description:'We werken de planning uit en bereiden de shoot voor. Denk aan de shotlist, locaties, mensen en praktische details. Zo weet iedereen waar hij aan toe is.',result:'Een duidelijke shootplanning'},
+  {label:'DE FOTOGRAFIE',title:'Van plan<br><em>naar beeld.</em>',description:'Op de shootdag brengen we het concept tot leven. Met aandacht voor licht, compositie en echte momenten maken we beelden die bij jouw organisatie passen.',result:'Een serie authentieke beelden'},
+  {label:'SELECTIE & NABEWERKING',title:'Selecteren.<br><em>Versterken.</em>',description:'We kiezen de sterkste foto's en werken ze zorgvuldig af. Kleur, contrast en details worden verfijnd, zodat de hele serie één herkenbare uitstraling krijgt.',result:'Een sterke, consistente beeldserie'},
+  {label:'DE OPLEVERING',title:'Klaar om<br><em>te spreken.</em>',description:'Je ontvangt de definitieve foto's digitaal in hoge kwaliteit. Klaar voor je website, social media, campagnes of drukwerk. Jouw verhaal kan de wereld in.',result:'Beelden klaar voor gebruik'}
+ ];
+ let current=-1,raf=0;
+ const setStep=(index)=>{
+  if(index===current)return;current=index;
+  const s=steps[index];
+  counter.textContent=String(index+1).padStart(2,'0');
+  label.textContent=s.label;title.innerHTML=s.title;description.textContent=s.description;result.textContent=s.result;
+  progress.style.width=((index+1)/steps.length*100)+'%';
+  pathFill.style.width=(index/(steps.length-1)*100)+'%';
+  photographer.style.left=(8+(index/ (steps.length-1))*84)+'%';
+  waypoints.forEach((point,i)=>{point.classList.toggle('is-current',i===index);point.classList.toggle('is-done',i<index)});
+  const panel=section.querySelector('.journey-copy-panel');
+  panel.style.animation='none';void panel.offsetWidth;panel.style.animation='journeyCopyIn .55s ease both';
  };
- stops.forEach((s,i)=>{s.addEventListener('mouseenter',()=>select(i,true));s.addEventListener('focus',()=>select(i,true));s.addEventListener('click',()=>select(i,true))});
- const tour=()=>{if(reduced){select(0);return}timer=window.setInterval(()=>{if(Date.now()>=pausedUntil)select(active+1)},3300)};
- select(0);
- if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('is-visible');tour();io.disconnect()}},{threshold:.12});io.observe(section)}
- else{section.classList.add('is-visible');tour()}
- window.addEventListener('resize',()=>move(active),{passive:true});
+ const update=()=>{
+  raf=0;const rect=track.getBoundingClientRect();
+  const total=track.offsetHeight-stage.offsetHeight;
+  const progressValue=Math.min(1,Math.max(0,-rect.top/Math.max(1,total)));
+  setStep(Math.min(5,Math.floor(progressValue*6)));
+ };
+ const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ if(reduced){setStep(0);track.style.height='auto';stage.style.position='relative';stage.style.height='auto';}
+ else{window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});update();}
 })();
