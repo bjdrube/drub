@@ -1,6 +1,8 @@
 /* DRUB — fotografische dienstenreeks, vloeiend gestuurd door scroll */
 .services-page{background:#171816;color:#f8f7f3}
 .services-main{background:#171816}
+.services-page .site-header{background:#171816;color:#f8f7f3;border-bottom:1px solid #ffffff18}
+.services-page .topline{background:#171816;color:#aaa99f}
 .services-intro{min-height:calc(100svh - 70px);padding:145px 10.4% 85px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(ellipse at 75% 48%,#34332d 0,transparent 42%),#171816}
 .services-kicker{margin:0 0 22px;color:#d0a98d;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 .services-intro h1{font:500 clamp(76px,11vw,148px)/.84 var(--display);letter-spacing:-.105em;margin:0}
