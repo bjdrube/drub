@@ -237,6 +237,23 @@ document.querySelectorAll("[data-carousel] .project-carousel-stage").forEach((st
 });
 
 
+// DRUB-menu: betrouwbaar openen op hover op desktop, native tikbediening op mobiel.
+document.querySelectorAll(".drub-menu").forEach((menu) => {
+  const desktopHover = window.matchMedia("(hover: hover) and (min-width: 651px)");
+  if (!desktopHover.matches) return;
+  menu.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") menu.open = true;
+  });
+  menu.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") menu.open = false;
+  });
+  menu.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      if (!menu.contains(document.activeElement)) menu.open = false;
+    });
+  });
+});
+
 // DRUB contactvenster en intakeformulier.
 const contactTrigger = document.querySelector(".drub-top-contact");
 const contactModal = document.querySelector("#drub-contact-modal");
