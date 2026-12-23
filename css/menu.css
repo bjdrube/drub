@@ -1,0 +1,13 @@
+/* DRUB — vaste, gedeelde navigatie op alle pagina's */
+.drub-menu{position:fixed;z-index:100;top:25px;right:5.2%;color:#fff;font-family:var(--sans)}
+.drub-menu summary{list-style:none;display:flex;align-items:center;gap:22px;padding:13px 16px;border:1px solid rgba(255,255,255,.58);background:rgba(23,24,22,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.drub-menu summary::-webkit-details-marker{display:none}
+.drub-menu summary span{font-size:17px;font-weight:300;color:#d0a98d;transition:transform .25s}
+.drub-menu[open] summary span{transform:rotate(45deg)}
+.drub-menu-panel{position:absolute;top:calc(100% + 8px);right:0;width:210px;padding:9px;background:rgba(23,24,22,.96);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 18px 50px #0005}
+.drub-menu-panel a{display:flex;justify-content:space-between;align-items:center;padding:15px 12px;color:#f8f7f3;font-size:11px;letter-spacing:.04em;transition:background .2s,color .2s}
+.drub-menu-panel a+a{border-top:1px solid #ffffff20}
+.drub-menu-panel a:hover{background:#ffffff0d;color:#d0a98d}
+.drub-menu-panel a span{color:#d0a98d;font-size:15px}
+@media(max-width:650px){.drub-menu{top:17px;right:7%}.drub-menu summary{padding:11px 12px;gap:13px;font-size:9px}.drub-menu-panel{width:190px}}
+@media(prefers-reduced-motion:reduce){.drub-menu summary span,.drub-menu-panel a{transition:none}}
