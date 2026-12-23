@@ -26,6 +26,23 @@
 @media(max-width:900px){.portfolio-page-intro,.chess-portfolio{padding-left:7%;padding-right:7%}.portfolio-page-intro .portfolio-page-title{align-items:start;flex-direction:column;gap:28px}.chessboard{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.portfolio-page-intro{padding-top:75px;padding-bottom:45px}.portfolio-page-intro .portfolio-page-title{padding-top:48px}.portfolio-page-title h1{font-size:clamp(65px,18vw,100px)}.chess-portfolio{padding-bottom:85px}.chessboard{grid-template-columns:repeat(2,minmax(0,1fr))}.chess-cell{aspect-ratio:1}.photo-slot-label{font-size:7px}.photo-slot-label b{font-size:23px}.chess-cell.photo-slot::before{inset:8px}.portfolio-page-note{font-size:7px;line-height:1.7}}
 
+/* DRUB — homepage hero sluit naadloos aan op de bovenrand */
+.showreel-page,
+.showreel-page main{
+  margin:0!important;
+  padding-top:0!important;
+}
+.showreel-page .showreel-hero{
+  display:block;
+  margin-top:0!important;
+  height:100vh;
+  height:100svh;
+  min-height:600px;
+}
+@media(max-width:650px){
+  .showreel-page .showreel-hero{min-height:620px}
+}
+
 /* DRUB — minimalistische fullscreen project showreel */
 .showreel-page{background:#171816;color:#f8f7f3;scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden}
 .showreel-page main>section{scroll-snap-align:start;scroll-snap-stop:always}
