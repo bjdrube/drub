@@ -929,6 +929,13 @@ body.contact-modal-open{overflow:hidden}
 .drub-pigeon-message p{margin:7px 0 10px;color:#d2d0c8;font-size:11px;line-height:1.7}
 .drub-pigeon-message small{color:#96958d;font-size:8px;letter-spacing:.06em}
 @keyframes pigeon-arrival{from{opacity:0;transform:translateY(9px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.drub-pigeon-flight{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;margin:9px 0 10px;overflow:hidden;border-bottom:1px dashed #d0a98d55}
+.drub-pigeon-flight span{display:inline-block;font-size:23px;animation:pigeon-flight 2.8s ease-in-out infinite}
+.drub-pigeon-flight i{display:block;width:34px;border-top:1px dashed #d0a98d;opacity:.7}
+.drub-pigeon-flight small{font-size:7px;letter-spacing:.14em;color:#d0a98d}
+@keyframes pigeon-flight{0%{transform:translate(-5px,5px) rotate(-12deg)}45%{transform:translate(24px,-5px) rotate(8deg)}70%{transform:translate(40px,2px) rotate(-4deg)}100%{transform:translate(55px,-2px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.drub-pigeon-flight span{animation:none}}
+
 @media(prefers-reduced-motion:reduce){.drub-pigeon-message{animation:none}}
 
 
