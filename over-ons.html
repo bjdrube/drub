@@ -14,7 +14,7 @@
     .about-page{min-height:100vh;background:#171816;color:#f8f7f3;overflow-x:hidden}
     .about-nav{position:fixed;z-index:10;top:30px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center}
     .about-nav .showreel-logo{position:static}
-    .about-nav a.back-link{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #ffffff70;padding:13px 16px;background:#17181655;backdrop-filter:blur(10px)}
+    .about-page-links{display:flex;align-items:center;gap:12px}.about-nav a.back-link{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #ffffff70;padding:13px 16px;background:#17181655;backdrop-filter:blur(10px)}
     .about-nav a.back-link span{color:#d0a98d;padding-left:16px}
     .about-hero{min-height:82vh;padding:180px 10.4% 100px;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(90deg,#171816 0%,rgba(23,24,22,.92) 42%,rgba(23,24,22,.35) 100%),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=85') center/cover}
     .about-eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d0a98d;margin:0 0 34px}
@@ -44,14 +44,14 @@
     .about-contact h2 em{font-family:var(--serif);font-weight:400;color:#d0a98d}
     .about-contact a{display:inline-flex;gap:40px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff70;font-size:11px}
     .about-contact a span{font-size:18px;color:#d0a98d}
-    @media(max-width:700px){.about-nav{top:20px;left:7%;right:7%}.about-nav a.back-link{padding:11px 12px;font-size:9px}.about-hero{min-height:78vh;padding:145px 7% 75px;background-position:60% center}.about-hero h1{font-size:clamp(62px,15vw,94px)}.about-hero>p:last-child{font-size:12px}.about-story{padding:85px 7%;grid-template-columns:1fr;gap:35px}.about-story-copy p{font-size:13px}.about-statement{padding:85px 7%}.about-values{padding:85px 7%}.about-values-head{display:block}.about-values-head>p{margin-top:20px}.about-values-grid{grid-template-columns:1fr;gap:35px}.about-contact{padding:85px 7%}}
+    @media(max-width:700px){.about-nav{top:20px;left:7%;right:7%}.about-nav a.back-link{padding:11px 12px;font-size:9px}.about-page-links{gap:7px}.about-hero{min-height:78vh;padding:145px 7% 75px;background-position:60% center}.about-hero h1{font-size:clamp(62px,15vw,94px)}.about-hero>p:last-child{font-size:12px}.about-story{padding:85px 7%;grid-template-columns:1fr;gap:35px}.about-story-copy p{font-size:13px}.about-statement{padding:85px 7%}.about-values{padding:85px 7%}.about-values-head{display:block}.about-values-head>p{margin-top:20px}.about-values-grid{grid-template-columns:1fr;gap:35px}.about-contact{padding:85px 7%}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
 </head>
 <body class="about-page">
   <header class="about-nav">
     <a class="showreel-logo" href="index.html" aria-label="DRUB — naar home">DRUB<span>®</span></a>
-    <a class="back-link" href="index.html">Terug naar home <span>↗</span></a>
+    <div class="about-page-links"><a class="back-link" href="diensten.html">Diensten <span>↗</span></a><a class="back-link" href="index.html">Terug naar home <span>↗</span></a></div>
   </header>
   <main>
     <section class="about-hero">
