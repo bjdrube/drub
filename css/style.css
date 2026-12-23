@@ -982,3 +982,13 @@ body.contact-modal-open{overflow:hidden}
 @keyframes hero-dot-blink{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.hero-blink-dot{animation:none}}
 
+
+
+/* Mobiel: verwijder de decoratieve pijliconen onderaan de project- en eindsecties. */
+@media (max-width: 650px) {
+  .project-next-link .drub-arrow-icon,
+  .project-next-link i,
+  .showreel-end .project-cta .drub-arrow-icon {
+    display: none !important;
+  }
+}
