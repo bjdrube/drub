@@ -223,3 +223,47 @@ document.querySelectorAll("[data-carousel] .project-carousel-stage").forEach((st
   }, { passive: true });
   stage.addEventListener("pointercancel", () => { tracking = false; }, { passive: true });
 });
+
+
+// DRUB contactvenster en intakeformulier.
+const contactTrigger = document.querySelector(".drub-top-contact");
+const contactModal = document.querySelector("#drub-contact-modal");
+const contactCloseButtons = contactModal ? contactModal.querySelectorAll("[data-contact-close]") : [];
+const intakeToggle = document.querySelector("#drub-intake-toggle");
+const intakeForm = document.querySelector("#drub-intake-form");
+let contactFocusReturn = null;
+const closeContactModal = () => {
+  if (!contactModal) return;
+  contactModal.classList.remove("is-open");
+  contactModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("contact-modal-open");
+  contactTrigger?.focus();
+};
+if (contactTrigger && contactModal) {
+  contactTrigger.addEventListener("click", () => {
+    contactFocusReturn = document.activeElement;
+    contactModal.classList.add("is-open");
+    contactModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("contact-modal-open");
+    contactModal.querySelector(".drub-contact-close")?.focus();
+  });
+  contactCloseButtons.forEach((button) => button.addEventListener("click", closeContactModal));
+  intakeToggle?.addEventListener("click", () => {
+    const isHidden = intakeForm.hidden;
+    intakeForm.hidden = !isHidden;
+    intakeToggle.classList.toggle("is-selected", isHidden);
+    if (isHidden) intakeForm.querySelector("input")?.focus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!contactModal.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeContactModal();
+    if (event.key === "Tab") {
+      const focusable = Array.from(contactModal.querySelectorAll('button:not(:disabled),input:not(:disabled)')).filter((el) => !el.closest("[hidden]"));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+}
