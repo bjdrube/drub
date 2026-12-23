@@ -14,6 +14,13 @@
   <link rel="stylesheet" href="css/menu.css">
   <style>
     .about-page{min-height:100vh;background:#171816;color:#f8f7f3;overflow-x:hidden}
+    /* Menu op deze pagina expliciet boven alle content houden */
+    body.about-page > details.drub-menu{position:fixed!important;z-index:9999!important;top:25px;right:5.2%;display:block}
+    body.about-page > details.drub-menu > summary{position:relative;z-index:2;cursor:pointer;list-style:none}
+    body.about-page > details.drub-menu > summary::-webkit-details-marker{display:none}
+    body.about-page > details.drub-menu[open] > .drub-menu-panel{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important;z-index:10000}
+    @media(max-width:650px){body.about-page > details.drub-menu{top:17px;right:7%}}
+
     .about-nav{position:fixed;z-index:10;top:30px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center}
     .about-nav .showreel-logo{position:static}
     .about-hero{min-height:88vh;padding:155px 10.4% 90px;display:grid;grid-template-columns:1.05fr .85fr;gap:8%;align-items:center;position:relative}
