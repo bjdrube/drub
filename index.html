@@ -27,7 +27,7 @@
 </head>
 <body class="showreel-page">
   <a class="showreel-logo" href="#home" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
-  <a class="drub-top-contact" href="#contact">Neem contact op <span aria-hidden="true">↗</span></a>
+  <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Neem contact op <span aria-hidden="true">↗</span></button>
     <details class="drub-menu">
     <summary>Menu <span aria-hidden="true">＋</span></summary>
     <nav class="drub-menu-panel" aria-label="Hoofdnavigatie">
@@ -36,6 +36,29 @@
       <a href="over-ons.html">Over DRUB <span>↗</span></a>
     </nav>
   </details>
+  <div class="drub-contact-modal" id="drub-contact-modal" aria-hidden="true">
+    <div class="drub-contact-backdrop" data-contact-close></div>
+    <section class="drub-contact-panel" role="dialog" aria-modal="true" aria-labelledby="drub-contact-title">
+      <button class="drub-contact-close" type="button" aria-label="Venster sluiten" data-contact-close>×</button>
+      <p class="eyebrow"><span></span> DRUB® · Contact</p>
+      <h2 id="drub-contact-title">Laten we<br><em>kennismaken.</em></h2>
+      <p class="drub-contact-intro">Heb je een idee, vraag of project? Kies hieronder hoe je contact wilt opnemen.</p>
+      <div class="drub-contact-options">
+        <button type="button" class="drub-contact-option is-pending" disabled><span class="drub-contact-option-icon">↗</span><span><strong>Telefonisch contact</strong><small>Binnenkort beschikbaar</small></span><b>↗</b></button>
+        <button type="button" class="drub-contact-option is-pending" disabled><span class="drub-contact-option-icon">✉</span><span><strong>E-mail</strong><small>Binnenkort beschikbaar</small></span><b>↗</b></button>
+        <button type="button" class="drub-contact-option is-pending" disabled><span class="drub-contact-option-icon">◉</span><span><strong>WhatsApp</strong><small>Binnenkort beschikbaar</small></span><b>↗</b></button>
+        <button type="button" class="drub-contact-option" id="drub-intake-toggle"><span class="drub-contact-option-icon">＋</span><span><strong>Terugbelverzoek</strong><small>Laat weten wanneer we je kunnen bereiken</small></span><b>↗</b></button>
+      </div>
+      <form class="drub-intake-form" id="drub-intake-form" hidden>
+        <p class="drub-intake-title">Vraag een terugbelmoment aan</p>
+        <label>Naam<input name="name" type="text" autocomplete="name" placeholder="Je naam" required></label>
+        <label>Telefoonnummer<input name="phone" type="tel" autocomplete="tel" placeholder="Je telefoonnummer" required></label>
+        <label>Wanneer kunnen we je het beste bellen?<input name="time" type="text" placeholder="Bijvoorbeeld: doordeweeks na 17.00 uur"></label>
+        <p class="drub-intake-note">Het formulier is alvast ingericht. Verzenden wordt geactiveerd zodra de contactgegevens zijn toegevoegd.</p>
+        <button class="drub-intake-submit" type="button" disabled>Terugbelverzoek versturen · binnenkort</button>
+      </form>
+    </section>
+  </div>
   <main id="home">
     <section class="hero showreel-hero" aria-label="Introductie DRUB">
       <div class="hero-image" role="img" aria-label="De zee met rustig bewegende golven"></div>
