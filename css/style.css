@@ -792,44 +792,6 @@
 @media(prefers-reduced-motion:reduce){.drub-top-contact,.drub-top-contact span{transition:none}}
 
 
-/* DRUB — camera/viewfinder-kaders voor belangrijke CTA's */
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit){
-  position:relative;
-  isolation:isolate;
-}
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::before,
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  transition:inset .28s ease,opacity .28s ease;
-  opacity:.9;
-}
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::before{
-  background:
-    linear-gradient(#d0a98d,#d0a98d) left top/13px 1px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) left top/1px 13px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) right top/13px 1px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) right top/1px 13px no-repeat;
-}
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::after{
-  background:
-    linear-gradient(#d0a98d,#d0a98d) left bottom/13px 1px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) left bottom/1px 13px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) right bottom/13px 1px no-repeat,
-    linear-gradient(#d0a98d,#d0a98d) right bottom/1px 13px no-repeat;
-}
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit):hover::before,
-:is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit):hover::after{
-  inset:-4px;
-  opacity:1;
-}
-@media(prefers-reduced-motion:reduce){
- :is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::before,
- :is(.drub-top-contact,.nav-contact,.project-cta,.contact-button,.drub-intake-submit)::after{transition:none}
-}
-
 /* DRUB — fullscreen vergroting van projectfotografie */
 .project-carousel-image{cursor:zoom-in}
 .project-carousel-image:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
@@ -1003,12 +965,3 @@ body.contact-modal-open{overflow:hidden}
 @keyframes hero-dot-blink{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.hero-blink-dot{animation:none}}
 
-
-/* DRUB — duidelijke terug-naar-bovenknop in iedere footer */
-.drub-site-footer{position:relative}
-.back-to-top{display:inline-flex!important;align-items:center;gap:12px;padding:11px 15px;border:1px solid rgba(208,169,141,.55);color:#f8f7f3!important;font-size:9px!important;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,border-color .25s,transform .25s}
-.back-to-top .drub-arrow-icon{width:15px;height:15px;color:#d0a98d;transition:transform .25s}
-.back-to-top:hover{background:#d0a98d18;border-color:#d0a98d;transform:translateY(-2px)}
-.back-to-top:hover .drub-arrow-icon{transform:translateY(-3px)}
-@media(max-width:650px){.drub-site-footer .footer-line{align-items:flex-start;flex-direction:column}.back-to-top{order:2}.drub-site-footer .footer-line>span:last-child{order:3}}
-@media(prefers-reduced-motion:reduce){.back-to-top,.back-to-top .drub-arrow-icon{transition:none}}
