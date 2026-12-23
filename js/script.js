@@ -191,6 +191,18 @@ document.querySelectorAll(".project-carousel-image").forEach((image) => {
     }
   });
 });
+// Eén tik/klik op de vergrote foto brengt je direct terug naar de pagina.
+lightboxImage.setAttribute("role", "button");
+lightboxImage.tabIndex = 0;
+lightboxImage.setAttribute("aria-label", "Foto verkleinen en terug naar project");
+lightboxImage.style.cursor = "zoom-out";
+lightboxImage.addEventListener("click", closeLightbox);
+lightboxImage.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    closeLightbox();
+  }
+});
 lightboxClose.addEventListener("click", closeLightbox);
 lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) closeLightbox();
