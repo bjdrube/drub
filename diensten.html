@@ -165,8 +165,11 @@
     <section class="journey-section journey-redesign" id="werkwijze">
       <div class="journey-scroll-track">
         <div class="journey-stage">
-          <div class="journey-heading"><div><p class="services-kicker">03 / Achter de schermen</p><h2>Van eerste idee<br>naar <em>sterk beeld.</em></h2></div><p>Scroll stap voor stap mee. Van de eerste kennismaking tot het moment waarop jouw beelden klaar zijn om gezien te worden.</p></div>
-          <div class="journey-progress"><span class="journey-progress-fill"></span></div>
+          <div class="journey-heading">
+            <div><p class="services-kicker">03 / Achter de schermen</p><h2>Van eerste idee<br>naar <em>sterk beeld.</em></h2></div>
+            <p>Een goed beeld ontstaat niet zomaar. Reis met ons mee langs de zes stappen van een fotografieopdracht.</p>
+          </div>
+          <div class="journey-progress" aria-hidden="true"><span class="journey-progress-fill"></span></div>
           <div class="journey-experience">
             <div class="journey-copy-panel" aria-live="polite" aria-atomic="true">
               <p class="journey-step-counter">STAP <strong>01</strong><i>/ 06</i></p>
@@ -176,37 +179,42 @@
               <div class="journey-step-result"><span>WAT HET OPLEVERT</span><strong>Heldere doelen en wensen</strong></div>
             </div>
             <div class="journey-visual" aria-hidden="true">
-              <div class="journey-scene-label">DE ROUTE VAN DRUB <span>01 — 06</span></div>
-              <div class="journey-path">
-                <div class="journey-path-line"></div>
-                <div class="journey-path-fill"></div>
-                <div class="journey-waypoints">
-                  <span class="journey-waypoint is-current"><i>01</i></span><span class="journey-waypoint"><i>02</i></span><span class="journey-waypoint"><i>03</i></span><span class="journey-waypoint"><i>04</i></span><span class="journey-waypoint"><i>05</i></span><span class="journey-waypoint"><i>06</i></span>
-                </div>
+              <div class="journey-scene-label"><span>DE ROUTE VAN DRUB</span><span class="journey-scene-index">01 <i>/</i> 06</span></div>
+              <div class="journey-route-canvas">
+                <svg class="journey-route-art" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path class="journey-route-track" d="M9 72 C15 72 17 28 28 28 S39 72 48 72 S58 28 67 28 S78 72 87 72 S93 43 96 43"/>
+                  <path class="journey-route-progress-path" d="M9 72 C15 72 17 28 28 28 S39 72 48 72 S58 28 67 28 S78 72 87 72 S93 43 96 43"/>
+                </svg>
+                <span class="journey-waypoint is-current" style="--x:9%;--y:72%"><i>01</i></span>
+                <span class="journey-waypoint" style="--x:28%;--y:28%"><i>02</i></span>
+                <span class="journey-waypoint" style="--x:48%;--y:72%"><i>03</i></span>
+                <span class="journey-waypoint" style="--x:67%;--y:28%"><i>04</i></span>
+                <span class="journey-waypoint" style="--x:87%;--y:72%"><i>05</i></span>
+                <span class="journey-waypoint" style="--x:96%;--y:43%"><i>06</i></span>
                 <div class="journey-photographer">
                   <span class="photographer-shadow"></span>
-                  <svg viewBox="0 0 120 160" role="img">
-                    <path d="M37 53Q25 62 23 92L16 119Q14 127 23 130L34 130 45 93 47 128 43 151Q42 157 50 158L63 158Q70 157 68 150L67 126 78 96 87 126Q90 133 98 129L105 125 91 81Q87 62 75 54Z" fill="#292b27" stroke="#d0a98d" stroke-width="2"/>
-                    <path d="M38 59Q57 44 78 59L86 96Q61 108 29 94Z" fill="#d0a98d"/>
-                    <path d="M43 49Q38 38 43 24Q47 9 64 10Q83 11 84 30L80 50Q65 62 49 51Z" fill="#c99573"/>
-                    <path d="M39 28Q38 7 62 5Q85 6 88 27L79 25Q70 17 55 21L44 34Z" fill="#252722"/>
-                    <path d="M45 32Q53 27 61 31M69 31Q77 27 82 32" fill="none" stroke="#292b27" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M57 42Q64 46 72 41" fill="none" stroke="#704d3b" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M37 61L20 82 12 104Q10 111 17 114L23 115 42 88M78 62L93 78 102 96" fill="none" stroke="#c99573" stroke-width="10" stroke-linecap="round"/>
-                    <path d="M82 75L102 85 108 105 91 111 78 93Z" fill="#252722" stroke="#f2e8dc" stroke-width="2"/>
-                    <rect x="86" y="79" width="27" height="22" rx="4" fill="#292b27" stroke="#d0a98d" stroke-width="2"/>
-                    <circle cx="100" cy="90" r="7" fill="#d0a98d" stroke="#f2e8dc" stroke-width="2"/>
-                    <circle cx="100" cy="90" r="3" fill="#292b27"/>
-                    <path d="M47 125L42 151Q41 158 49 158H61Q68 158 67 151L65 126M76 126L83 151Q85 158 93 156L101 153 94 126" fill="#292b27" stroke="#d0a98d" stroke-width="2"/>
-                    <path d="M43 157H62M85 156H102" stroke="#d0a98d" stroke-width="4" stroke-linecap="round"/>
+                  <svg viewBox="0 0 100 140">
+                    <path d="M35 48 25 58 18 91 26 96 39 70 40 91 34 119 45 122 51 96 57 122 69 119 62 91 64 69 77 94 85 89 73 56 62 47Z" fill="#343a35" stroke="#d0a98d" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M37 48 49 43 64 48 72 76 60 85 31 77Z" fill="#d0a98d"/>
+                    <path d="M40 25Q40 9 54 9Q69 9 70 26L66 43Q58 52 47 43Z" fill="#c99573"/>
+                    <path d="M38 26Q35 8 53 5Q71 5 74 24L66 21Q56 16 45 24L41 31Z" fill="#252a26"/>
+                    <path d="M45 31Q49 29 52 31M60 31Q64 29 67 31" fill="none" stroke="#342a24" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M52 39Q57 42 62 39" fill="none" stroke="#875f4b" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M37 52 27 64 38 72 47 62M66 51 77 62 66 73 58 62" fill="none" stroke="#c99573" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 58 58 54 70 65 64 78 46 79 36 68Z" fill="#252a26" stroke="#e9e3d8" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="43" y="57" width="23" height="17" rx="3" fill="#343a35" stroke="#d0a98d" stroke-width="1.7"/>
+                    <circle cx="55" cy="65.5" r="5.6" fill="#d0a98d" stroke="#f4eee4" stroke-width="1.5"/>
+                    <circle cx="55" cy="65.5" r="2.4" fill="#343a35"/>
+                    <path d="M32 119 29 127Q28 131 33 132H46L48 127 45 120M58 120 58 128Q58 132 63 132H76L77 127 69 119" fill="#202521" stroke="#d0a98d" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M31 132H47M61 132H77" stroke="#d0a98d" stroke-width="2.5" stroke-linecap="round"/>
                   </svg>
                   <span class="photographer-tag">DRUB</span>
                 </div>
               </div>
-              <div class="journey-visual-caption"><span>VAN IDEE NAAR RESULTAAT</span><span class="journey-scroll-cue">SCROLL OM VERDER TE GAAN <b>↓</b></span></div>
+              <div class="journey-visual-caption"><span>VAN IDEE NAAR RESULTAAT</span><span class="journey-scroll-cue">SCROLL OM TE ONTDEKKEN <b>↓</b></span></div>
             </div>
           </div>
-          <div class="journey-mobile-note">Scroll verder om de volgende stap te ontdekken <span>↓</span></div>
+          <div class="journey-mobile-note">Scroll verder voor de volgende stap <span>↓</span></div>
         </div>
       </div>
     </section>
