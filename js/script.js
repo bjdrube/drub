@@ -267,3 +267,78 @@ if (contactTrigger && contactModal) {
     }
   });
 }
+
+
+/* DRUB — interactief beeldarchief: kaarten komen filmisch in beeld en openen een projectviewer */
+const archiveCards = Array.from(document.querySelectorAll("[data-archive-card]"));
+const archiveViewer = document.querySelector(".archive-viewer");
+if (archiveCards.length && archiveViewer) {
+  const archiveProjects = [
+    {number:"01 / 04",title:"Ruimte met karakter.",category:"Interieur · Architectuur",images:["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=88"]},
+    {number:"02 / 04",title:"Mensen maken merken.",category:"Bedrijf · Portret",images:["https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88"]},
+    {number:"03 / 04",title:"Oog voor detail.",category:"Product · Detail",images:["https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=2200&q=88"]},
+    {number:"04 / 04",title:"Gemaakt om bij te blijven.",category:"Campagne · Branding",images:["https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=88","https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=88"]}
+  ];
+  const viewerNumber = archiveViewer.querySelector(".archive-viewer-number");
+  const viewerTitle = archiveViewer.querySelector(".archive-viewer-title");
+  const viewerCategory = archiveViewer.querySelector(".archive-viewer-category");
+  const viewerImage = archiveViewer.querySelector(".archive-viewer-image");
+  const viewerCounter = archiveViewer.querySelector(".archive-viewer-counter");
+  let activeProject = 0;
+  let activeImage = 0;
+  let archiveReturnFocus = null;
+  const renderArchiveViewer = () => {
+    const project = archiveProjects[activeProject];
+    viewerNumber.textContent = project.number;
+    viewerTitle.textContent = project.title;
+    viewerCategory.textContent = project.category;
+    viewerImage.src = project.images[activeImage];
+    viewerImage.alt = project.title + " — beeld " + (activeImage + 1);
+    viewerCounter.textContent = String(activeImage + 1).padStart(2,"0") + " / " + String(project.images.length).padStart(2,"0");
+  };
+  const openArchiveViewer = (index, trigger) => {
+    activeProject = index;
+    activeImage = 0;
+    archiveReturnFocus = trigger;
+    renderArchiveViewer();
+    archiveViewer.classList.add("is-open");
+    archiveViewer.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    archiveViewer.querySelector(".archive-viewer-close").focus();
+  };
+  const closeArchiveViewer = () => {
+    archiveViewer.classList.remove("is-open");
+    archiveViewer.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    archiveReturnFocus?.focus();
+  };
+  archiveCards.forEach((card,index) => {
+    card.addEventListener("click",(event) => {
+      event.preventDefault();
+      openArchiveViewer(index,card);
+    });
+  });
+  archiveViewer.querySelector(".archive-viewer-close").addEventListener("click",closeArchiveViewer);
+  archiveViewer.querySelector("[data-archive-prev]").addEventListener("click",() => {
+    activeImage--;
+    if(activeImage<0){activeProject=(activeProject+archiveProjects.length-1)%archiveProjects.length;activeImage=archiveProjects[activeProject].images.length-1;}
+    renderArchiveViewer();
+  });
+  archiveViewer.querySelector("[data-archive-next]").addEventListener("click",() => {
+    activeImage++;
+    if(activeImage>=archiveProjects[activeProject].images.length){activeProject=(activeProject+1)%archiveProjects.length;activeImage=0;}
+    renderArchiveViewer();
+  });
+  document.addEventListener("keydown",(event) => {
+    if(!archiveViewer.classList.contains("is-open")) return;
+    if(event.key==="Escape") closeArchiveViewer();
+    if(event.key==="ArrowRight") archiveViewer.querySelector("[data-archive-next]").click();
+    if(event.key==="ArrowLeft") archiveViewer.querySelector("[data-archive-prev]").click();
+  });
+  if("IntersectionObserver" in window){
+    const archiveObserver=new IntersectionObserver((entries,observer)=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});
+    },{threshold:.14});
+    archiveCards.forEach(card=>archiveObserver.observe(card));
+  } else archiveCards.forEach(card=>card.classList.add("is-visible"));
+}
