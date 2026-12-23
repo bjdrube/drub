@@ -8,7 +8,7 @@
  if(!map||!stops.length||!traveler)return;
  if(path){const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;requestAnimationFrame(()=>path.style.strokeDashoffset=0)}
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let active=0,pausedUntil=0,timer=null;
- const move=(i)=>{const m=map.getBoundingClientRect(),r=stops[i].getBoundingClientRect();traveler.style.left=(r.left-m.left+r.width*.22)+'px';traveler.style.top=(r.top-m.top+10)+'px'};
+ const move=(i)=>{const m=map.getBoundingClientRect(),r=stops[i].getBoundingClientRect();traveler.style.left=(r.left-m.left+r.width/2)+'px';const y=i<3?(r.top-m.top-38):(r.bottom-m.top-38);traveler.style.top=y+'px'};
  const select=(i,user=false)=>{
   active=(i+stops.length)%stops.length;const s=stops[active];
   stops.forEach((el,n)=>{el.classList.toggle('is-active',n===active);el.setAttribute('aria-pressed',String(n===active))});
