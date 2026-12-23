@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
   <style>
     .about-page{min-height:100vh;background:#171816;color:#f8f7f3;overflow-x:hidden}
     .about-nav{position:fixed;z-index:10;top:30px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center}
@@ -51,8 +52,18 @@
 <body class="about-page">
   <header class="about-nav">
     <a class="showreel-logo" href="index.html" aria-label="DRUB — naar home">DRUB<span>®</span></a>
-    <div class="about-page-links"><a class="back-link" href="diensten.html">Diensten <span>↗</span></a><a class="back-link" href="index.html">Terug naar home <span>↗</span></a></div>
+    
   </header>
+  <details class="drub-menu">
+    <summary>Menu <span aria-hidden="true">＋</span></summary>
+    <nav class="drub-menu-panel" aria-label="Hoofdnavigatie">
+      <a href="portfolio.html">Portfolio <span>↗</span></a>
+      <a href="diensten.html">Diensten <span>↗</span></a>
+      <a href="index.html#contact">Start een project <span>↗</span></a>
+      <a href="over-ons.html">Over DRUB <span>↗</span></a>
+    </nav>
+  </details>
+
   <main>
     <section class="about-hero">
       <p class="about-eyebrow">Over DRUB · Zakelijke fotografie</p>
