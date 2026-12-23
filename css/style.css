@@ -825,3 +825,38 @@ body.lightbox-open{overflow:hidden}
   .drub-lightbox-close{top:12px;right:12px}
 }
 @media(prefers-reduced-motion:reduce){.drub-lightbox{transition:none}}
+
+
+/* DRUB — contactkeuze in een rustige fullscreen pop-up */
+.drub-top-contact{font-family:var(--sans);cursor:pointer}
+body.contact-modal-open{overflow:hidden}
+.drub-contact-modal{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.drub-contact-modal.is-open{opacity:1;visibility:visible}
+.drub-contact-backdrop{position:absolute;inset:0;background:rgba(9,10,9,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.drub-contact-panel{position:relative;z-index:1;width:min(100%,560px);max-height:min(90vh,850px);overflow:auto;padding:clamp(28px,5vw,54px);color:#f8f7f3;background:#1b1c19;border:1px solid rgba(255,255,255,.15);box-shadow:0 28px 90px #0008}
+.drub-contact-close{position:absolute;top:17px;right:20px;width:40px;height:40px;border:1px solid #ffffff35;border-radius:50%;background:transparent;color:#fff;font-size:27px;font-weight:300;cursor:pointer}
+.drub-contact-panel>.eyebrow{margin:0 0 22px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#d0a98d}
+.drub-contact-panel h2{margin:0;font-family:var(--serif);font-size:clamp(42px,7vw,65px);font-weight:400;line-height:.96;letter-spacing:-.035em}
+.drub-contact-panel h2 em{color:#d0a98d;font-weight:400}
+.drub-contact-intro{max-width:390px;margin:18px 0 25px;color:#c5c5bd;font-size:13px;line-height:1.7}
+.drub-contact-options{border-top:1px solid #ffffff25}
+.drub-contact-option{width:100%;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:14px;padding:17px 0;border:0;border-bottom:1px solid #ffffff25;background:transparent;color:#f8f7f3;text-align:left;cursor:pointer;transition:padding .2s,color .2s}
+.drub-contact-option:not(:disabled):hover{padding-left:7px;color:#d0a98d}
+.drub-contact-option:disabled{opacity:.48;cursor:default}
+.drub-contact-option-icon{display:grid;place-items:center;width:30px;height:30px;border:1px solid #d0a98d80;border-radius:50%;color:#d0a98d;font-size:16px}
+.drub-contact-option strong{display:block;font-size:12px;font-weight:600;letter-spacing:.04em}
+.drub-contact-option small{display:block;margin-top:5px;color:#aaa99f;font-size:10px}
+.drub-contact-option>b{color:#d0a98d;font-size:17px;font-weight:400}
+.drub-contact-option.is-selected{color:#d0a98d}
+.drub-intake-form{padding-top:22px}
+.drub-intake-form[hidden]{display:none}
+.drub-intake-title{margin:0 0 16px;font-family:var(--serif);font-size:25px;color:#d0a98d}
+.drub-intake-form label{display:block;margin:13px 0;color:#ddd;font-size:10px;letter-spacing:.05em}
+.drub-intake-form input{display:block;width:100%;margin-top:7px;padding:12px 13px;border:1px solid #ffffff30;background:#ffffff08;color:#fff;font:inherit;font-size:13px;outline:none}
+.drub-intake-form input:focus{border-color:#d0a98d}
+.drub-intake-form input::placeholder{color:#888}
+.drub-intake-note{color:#aaa99f;font-size:10px;line-height:1.6}
+.drub-intake-submit{width:100%;margin-top:8px;padding:14px;border:1px solid #ffffff25;background:#ffffff0b;color:#aaa99f;font-size:10px;letter-spacing:.06em;text-transform:uppercase;cursor:not-allowed}
+.drub-contact-close:focus-visible,.drub-contact-option:focus-visible{outline:2px solid #d0a98d;outline-offset:4px}
+@media(max-width:650px){.drub-contact-modal{padding:12px}.drub-contact-panel{padding:34px 23px 26px;max-height:92vh}.drub-contact-panel h2{font-size:47px}.drub-contact-intro{font-size:12px}.drub-contact-option{padding:15px 0}}
+@media(prefers-reduced-motion:reduce){.drub-contact-modal,.drub-contact-option{transition:none}}
