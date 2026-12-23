@@ -11,3 +11,19 @@
 .drub-menu-panel a span{color:#d0a98d;font-size:15px}
 @media(max-width:650px){.drub-menu{top:17px;right:7%}.drub-menu summary{padding:11px 12px;gap:13px;font-size:9px}.drub-menu-panel{width:190px}}
 @media(prefers-reduced-motion:reduce){.drub-menu summary span,.drub-menu-panel a{transition:none}}
+
+
+/* DRUB — consistente vectorpijlen, ook op mobiele schermen */
+.drub-arrow-icon{display:inline-block;width:1em;height:1em;vertical-align:-.16em;overflow:visible;flex:0 0 auto}
+.drub-arrow-icon path{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.drub-menu-panel a span .drub-arrow-icon{width:15px;height:15px}
+.drub-top-contact .drub-arrow-icon{width:15px;height:15px;color:#d0a98d;transition:transform .25s}
+.drub-top-contact:hover .drub-arrow-icon{transform:translate(2px,-2px)}
+.project-next-link i .drub-arrow-icon,.round-link b .drub-arrow-icon{width:17px;height:17px}
+.project-next-link b .drub-arrow-icon{width:15px;height:15px}
+.archive-viewer-controls button .drub-arrow-icon{width:19px;height:19px}
+@media(max-width:650px){
+ .drub-arrow-icon{width:1em;height:1em}
+ .drub-top-contact .drub-arrow-icon{width:13px;height:13px}
+}
+@media(prefers-reduced-motion:reduce){.drub-top-contact .drub-arrow-icon{transition:none}}
