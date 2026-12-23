@@ -996,3 +996,9 @@ body.contact-modal-open{overflow:hidden}
 /* De postduifmelding is nu één gewone, doorlopende tekstregel. */
 .drub-pigeon-message{display:block;grid-template-columns:none}
 .drub-pigeon-message p{margin:0;font-size:12px;line-height:1.7}
+
+
+/* DRUB — subtiel knipperende punt in de hero-tagline */
+.hero-blink-dot{display:inline-block;animation:hero-dot-blink 1.15s steps(2,start) infinite}
+@keyframes hero-dot-blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.hero-blink-dot{animation:none}}
