@@ -953,3 +953,8 @@ body.contact-modal-open{overflow:hidden}
  .drub-top-contact .drub-arrow-icon{width:13px;height:13px}
 }
 @media(prefers-reduced-motion:reduce){.drub-top-contact .drub-arrow-icon{transition:none}}
+
+
+/* De postduifmelding is nu één gewone, doorlopende tekstregel. */
+.drub-pigeon-message{display:block;grid-template-columns:none}
+.drub-pigeon-message p{margin:0;font-size:12px;line-height:1.7}
