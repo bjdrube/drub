@@ -1002,3 +1002,13 @@ body.contact-modal-open{overflow:hidden}
 .hero-blink-dot{display:inline-block;animation:hero-dot-blink 1.15s steps(2,start) infinite}
 @keyframes hero-dot-blink{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.hero-blink-dot{animation:none}}
+
+
+/* DRUB — duidelijke terug-naar-bovenknop in iedere footer */
+.drub-site-footer{position:relative}
+.back-to-top{display:inline-flex!important;align-items:center;gap:12px;padding:11px 15px;border:1px solid rgba(208,169,141,.55);color:#f8f7f3!important;font-size:9px!important;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,border-color .25s,transform .25s}
+.back-to-top .drub-arrow-icon{width:15px;height:15px;color:#d0a98d;transition:transform .25s}
+.back-to-top:hover{background:#d0a98d18;border-color:#d0a98d;transform:translateY(-2px)}
+.back-to-top:hover .drub-arrow-icon{transform:translateY(-3px)}
+@media(max-width:650px){.drub-site-footer .footer-line{align-items:flex-start;flex-direction:column}.back-to-top{order:2}.drub-site-footer .footer-line>span:last-child{order:3}}
+@media(prefers-reduced-motion:reduce){.back-to-top,.back-to-top .drub-arrow-icon{transition:none}}
