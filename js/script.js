@@ -246,20 +246,28 @@ const intakeForm = document.querySelector("#drub-intake-form");
 const pigeonToggle = document.querySelector("#drub-pigeon-toggle");
 const pigeonMessage = document.querySelector("#drub-pigeon-message");
 let contactFocusReturn = null;
+const openContactModal = (trigger) => {
+  if (!contactModal) return;
+  contactFocusReturn = trigger || document.activeElement;
+  contactModal.classList.add("is-open");
+  contactModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("contact-modal-open");
+  contactModal.querySelector(".drub-contact-close")?.focus();
+};
 const closeContactModal = () => {
   if (!contactModal) return;
   contactModal.classList.remove("is-open");
   contactModal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("contact-modal-open");
-  contactTrigger?.focus();
+  (contactFocusReturn || contactTrigger)?.focus();
 };
 if (contactTrigger && contactModal) {
-  contactTrigger.addEventListener("click", () => {
-    contactFocusReturn = document.activeElement;
-    contactModal.classList.add("is-open");
-    contactModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("contact-modal-open");
-    contactModal.querySelector(".drub-contact-close")?.focus();
+  contactTrigger.addEventListener("click", () => openContactModal(contactTrigger));
+  document.querySelectorAll("[data-open-contact]").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      openContactModal(trigger);
+    });
   });
   contactCloseButtons.forEach((button) => button.addEventListener("click", closeContactModal));
   pigeonToggle?.addEventListener("click", () => {
