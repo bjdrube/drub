@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171816">
-  <meta name="description" content="Portfolio van DRUB — zakelijke fotografie met karakter.">
+  <meta name="description" content="Ontdek het portfolio van DRUB — fotografie met karakter.">
   <title>Portfolio — DRUB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
-<body>
+<body class="portfolio-archive">
   <div class="topline"><span>Onafhankelijke fotografiestudio</span><span>Nederland · Beschikbaar voor opdrachten</span></div>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="DRUB homepagina">DRUB<span>®</span></a>
@@ -22,38 +22,44 @@
     </nav>
   </header>
   <main>
-    <section class="portfolio-page-intro">
-      <div class="section-meta"><span>DRUB — Geselecteerd werk</span><span>Portfolio · 2026</span></div>
-      <div class="portfolio-page-title">
-        <h1>Beelden met<br><em>betekenis.</em></h1>
-        <p>Een verzameling beelden die verhalen vertellen. Elk beeld krijgt de ruimte — in een ritme van licht en donker.</p>
+    <section class="archive-intro">
+      <div class="section-meta"><span>DRUB — Het beeldarchief</span><span>Geselecteerd werk · 01—04</span></div>
+      <div class="archive-heading">
+        <div><p class="archive-kicker">Een collectie in beweging</p><h1>Werk dat<br><em>blijft hangen.</em></h1></div>
+        <p class="archive-description">Elk project een eigen verhaal. Blader door het archief, ontdek de details en laat je meenemen door het beeld.</p>
       </div>
+      <div class="archive-index"><span>Blader door de collectie</span><span>Scroll om te ontdekken <i>↓</i></span></div>
     </section>
-    <section class="chess-portfolio" aria-label="Portfolio fotogrid">
-      <div class="chessboard">
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>01</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>02</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>03</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>04</b>Jouw foto</span></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>05</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>06</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>07</b>Jouw foto</span></div>
-        <div class="chess-cell empty-light"></div>
-        <div class="chess-cell photo-slot"><span class="photo-slot-label"><b>08</b>Jouw foto</span></div>
+    <section class="archive-shelf" aria-label="Projecten in het portfolio">
+      <div class="archive-grid">
+        <a class="archive-card archive-card-wide" href="#project-detail-01" data-archive-card data-project="01">
+          <div class="archive-card-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=88" alt="Lichte woonkamer met minimalistisch interieur" loading="lazy"><span class="archive-card-stamp">DRUB® / 01</span><span class="archive-card-open">Bekijk project <b>↗</b></span></div>
+          <div class="archive-card-meta"><div><span>01 — Interieur · Architectuur</span><h2>Ruimte met <em>karakter.</em></h2></div><span class="archive-card-count">04 beelden</span></div>
+        </a>
+        <a class="archive-card archive-card-narrow" href="#project-detail-02" data-archive-card data-project="02">
+          <div class="archive-card-image"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=88" alt="Team werkt samen aan een project" loading="lazy"><span class="archive-card-stamp">DRUB® / 02</span><span class="archive-card-open">Bekijk project <b>↗</b></span></div>
+          <div class="archive-card-meta"><div><span>02 — Bedrijf · Portret</span><h2>Mensen maken <em>merken.</em></h2></div><span class="archive-card-count">04 beelden</span></div>
+        </a>
+        <a class="archive-card archive-card-narrow archive-card-lower" href="#project-detail-03" data-archive-card data-project="03">
+          <div class="archive-card-image"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=88" alt="Gestileerd productdetail in zacht daglicht" loading="lazy"><span class="archive-card-stamp">DRUB® / 03</span><span class="archive-card-open">Bekijk project <b>↗</b></span></div>
+          <div class="archive-card-meta"><div><span>03 — Product · Detail</span><h2>Oog voor <em>detail.</em></h2></div><span class="archive-card-count">04 beelden</span></div>
+        </a>
+        <a class="archive-card archive-card-wide archive-card-last" href="#project-detail-04" data-archive-card data-project="04">
+          <div class="archive-card-image"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=88" alt="Moderne creatieve werkruimte" loading="lazy"><span class="archive-card-stamp">DRUB® / 04</span><span class="archive-card-open">Bekijk project <b>↗</b></span></div>
+          <div class="archive-card-meta"><div><span>04 — Campagne · Branding</span><h2>Gemaakt om <em>bij te blijven.</em></h2></div><span class="archive-card-count">04 beelden</span></div>
+        </a>
       </div>
-      <div class="portfolio-page-note"><span>Een selectie in beeld</span><span>Fotografie · DRUB</span></div>
+      <div class="archive-bottomline"><span>Een selectie uit het DRUB-archief</span><span>Fotografie met karakter · © DRUB</span></div>
     </section>
+    <section class="archive-outro"><p class="archive-kicker">Jouw verhaal verdient aandacht</p><h2>Volgende kaart.<br><em>Jouw merk?</em></h2><a href="index.html#contact">Start een project <span>↗</span></a></section>
   </main>
   <footer class="portfolio-page-footer">
     <a class="wordmark" href="index.html">DRUB<span>®</span></a>
-    <div class="footer-line"><span>Onafhankelijke fotografiestudio · Netherlands</span><a href="#">Terug naar boven ↑</a><span>© <span id="year"></span> DRUB</span></div>
+    <div class="footer-line"><span>Onafhankelijke fotografiestudio · Netherlands</span><a href="#">Terug naar boven ↑</a><span>© 2026 DRUB</span></div>
   </footer>
+  <div class="archive-viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project bekijken">
+    <button class="archive-viewer-close" type="button" aria-label="Sluiten">×</button>
+    <span class="archive-viewer-number"></span><h2 class="archive-viewer-title"></h2><p class="archive-viewer-category"></p><img class="archive-viewer-image" alt=""><div class="archive-viewer-controls"><button type="button" data-archive-prev aria-label="Vorig project">←</button><span class="archive-viewer-counter"></span><button type="button" data-archive-next aria-label="Volgend project">→</button></div>
+  </div>
 </body>
 </html>
