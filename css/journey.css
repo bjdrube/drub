@@ -5,7 +5,7 @@
 .journey-instruction i{height:1px;width:42px;background:#ffffff30}
 .journey-live-dot{width:6px;height:6px;border-radius:50%;background:#d0a98d;box-shadow:0 0 12px #d0a98d;animation:journeyPulse 1.8s infinite}
 @keyframes journeyPulse{50%{opacity:.35;box-shadow:0 0 2px #d0a98d}}
-.journey-map-redesign{min-height:600px}
+.journey-map-redesign{min-height:650px}
 .journey-grid-redesign{min-height:600px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:245px 245px;column-gap:5%;row-gap:110px}
 .journey-grid-redesign .journey-step{min-height:230px;padding:24px 20px 22px 0;margin:0;text-align:left;border:0;border-top:1px solid #ffffff30;background:linear-gradient(180deg,#ffffff06,transparent 58%);color:inherit;cursor:pointer;opacity:1;transform:none;transition:background .35s,border-color .35s}
 .journey-grid-redesign .journey-step:nth-child(n+4){grid-row:2}
