@@ -1,82 +1,19 @@
 <!doctype html>
-<html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171816">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="description" content="Maak kennis met de fotograaf achter DRUB. Persoonlijke zakelijke fotografie met karakter.">
-  <title>Over mij — DRUB Fotografie</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/menu.css">
-  <style>
-    .about-page{min-height:100vh;background:#171816;color:#f8f7f3;overflow-x:hidden}
-    /* Menu op deze pagina expliciet boven alle content houden */
-    body.about-page > details.drub-menu{position:fixed!important;z-index:9999!important;top:25px;right:5.2%;display:block}
-    body.about-page > details.drub-menu > summary{position:relative;z-index:2;cursor:pointer;list-style:none}
-    body.about-page > details.drub-menu > summary::-webkit-details-marker{display:none}
-    body.about-page > details.drub-menu[open] > .drub-menu-panel{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important;z-index:10000}
-    @media(max-width:650px){body.about-page > details.drub-menu{top:17px;right:7%}}
-
-    .about-nav{position:fixed;z-index:10;top:30px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center}
-    .about-nav .showreel-logo{position:static}
-    .about-hero{min-height:88vh;padding:155px 10.4% 90px;display:grid;grid-template-columns:1.05fr .85fr;gap:8%;align-items:center;position:relative}
-    .about-eyebrow,.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d0a98d;margin:0 0 28px}
-    .about-hero h1{font:500 clamp(65px,8.3vw,116px)/.88 var(--display);letter-spacing:-.095em;max-width:760px;margin:0}
-    .about-hero h1 em,.about-story h2 em,.about-statement em,.about-contact h2 em{font-family:var(--serif);font-weight:400;color:#d0a98d}
-    .about-hero-copy{max-width:470px;color:#c9c6bd;font-size:14px;line-height:1.9;margin:32px 0 0}
-    .about-portrait{position:relative;min-height:540px;height:min(62vw,690px);background:linear-gradient(145deg,#34352f,#242520 60%,#171816);display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .about-portrait:before,.about-portrait:after{content:"";position:absolute;border:1px solid #d0a98d55;border-radius:50%;width:75%;aspect-ratio:1}
-    .about-portrait:after{width:55%;border-color:#ffffff20}
-    .portrait-placeholder{position:relative;z-index:1;text-align:center;padding:25px}
-    .portrait-placeholder strong{display:block;font:500 clamp(52px,7vw,92px)/1 var(--display);letter-spacing:-.09em;color:#f8f7f3}
-    .portrait-placeholder span{display:block;margin-top:16px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#d0a98d}
-    .portrait-caption{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#c9c6bd}
-    .about-story{padding:120px 10.4%;display:grid;grid-template-columns:.75fr 1.25fr;gap:12%;align-items:start;background:#efeee9;color:#191a18}
-    .about-story .eyebrow{color:#a8795c;margin:8px 0}
-    .about-story h2{font:500 clamp(42px,5vw,68px)/1 var(--display);letter-spacing:-.075em;margin:0}
-    .about-story h2 em{color:#a8795c}
-    .about-story-copy{max-width:590px}
-    .about-story-copy p{font-size:14px;line-height:2;color:#66665f;margin:0 0 22px}
-    .about-statement{padding:115px 10.4%;background:#22231f}
-    .about-statement p{font:500 clamp(38px,6vw,78px)/1.08 var(--display);letter-spacing:-.07em;max-width:1000px;margin:0}
-    .about-approach{padding:110px 10.4% 125px;background:#efeee9;color:#191a18}
-    .about-approach-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
-    .about-approach h2{font:500 clamp(38px,5vw,64px)/1 var(--display);letter-spacing:-.07em;margin:0}
-    .about-approach-head>p{max-width:330px;color:#77766f;font-size:12px;line-height:1.8;margin:0}
-    .about-approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-    .about-approach article{border-top:1px solid #c9c6bd;padding-top:20px}
-    .about-approach small{font-size:9px;letter-spacing:.16em;color:#a8795c}
-    .about-approach h3{font-size:20px;letter-spacing:-.04em;margin:20px 0 10px}
-    .about-approach article p{font-size:12px;line-height:1.9;color:#77766f;max-width:300px;margin:0}
-    .about-personal{padding:100px 10.4%;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;background:#d0a98d;color:#191a18}
-    .about-personal h2{font:500 clamp(42px,5.5vw,72px)/.95 var(--display);letter-spacing:-.08em;margin:0}
-    .about-personal p{font-size:14px;line-height:1.9;max-width:480px;color:#40352e}
-    .about-contact{padding:110px 10.4%;background:#171816;color:#f8f7f3}
-    .about-contact .eyebrow{color:#c9c6bd}
-    .about-contact h2{font:500 clamp(58px,8vw,108px)/.9 var(--display);letter-spacing:-.09em;margin:28px 0 42px}
-    .about-contact a{display:inline-flex;gap:40px;align-items:center;padding:16px 0;border-bottom:1px solid #ffffff70;font-size:11px}
-    .about-contact a span{font-size:18px;color:#d0a98d}
-    @media(max-width:800px){.about-hero{grid-template-columns:1fr;gap:42px;padding:145px 7% 75px}.about-hero h1{font-size:clamp(62px,13vw,94px)}.about-portrait{min-height:400px;height:110vw;max-height:600px}.about-story{padding:85px 7%;grid-template-columns:1fr;gap:35px}.about-story-copy p{font-size:13px}.about-statement{padding:85px 7%}.about-approach{padding:85px 7%}.about-approach-head{display:block}.about-approach-head>p{margin-top:20px}.about-approach-grid{grid-template-columns:1fr;gap:35px}.about-personal{padding:80px 7%;grid-template-columns:1fr;gap:20px}.about-contact{padding:85px 7%}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-  </style>
-</head>
-<body class="about-page">
-  <header class="about-nav">
-    <a class="showreel-logo" href="index.html" aria-label="DRUB — naar home">DRUB<span>®</span></a>
-  </header>
-<button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171816">
+<meta name="description" content="Maak kennis met DRUB: een onafhankelijke webstudio voor onderscheidende websites en digitale ervaringen."><title>Over DRUB — Webdesign & websitebouw</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css">
+<script src="js/script.js" defer></script></head><body class="about-page webstudio-page" id="top">  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
+  <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
     <details class="drub-menu">
     <summary>Menu <span aria-hidden="true">＋</span></summary>
     <nav class="drub-menu-panel" aria-label="Hoofdnavigatie">
-      <a href="portfolio.html">Portfolio <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a href="diensten.html">Diensten <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a href="over-ons.html">Over DRUB <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-    </nav>
-  </details>
+      <a href="portfolio.html">Werk <span>↗</span></a>
+      <a href="diensten.html">Diensten <span>↗</span></a>
+      <a href="over-ons.html">Over DRUB <span>↗</span></a>
+    </nav>  </details>
   <div class="drub-contact-modal" id="drub-contact-modal" aria-hidden="true">
     <div class="drub-contact-backdrop" data-contact-close></div>
     <section class="drub-contact-panel" role="dialog" aria-modal="true" aria-labelledby="drub-contact-title">
@@ -104,51 +41,7 @@
         <button class="drub-intake-submit" type="button" disabled>Terugbelverzoek versturen · binnenkort</button>
       </form>
     </section>
-  </div>
-
-
-  <main>
-    <section class="about-hero">
-      <div>
-        <p class="about-eyebrow">Over DRUB · De persoon achter de camera</p>
-        <h1>Even<br>voorstellen.<br><em>Ik ben [jouw naam].</em></h1>
-        <p class="about-hero-copy">Achter DRUB staat een fotograaf met oog voor karakter, gevoel voor beeld en aandacht voor het verhaal achter een merk. Geen afstandelijk bureau, maar persoonlijk contact en korte lijnen.</p>
-      </div>
-      <div class="about-portrait" role="img" aria-label="Ruimte voor een portretfoto van de fotograaf">
-        <div class="portrait-placeholder"><strong>DRUB</strong><span>Jouw portret komt hier</span></div>
-        <div class="portrait-caption"><span>De persoon achter DRUB</span><span>01 / 04</span></div>
-      </div>
-    </section>
-
-    <section class="about-story">
-      <div><p class="eyebrow">01 / Even kennismaken</p><h2>Het gezicht<br>achter <em>het beeld.</em></h2></div>
-      <div class="about-story-copy">
-        <p>Leuk dat je er bent. DRUB is ontstaan vanuit een liefde voor fotografie en de kracht van een goed beeld. Beelden kunnen een gevoel oproepen, een verhaal vertellen en laten zien wat woorden soms niet kunnen.</p>
-        <p>In mijn werk zoek ik naar dat eigen karakter. Ik kijk naar mensen, plekken, details en momenten die samen laten zien waar een organisatie voor staat. Daarbij geloof ik in een persoonlijke aanpak: eerst kennismaken, goed luisteren en dan samen iets maken dat klopt.</p>
-        <p><em>[Hier voegen we later jouw persoonlijke achtergrond, het ontstaan van DRUB en je eigen verhaal toe.]</em></p>
-      </div>
-    </section>
-
-    <section class="about-statement"><p>Een camera legt vast wat er is. <em>Aandacht maakt zichtbaar</em> wat bijzonder is.</p></section>
-
-    <section class="about-approach">
-      <div class="about-approach-head"><h2>Hoe ik kijk<br>en werk.</h2><p>Een persoonlijke samenwerking, met ruimte voor ideeën en oog voor het eindresultaat.</p></div>
-      <div class="about-approach-grid">
-        <article><small>01 — PERSOONLIJK</small><h3>Eerst de klik</h3><p>Een goed beeld begint met begrijpen wie je bent en wat je wilt uitstralen. Daarom start een opdracht met een gesprek.</p></article>
-        <article><small>02 — NIEUWSGIERIG</small><h3>Op zoek naar karakter</h3><p>Ik kijk verder dan het voor de hand liggende en zoek naar details, momenten en perspectieven die jouw verhaal eigen maken.</p></article>
-        <article><small>03 — BETROKKEN</small><h3>Van idee tot beeld</h3><p>Van voorbereiding en fotografie tot selectie en oplevering: je hebt één aanspreekpunt en weet waar je aan toe bent.</p></article>
-      </div>
-    </section>
-
-    <section class="about-personal">
-      <h2>Naast de camera<br>is er natuurlijk<br>ook nog <em>de mens.</em></h2>
-      <p>Wat mij inspireert, waar ik graag mee bezig ben en wat mijn blik op fotografie vormt? Dat persoonlijke stukje vullen we later aan. Zo wordt deze pagina niet alleen een kennismaking met DRUB, maar vooral met de persoon erachter.</p>
-    </section>
-
-    <section class="about-contact">
-      <p class="eyebrow">Genoeg over mij — ik ben benieuwd naar jou.</p>
-      <h2>Wat is<br><em>jouw verhaal?</em></h2>
-      <a href="#contact" data-open-contact aria-haspopup="dialog" aria-controls="drub-contact-modal">Laten we kennismaken <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-    </section>
-  </main></body>
-</html>
+  </div><main class="web-about"><section class="web-about-hero"><div><p class="web-kicker">Over DRUB · De studio achter de website</p><h1>Digitaal met<br><em>karakter.</em></h1><p>DRUB is een onafhankelijke webstudio voor ondernemers en bedrijven die online sterker voor de dag willen komen. Persoonlijk contact, korte lijnen en aandacht voor ieder detail.</p></div><div class="about-visual"><div class="about-visual-window"><span>DRUB® / DIGITAL STUDIO</span><strong>Design<br>meets <em>function.</em></strong><small>STRATEGY · DESIGN · DEVELOPMENT</small></div></div></section>
+<section class="web-about-story"><p class="web-kicker">01 / De gedachte achter DRUB</p><div><h2>Mooi is goed.<br><em>Werken is beter.</em></h2><p>Een website mag er geweldig uitzien, maar moet vooral iets doen voor je bedrijf. Bezoekers snel duidelijkheid geven, vertrouwen opbouwen en de juiste actie uitnodigen. Dat is waar ontwerp en techniek elkaar ontmoeten.</p><p>Daarom kijkt DRUB verder dan alleen de buitenkant. We denken mee over de inhoud, de structuur en de ervaring. Van eerste schets tot de laatste details voor livegang.</p></div></section>
+<section class="web-about-values"><div><span>01 — PERSOONLIJK</span><h3>Korte lijnen.</h3><p>Je schakelt rechtstreeks met de maker. Duidelijk, betrokken en zonder onnodige lagen.</p></div><div><span>02 — DOORDACHT</span><h3>Elk detail telt.</h3><p>Een helder ontwerp, logische navigatie en een consistente ervaring op ieder scherm.</p></div><div><span>03 — PRAKTISCH</span><h3>Gebouwd voor gebruik.</h3><p>Geen ingewikkeld verhaal, maar een website die je bedrijf vooruithelpt.</p></div></section>
+<section class="web-cta"><p class="web-kicker">Samen iets goeds bouwen</p><h2>Vertel eens.<br><em>Wat heb je nodig?</em></h2><button class="web-button" type="button" data-open-contact>Start een project <span>↗</span></button></section></main><footer class="web-footer"><a class="wordmark" href="index.html">DRUB<span>®</span></a><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven ↑</a><span>© 2026 DRUB</span></div></footer></body></html>
