@@ -120,3 +120,43 @@ body.services-page .showreel-logo span{
  color:#fff!important;
  -webkit-text-fill-color:#fff!important;
 }
+
+
+/* DRUB Idea Orb — clickable transformation from idea to finished website */
+.webstudio-page .web-hero:after{display:none!important}
+.webstudio-page .drub-idea-orb{position:absolute;z-index:1;right:8vw;top:19%;width:clamp(230px,29vw,390px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:pointer;color:#171816;display:grid;place-items:center;isolation:isolate;outline-offset:8px}
+.webstudio-page .idea-orb-sphere{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 3%,#e6eaf0 12%,#a7b5c3 38%,#657587 66%,#283542 100%);box-shadow:inset -28px -24px 48px #10182055, inset 12px 10px 25px #ffffff80,0 30px 80px #1112;transition:opacity .55s,transform .9s cubic-bezier(.2,.8,.2,1);animation:idea-orb-float 7s ease-in-out infinite}
+.webstudio-page .idea-orb-grid{position:absolute;inset:4%;border:1px solid #8798a955;border-radius:50%;opacity:0;transform:scale(.7) rotate(-35deg);background:repeating-linear-gradient(0deg,transparent 0 17px,#8b9caf55 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,#8b9caf55 18px 19px);clip-path:circle(50%);transition:opacity .6s .1s,transform .8s}
+.webstudio-page .idea-orb-browser{position:absolute;inset:12% 2%;padding:7px;border-radius:7px;background:#d8d9d7;box-shadow:0 25px 65px #1113;opacity:0;transform:perspective(900px) rotateY(-18deg) rotateX(10deg) scale(.55);transform-origin:center;transition:opacity .45s .2s,transform .9s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.webstudio-page .idea-browser-bar{height:13px;display:flex;align-items:center;gap:3px;padding:0 5px;color:#66717b}
+.webstudio-page .idea-browser-bar i{width:4px;height:4px;border-radius:50%;background:#a1a6a8}
+.webstudio-page .idea-browser-bar b{margin:auto;font:6px Inter,sans-serif;letter-spacing:.04em}
+.webstudio-page .idea-browser-page{display:block;height:calc(100% - 13px);padding:9% 8%;background:#f4f2ed;overflow:hidden}
+.webstudio-page .idea-nav{display:flex;align-items:center;gap:7px;font:600 6px Inter,sans-serif}
+.webstudio-page .idea-nav b{margin-right:auto;letter-spacing:.08em}
+.webstudio-page .idea-nav i{width:13px;height:2px;background:#a5a7a5}
+.webstudio-page .idea-layout{display:grid;grid-template-columns:1fr .85fr;gap:8%;align-items:center;margin-top:12%}
+.webstudio-page .idea-copy{display:block}
+.webstudio-page .idea-copy>i{display:block;width:35%;height:3px;background:#a1a9ad;margin-bottom:8px}
+.webstudio-page .idea-copy>b{display:block;width:100%;height:9px;background:#202a31;margin:4px 0}
+.webstudio-page .idea-copy>b:nth-of-type(2){width:72%}
+.webstudio-page .idea-copy small{display:block;width:65%;height:3px;background:#a9aaa5;margin-top:9px}
+.webstudio-page .idea-image{display:block;aspect-ratio: .78;background:linear-gradient(145deg,#c7c1b4,#737e7b 58%,#333e43);position:relative;overflow:hidden}
+.webstudio-page .idea-image i{position:absolute;width:60%;height:80%;right:5%;bottom:-10%;background:linear-gradient(145deg,#e1d8c8,#747f7c);border-radius:50% 50% 0 0}
+.webstudio-page .idea-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12%}
+.webstudio-page .idea-bottom i{height:16px;background:#dedbd3;border-top:2px solid #8b9caf}
+.webstudio-page .idea-orb-hint{position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 8px Inter,sans-serif;letter-spacing:.18em;color:#737b82;display:flex;align-items:center;gap:8px;transition:opacity .25s}
+.webstudio-page .idea-hint-dot{width:6px;height:6px;border-radius:50%;background:#8b9caf;box-shadow:0 0 0 4px #8b9caf22}
+.webstudio-page .drub-idea-orb.is-building .idea-orb-sphere{opacity:0;transform:scale(.45) rotate(35deg)}
+.webstudio-page .drub-idea-orb.is-building .idea-orb-grid{opacity:.55;transform:scale(1) rotate(0)}
+.webstudio-page .drub-idea-orb.is-building .idea-orb-browser{opacity:1;transform:perspective(900px) rotateY(-7deg) rotateX(3deg) scale(1)}
+.webstudio-page .drub-idea-orb.is-building .idea-orb-hint{opacity:0}
+.webstudio-page .drub-idea-orb.is-building .idea-copy>i{animation:idea-piece-in .4s .35s both}
+.webstudio-page .drub-idea-orb.is-building .idea-copy>b:first-of-type{animation:idea-piece-in .4s .55s both}
+.webstudio-page .drub-idea-orb.is-building .idea-copy>b:nth-of-type(2){animation:idea-piece-in .4s .7s both}
+.webstudio-page .drub-idea-orb.is-building .idea-image{animation:idea-piece-in .55s .85s both}
+.webstudio-page .drub-idea-orb.is-building .idea-bottom i{animation:idea-piece-in .4s 1s both}
+@keyframes idea-orb-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes idea-piece-in{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.webstudio-page .drub-idea-orb{width:clamp(150px,38vw,230px);right:3vw;top:16%;opacity:.9}.webstudio-page .idea-orb-hint{font-size:6px;letter-spacing:.12em;bottom:-5%}.webstudio-page .drub-idea-orb.is-building .idea-orb-browser{transform:perspective(900px) rotateY(-5deg) rotateX(2deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.webstudio-page .idea-orb-sphere{animation:none!important}.webstudio-page .drub-idea-orb *{transition:none!important;animation:none!important}}
