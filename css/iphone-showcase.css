@@ -56,3 +56,40 @@
 .webstudio-page .iphone-stage-note span:last-child{color:#111}
 @media(max-width:760px){.webstudio-page .iphone-showcase{padding:90px 6vw 100px}.webstudio-page .iphone-showcase-head{display:block;margin-bottom:38px}.webstudio-page .iphone-showcase-head h2{font-size:clamp(49px,12vw,76px)}.webstudio-page .iphone-showcase-head>p{margin-top:20px;font-size:12px}.webstudio-page .iphone-stage{display:flex;gap:22px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;padding:10px 4px 35px;margin:0 -2vw 0 0;scrollbar-width:none}.webstudio-page .iphone-stage::-webkit-scrollbar{display:none}.webstudio-page .iphone-unit{flex:0 0 min(72vw,275px);scroll-snap-align:center}.webstudio-page .iphone-unit:nth-child(2),.webstudio-page .iphone-unit:hover,.webstudio-page .iphone-unit:nth-child(2):hover{transform:none}.webstudio-page .iphone-device{width:100%;max-width:255px}.webstudio-page .iphone-stage-note{margin-top:15px}.webstudio-page .iphone-stage-note span:first-child{max-width:60%}}
 @media(prefers-reduced-motion:reduce){.webstudio-page .iphone-unit{transition:none}}
+
+
+/* Keep the simulated screen locked inside the iPhone frame, including on mobile. */
+.webstudio-page .iphone-device{
+  box-sizing:border-box;
+}
+.webstudio-page .iphone-screen{
+  position:absolute;
+  inset:9px;
+  width:auto;
+  height:auto;
+  min-height:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.webstudio-page .iphone-status{
+  flex:0 0 36px;
+  box-sizing:border-box;
+}
+.webstudio-page .iphone-web{
+  height:calc(100% - 36px);
+  min-height:0;
+  max-height:calc(100% - 36px);
+  box-sizing:border-box;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+@media(max-width:760px){
+  .webstudio-page .iphone-device{
+    width:100%;
+    aspect-ratio:.485;
+    overflow:visible;
+  }
+  .webstudio-page .iphone-screen{
+    border-radius:35px;
+  }
+}
