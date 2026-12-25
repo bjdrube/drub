@@ -194,7 +194,7 @@
 .planet-scroll-section{position:relative;min-height:235vh;background:radial-gradient(ellipse at 70% 48%,#292b2b 0,transparent 52%),#111311;isolation:isolate}
 .planet-scroll-sticky{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:.7fr 1.3fr;align-items:center;gap:2%;padding:95px 7% 55px;overflow:hidden}
 .planet-intro{position:relative;z-index:5;max-width:380px}
-.planet-intro h2{font:500 clamp(47px,5.7vw,76px)/.9 var(--display);letter-spacing:-.09em;margin:0}
+.planet-intro h2{font:500 clamp(47px,5.7vw,76px)/.96 var(--display);letter-spacing:-.055em;margin:0;overflow:visible}
 .planet-intro h2 em{font:400 1.05em var(--serif);color:#d0a98d}
 .planet-intro>p:not(.web-kicker){max-width:320px;color:#aaa99f;font-size:12px;line-height:1.9;margin:24px 0}
 .planet-legend{display:grid;gap:11px;margin-top:30px}
