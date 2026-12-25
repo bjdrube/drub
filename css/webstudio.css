@@ -294,3 +294,9 @@
 .web-footer-social .web-social-button:hover small{color:#3c3028}
 .web-footer-social .web-social-button>b{font-size:12px;font-weight:400;margin-left:4px}
 @media(max-width:640px){.web-footer-social{gap:10px}.web-footer-social>span{width:100%;margin:0 0 3px}.web-footer-social .web-social-button{min-height:40px;padding:0 11px;gap:7px}}
+
+
+/* Een subtiele knipoog achter de homepageheadline */
+.webstudio-page .web-hero h1 .hero-wink{display:inline-block;margin-left:.13em;font-family:var(--sans);font-size:.43em;line-height:1;letter-spacing:0;vertical-align:.12em;transform-origin:50% 65%;animation:drub-wink 3.8s ease-in-out infinite}
+@keyframes drub-wink{0%,43%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.webstudio-page .web-hero h1 .hero-wink{animation:none}}
