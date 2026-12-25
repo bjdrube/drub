@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded",()=>{
  const section=document.querySelector(".drub-core");
  if(!section)return;
- const globe=section.querySelector(".drub-core-globe");
+ const demo=section.querySelector(".drub-build-demo");
  const nodes=[...section.querySelectorAll(".drub-core-node")];
  const kicker=section.querySelector(".detail-kicker");
  const title=section.querySelector(".drub-core-detail h3");
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   nodes.forEach(button=>button.setAttribute("aria-pressed",String(button===node)));
   kicker.textContent=item.kicker;title.textContent=item.title;copy.textContent=item.copy;link.textContent=item.link;
   link.href=node.dataset.core==="portfolio"?"portfolio.html":"diensten.html";
-  globe.style.filter=node.dataset.core==="shop"?"hue-rotate(18deg)":node.dataset.core==="business"?"hue-rotate(-12deg)":node.dataset.core==="journal"?"hue-rotate(32deg)":"hue-rotate(0deg)";
+  demo.dataset.siteTheme=node.dataset.core;
  };
  nodes.forEach(node=>node.addEventListener("click",()=>select(node)));
  const stage=section.querySelector(".drub-core-center");
