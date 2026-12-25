@@ -200,10 +200,3 @@ body.services-page .showreel-logo span{
 @media(prefers-reduced-motion:reduce){.idea-build-section{height:auto;min-height:100svh}.idea-build-sticky{position:relative;min-height:100svh}.build-orb,.build-grid{display:none}.build-browser{opacity:1;transform:none}.build-nav,.build-hero-copy,.build-hero-image,.build-bottom{opacity:1;transform:none}}
 
 
-/* Repeating typewriter wordmark in the footer */
-.webstudio-page .footer-typing-wordmark{display:inline-flex;align-items:baseline;min-width:3.2em;text-decoration:none;letter-spacing:-.09em}
-.webstudio-page .footer-typing-text{display:inline-block;min-width:2.55em}
-.webstudio-page .footer-typing-cursor{display:inline-block;width:2px;height:.82em;background:currentColor;margin-left:3px;vertical-align:-.04em;animation:footer-caret .8s steps(1,end) infinite}
-.webstudio-page .footer-typing-registered{font-size:.22em!important;letter-spacing:0!important;align-self:flex-start;margin-left:4px}
-@keyframes footer-caret{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.webstudio-page .footer-typing-cursor{animation:none;opacity:0}}
