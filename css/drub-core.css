@@ -80,3 +80,22 @@
 @keyframes build-reveal{0%,9%{opacity:1}17%{opacity:.8}32%{opacity:.48}52%{opacity:.12}66%,91%{opacity:0}100%{opacity:1}}
 @media(max-width:760px){.drub-core-center{grid-column:1/3;grid-row:1;width:min(92%,440px)!important;aspect-ratio:1.32!important;margin:8px auto 22px}.drub-build-demo{padding-bottom:22px}.build-browser{height:28px}.build-page{height:calc(100% - 28px);min-height:250px}.build-nav{min-height:30px}.build-copy h3{font-size:clamp(25px,7vw,39px)}.build-visual{min-height:100px}.build-status{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.drub-build-demo:after{display:none}.build-nav,.build-copy>small,.build-copy h3,.build-copy p,.build-copy>b,.build-visual,.build-bottom{opacity:1;transform:none;animation:none}.build-cursor,.build-status span{display:none}.drub-build-demo{transform:none!important}}
+
+/* Synchronized 6.8-second build cycle: blank canvas, then each design layer appears. */
+.build-nav{animation:core-nav-cycle 6.8s ease-in-out infinite!important}
+.build-copy>small{animation:core-label-cycle 6.8s ease-in-out infinite!important}
+.build-copy h3{animation:core-title-cycle 6.8s ease-in-out infinite!important}
+.build-copy p{animation:core-copy-cycle 6.8s ease-in-out infinite!important}
+.build-copy>b{animation:core-button-cycle 6.8s ease-in-out infinite!important}
+.build-visual{animation:core-image-cycle 6.8s ease-in-out infinite!important}
+.build-bottom{animation:core-bottom-cycle 6.8s ease-in-out infinite!important}
+@keyframes core-nav-cycle{0%,13%{opacity:0;transform:translateY(10px)}20%,88%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+@keyframes core-label-cycle{0%,19%{opacity:0;transform:translateY(10px)}27%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes core-title-cycle{0%,26%{opacity:0;transform:translateY(12px)}35%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes core-copy-cycle{0%,34%{opacity:0;transform:translateY(10px)}43%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes core-button-cycle{0%,42%{opacity:0;transform:translateY(8px)}50%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes core-image-cycle{0%,35%{opacity:0;transform:scale(.94)}48%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
+@keyframes core-bottom-cycle{0%,49%{opacity:0;transform:translateY(8px)}58%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.drub-build-demo:after{animation:core-canvas-cycle 6.8s ease-in-out infinite!important}
+@keyframes core-canvas-cycle{0%,12%{opacity:1}22%{opacity:.82}38%{opacity:.42}57%,88%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.build-nav,.build-copy>small,.build-copy h3,.build-copy p,.build-copy>b,.build-visual,.build-bottom{animation:none!important;opacity:1!important;transform:none!important}.drub-build-demo:after{display:none!important}}
