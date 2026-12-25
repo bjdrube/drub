@@ -252,3 +252,31 @@
 @media(max-width:800px){.planet-scroll-section{min-height:190vh}.planet-scroll-sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:0;padding:100px 5% 30px}.planet-intro{text-align:center;max-width:540px;margin:auto}.planet-intro h2{font-size:clamp(39px,8vw,58px)}.planet-intro>p:not(.web-kicker){font-size:10px;margin:12px auto;max-width:440px}.planet-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:15px}.planet-legend span{font-size:7px}.planet-system{width:min(100%,620px);align-self:center}.planet-card{width:clamp(105px,19vw,155px)}}
 @media(max-width:480px){.planet-scroll-section{min-height:180vh}.planet-scroll-sticky{padding:90px 3% 20px}.planet-intro .web-kicker{margin-bottom:10px}.planet-intro h2{font-size:38px}.planet-intro>p:not(.web-kicker){font-size:9px;line-height:1.6}.planet-legend{gap:9px}.planet-legend span{font-size:6px}.planet-system{width:112%;margin-left:-6%;max-width:480px}.planet-card{width:clamp(92px,25vw,120px);padding:5px}.planet-browser{height:11px}.mini-shop,.mini-business,.mini-blog,.mini-portfolio{padding:7px 5px}.mini-shop b,.mini-business b,.mini-blog b,.mini-portfolio b{font-size:16px}.planet-node>p{font-size:6px}.earth-surface span{font-size:17px}.earth-surface small{font-size:4px}.planet-system-caption{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.earth-glow,.earth-surface:before{animation:none!important}}
+
+
+/* Oversized animated DRUB footer wordmark */
+.webstudio-page .web-footer .footer-typing-wordmark{
+  font-size:clamp(64px,12vw,168px);
+  line-height:.78;
+  letter-spacing:-.105em;
+  min-height:.9em;
+  margin-bottom:18px;
+}
+.webstudio-page .web-footer .footer-typing-text{
+  min-width:2.55em;
+}
+.webstudio-page .web-footer .footer-typing-cursor{
+  width:3px;
+  height:.72em;
+  margin-left:.07em;
+}
+.webstudio-page .web-footer .footer-typing-registered{
+  font-size:.16em!important;
+  margin-left:.12em;
+}
+@media(max-width:760px){
+  .webstudio-page .web-footer .footer-typing-wordmark{
+    font-size:clamp(66px,19vw,112px);
+    margin-bottom:14px;
+  }
+}
