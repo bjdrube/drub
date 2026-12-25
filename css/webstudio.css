@@ -313,9 +313,3 @@
 @media(prefers-reduced-motion:reduce){.webstudio-page .web-hero-ocean{display:none}}
 
 
-
-/* DRUB — de echte achtergrondzee stroomt binnen de titelletters */
-.webstudio-page .web-hero h1 .hero-wave-text{position:relative;display:inline-block;color:transparent;-webkit-text-fill-color:transparent}
-.webstudio-page .web-hero h1 .hero-title-ocean{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;pointer-events:none;-webkit-mask-image:url(#drub-ocean-title-mask);mask-image:url(#drub-ocean-title-mask);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.webstudio-page .hero-title-mask-defs{position:absolute;width:0;height:0;overflow:hidden}
-@media(prefers-reduced-motion:reduce){.webstudio-page .web-hero h1 .hero-title-ocean{display:none}.webstudio-page .web-hero h1 .hero-wave-text{color:#d0a98d;-webkit-text-fill-color:#d0a98d}}
