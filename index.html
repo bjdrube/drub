@@ -1,44 +1,19 @@
 <!doctype html>
-<html lang="nl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171816">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="description" content="DRUB — zakelijke fotografie met karakter. Laat jouw merk spreken.">
-  <title>DRUB — Geef je bedrijf smoel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .drub-menu{position:fixed;z-index:40;top:25px;right:5.2%;color:#fff;font-family:var(--sans)}
-    .drub-menu summary{list-style:none;display:flex;align-items:center;gap:22px;padding:13px 16px;border:1px solid rgba(255,255,255,.58);background:rgba(23,24,22,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-    .drub-menu summary::-webkit-details-marker{display:none}
-    .drub-menu summary span{font-size:17px;font-weight:300;color:#d0a98d;transition:transform .25s}
-    .drub-menu[open] summary span{transform:rotate(45deg)}
-    .drub-menu-panel{position:absolute;top:100%;right:0;width:210px;padding:9px;background:rgba(23,24,22,.94);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 18px 50px #0003;display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,visibility .2s ease,transform .2s ease}
-    @media(hover:hover) and (min-width:651px){.drub-menu:hover .drub-menu-panel,.drub-menu:focus-within .drub-menu-panel,.drub-menu[open] .drub-menu-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}}
-    .drub-menu[open] .drub-menu-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-    .drub-menu-panel a{display:flex;justify-content:space-between;align-items:center;padding:15px 12px;color:#f8f7f3;font-size:11px;letter-spacing:.04em;transition:background .2s,color .2s}
-    .drub-menu-panel a+a{border-top:1px solid #ffffff20}
-    .drub-menu-panel a:hover{background:#ffffff0d;color:#d0a98d}
-    .drub-menu-panel a span{color:#d0a98d;font-size:15px}
-    @media(max-width:650px){.drub-menu{top:17px;right:7%}.drub-menu summary{padding:11px 12px;gap:13px;font-size:9px}.drub-menu-panel{width:190px}}
-  </style>
-  <script src="js/script.js" defer></script>
-</head>
-<body class="showreel-page">
-  <a class="showreel-logo" href="#home" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171816">
+<meta name="description" content="DRUB bouwt onderscheidende websites voor ondernemers en bedrijven. Van strategie en webdesign tot realisatie en livegang."><title>DRUB — Websites met karakter</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css">
+<script src="js/script.js" defer></script></head><body class="showreel-page webstudio-page" id="top">  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
     <details class="drub-menu">
     <summary>Menu <span aria-hidden="true">＋</span></summary>
     <nav class="drub-menu-panel" aria-label="Hoofdnavigatie">
-      <a href="portfolio.html">Portfolio <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a href="diensten.html">Diensten <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a href="over-ons.html">Over DRUB <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-    </nav>
-  </details>
+      <a href="portfolio.html">Werk <span>↗</span></a>
+      <a href="diensten.html">Diensten <span>↗</span></a>
+      <a href="over-ons.html">Over DRUB <span>↗</span></a>
+    </nav>  </details>
   <div class="drub-contact-modal" id="drub-contact-modal" aria-hidden="true">
     <div class="drub-contact-backdrop" data-contact-close></div>
     <section class="drub-contact-panel" role="dialog" aria-modal="true" aria-labelledby="drub-contact-title">
@@ -67,134 +42,19 @@
       </form>
     </section>
   </div>
-  <main id="home">
-    <section class="hero showreel-hero" aria-label="Introductie DRUB">
-      <div class="hero-image" role="img" aria-label="De zee met rustig bewegende golven"></div>
-      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/4725048/4725048-hd_1920_1080_25fps.mp4" type="video/mp4"></video>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow light"><span></span> Zakelijke fotografie</p>
-        <h1>Geef je bedrijf<br><em>smoel.</em></h1>
-        <div class="hero-bottom"><p>In een wereld vol AI wordt echtheid steeds waardevoller. Beelden met karakter, een eigen verhaal en een gezicht dat blijft hangen.</p><div class="hero-actions"><a class="round-link" href="#project-1"><span>Ontdek de projecten</span><b><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></b></a></div></div>
-      </div>
-      <div class="hero-caption">DRUB — Geselecteerde projecten</div>
-      <div class="hero-scroll-cue"><span>Scroll om te ontdekken</span><i></i></div>
-    </section>
-
-    <section class="showreel-project project-one" id="project-1" aria-label="Project 01 — Interieur · Architectuur">
-  <div class="project-topline"><span class="project-number">PROJECT 01</span><span class="project-edition">Geselecteerd werk&nbsp; / &nbsp;01 — 04</span></div>
-  <div class="project-showcase">
-   <div class="project-content"><p class="project-kicker">Interieur · Architectuur</p><h2>Ruimte met<br><em>karakter.</em></h2><p>Interieurfotografie die de sfeer, materiaalkeuze en het ontwerp van een ruimte voelbaar maakt.</p></div>
-   <div class="project-carousel" aria-label="Fotogalerij 01" data-carousel>
-    <div class="project-carousel-stage"><img class="project-carousel-image is-current" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88" alt="Een lichte, minimalistische woonkamer" loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88" alt="Warm interieur met natuurlijke materialen" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2200&q=88" alt="Architectonisch interieur met rustige lijnen" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=88" alt="Detail van een modern interieur" hidden loading="lazy">
-     <button class="carousel-arrow carousel-prev" type="button" aria-label="Vorige foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
-     <button class="carousel-arrow carousel-next" type="button" aria-label="Volgende foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
-     <div class="carousel-count"><span class="carousel-current">01</span><i></i><span>04</span></div>
-    </div>
-   </div>
-  </div>
-  <div class="project-bottomline"><span>DRUB®</span><span>Zakelijke fotografie</span></div>
-  <a class="project-next-link" href="#project-2"><span>Volgend project</span><b>02 <i><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></i></b></a>
- </section>
-
-    <section class="showreel-project project-two" id="project-2" aria-label="Project 02 — Bedrijf · Portret">
-  <div class="project-topline"><span class="project-number">PROJECT 02</span><span class="project-edition">Geselecteerd werk&nbsp; / &nbsp;02 — 04</span></div>
-  <div class="project-showcase">
-   <div class="project-content"><p class="project-kicker">Bedrijf · Portret</p><h2>Mensen maken<br><em>merken.</em></h2><p>Echte mensen en echte verhalen. Een kijkje achter de schermen dat een organisatie een gezicht geeft.</p></div>
-   <div class="project-carousel" aria-label="Fotogalerij 02" data-carousel>
-    <div class="project-carousel-stage"><img class="project-carousel-image is-current" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88" alt="Team werkt samen aan een project" loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2200&q=88" alt="Collega's in overleg" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=2200&q=88" alt="Samenwerking op de werkvloer" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88" alt="Een teammoment op kantoor" hidden loading="lazy">
-     <button class="carousel-arrow carousel-prev" type="button" aria-label="Vorige foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
-     <button class="carousel-arrow carousel-next" type="button" aria-label="Volgende foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
-     <div class="carousel-count"><span class="carousel-current">01</span><i></i><span>04</span></div>
-    </div>
-   </div>
-  </div>
-  <div class="project-bottomline"><span>DRUB®</span><span>Zakelijke fotografie</span></div>
-  <a class="project-next-link" href="#project-3"><span>Volgend project</span><b>03 <i><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></i></b></a>
- </section>
-
-    <section class="showreel-project project-three" id="project-3" aria-label="Project 03 — Product · Detail">
-  <div class="project-topline"><span class="project-number">PROJECT 03</span><span class="project-edition">Geselecteerd werk&nbsp; / &nbsp;03 — 04</span></div>
-  <div class="project-showcase">
-   <div class="project-content"><p class="project-kicker">Product · Detail</p><h2>Oog voor<br><em>detail.</em></h2><p>Productbeelden waarin vorm, textuur en afwerking alle aandacht krijgen. Elk detail draagt bij aan het verhaal.</p></div>
-   <div class="project-carousel" aria-label="Fotogalerij 03" data-carousel>
-    <div class="project-carousel-stage"><img class="project-carousel-image is-current" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=2200&q=88" alt="Gestileerd productdetail in zacht daglicht" loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=2200&q=88" alt="Minimalistische productstyling" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=2200&q=88" alt="Textuur en materiaal in close-up" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=2200&q=88" alt="Een verfijnde compositie" hidden loading="lazy">
-     <button class="carousel-arrow carousel-prev" type="button" aria-label="Vorige foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
-     <button class="carousel-arrow carousel-next" type="button" aria-label="Volgende foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
-     <div class="carousel-count"><span class="carousel-current">01</span><i></i><span>04</span></div>
-    </div>
-   </div>
-  </div>
-  <div class="project-bottomline"><span>DRUB®</span><span>Zakelijke fotografie</span></div>
-  <a class="project-next-link" href="#project-4"><span>Volgend project</span><b>04 <i><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></i></b></a>
- </section>
-
-    <section class="showreel-project project-four" id="project-4" aria-label="Project 04 — Campagne · Branding">
-  <div class="project-topline"><span class="project-number">PROJECT 04</span><span class="project-edition">Geselecteerd werk&nbsp; / &nbsp;04 — 04</span></div>
-  <div class="project-showcase">
-   <div class="project-content"><p class="project-kicker">Campagne · Branding</p><h2>Gemaakt om<br><em>bij te blijven.</em></h2><p>Een samenhangende beeldstijl die een merk herkenbaar maakt en campagnes een eigen karakter geeft.</p></div>
-   <div class="project-carousel" aria-label="Fotogalerij 04" data-carousel>
-    <div class="project-carousel-stage"><img class="project-carousel-image is-current" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2200&q=88" alt="Modern kantoor als merksetting" loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88" alt="Werkruimte met karakter" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=88" alt="Architectuur en merkbeleving" hidden loading="lazy"><img class="project-carousel-image" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=88" alt="Een lichte creatieve werkplek" hidden loading="lazy">
-     <button class="carousel-arrow carousel-prev" type="button" aria-label="Vorige foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button>
-     <button class="carousel-arrow carousel-next" type="button" aria-label="Volgende foto"><span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
-     <div class="carousel-count"><span class="carousel-current">01</span><i></i><span>04</span></div>
-    </div>
-   </div>
-  </div>
-  <div class="project-bottomline"><span>DRUB®</span><span>Zakelijke fotografie</span></div>
-  <a class="project-next-link project-next-contact" href="#contact"><span>Verder naar contact</span><b>DRUB <i><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></i></b></a>
- </section>
-
-    <section class="social-section" id="social" aria-label="Volg DRUB op social media">
-      <div class="social-inner">
-        <p class="social-eyebrow"><span></span> Blijf verbonden</p>
-        <div class="social-heading">
-          <h2>Ook buiten<br><em>het beeld.</em></h2>
-          <p>Volg DRUB voor nieuw werk, een kijkje achter de schermen en inspiratie in beeld.</p>
-        </div>
-        <div class="social-links">
-          <a href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram">
-            <span class="social-platform"><img class="social-icon instagram-icon" src="https://cdn.simpleicons.org/instagram" alt="" aria-hidden="true"> Instagram</span><strong>@drub.nl</strong><b><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></b>
-          </a>
-          <a href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok">
-            <span class="social-platform"><img class="social-icon tiktok-icon" src="https://cdn.simpleicons.org/tiktok" alt="" aria-hidden="true"> TikTok</span><strong>@drub.nl</strong><b><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></b>
-          </a>
-        </div>
-        <span class="social-signature">DRUB® · Fotografie met karakter</span>
-      </div>
-    </section>
-
-    <section class="showreel-end" id="contact">
-      <p class="eyebrow"><span></span> Klaar om zichtbaar te worden?</p>
-      <h2 class="typewriter-heading" aria-label="Laat jouw bedrijf spreken."><span class="typewriter-text" data-text="Laat jouw bedrijf spreken." aria-hidden="true"></span><span class="typewriter-cursor" aria-hidden="true"></span></h2>
-      <a class="project-cta" href="#contact" data-open-contact aria-haspopup="dialog" aria-controls="drub-contact-modal"><span>Laten we jouw project bespreken</span><b><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a>
-      <span class="end-signature">DRUB® · Zakelijke fotografie</span>
-    </section>
-  </main><div class="showreel-progress" aria-hidden="true"><span></span></div>
-  <script>
-    // Probeer de hero-video ook op mobiele Safari direct te starten.
-    (() => {
-      const video = document.querySelector('.showreel-hero .hero-video');
-      if (!video) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      const startVideo = () => {
-        const playAttempt = video.play();
-        if (playAttempt && typeof playAttempt.catch === 'function') {
-          playAttempt.catch(() => {});
-        }
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startVideo, { once: true });
-      } else {
-        startVideo();
-      }
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && video.paused) startVideo();
-      });
-      window.addEventListener('pageshow', startVideo);
-    })();
-  </script>
-</body>
-</html>
+<main id="home">
+<section class="web-hero">
+<div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
+<h1>Geef je bedrijf<br><em>online smoel.</em></h1>
+<p class="web-hero-copy">Een website die niet alleen mooi oogt, maar jouw verhaal vertelt, vertrouwen wekt en bezoekers in beweging brengt.</p>
+<div class="web-hero-actions"><a class="web-button" href="diensten.html">Ontdek wat mogelijk is <span>↗</span></a><a class="web-text-link" href="portfolio.html">Bekijk concepten</a></div>
+</div><div class="web-hero-visual"><div class="web-browser"><div class="browser-bar"><i></i><i></i><i></i><span>jouwbedrijf.nl</span></div><div class="browser-screen"><div class="mock-nav"><b>STUDIO / 01</b><span>MENU&nbsp; +</span></div><div class="mock-content"><small>MADE TO MAKE AN IMPACT</small><strong>Make your<br><em>mark.</em></strong><div class="mock-bottom"><span>Design that moves business forward.</span><b>↗</b></div></div><div class="mock-side">STRATEGY · DESIGN · DIGITAL</div></div></div><span class="web-visual-note">Van eerste idee tot online visitekaartje.</span></div>
+<div class="web-hero-meta"><span>STRATEGIE / DESIGN / DEVELOPMENT</span><span>SCROLL OM TE ONTDEKKEN ↓</span></div>
+</section>
+<section class="web-intro-section"><p class="web-kicker">Niet zomaar online</p><div><h2>Een goede website<br>doet <em>meer.</em></h2><p>Je website is vaak de eerste kennismaking met je bedrijf. Daarom moet alles kloppen: de uitstraling, de structuur, de snelheid en het verhaal. DRUB brengt dat samen in één sterk digitaal geheel.</p></div></section>
+<section class="web-pillars"><article><span>01 / STRATEGIE</span><h3>Eerst scherpstellen.</h3><p>Wat wil je bereiken, wie wil je aanspreken en wat moet een bezoeker onthouden? We beginnen bij de kern.</p></article><article><span>02 / DESIGN</span><h3>Een eigen gezicht.</h3><p>Een onderscheidend ontwerp dat past bij jouw merk. Geen standaard templategevoel, maar een herkenbare digitale identiteit.</p></article><article><span>03 / REALISATIE</span><h3>Gebouwd om te werken.</h3><p>Responsive, overzichtelijk en prettig in gebruik. Een website die op mobiel net zo goed werkt als op desktop.</p></article></section>
+<section class="web-showcase"><div class="web-section-head"><p class="web-kicker">Digitale eerste indrukken</p><h2>Idee naar<br><em>online.</em></h2><p>Een indruk van de richtingen en digitale ervaringen die DRUB kan ontwikkelen.</p></div>
+<div class="web-showcase-grid"><a class="web-case web-case-large" href="portfolio.html"><div class="case-screen case-architecture"><span>ATELIER / OBJECTS</span><strong>Form follows<br><em>feeling.</em></strong><small>INTERIOR · OBJECTS · LIVING</small></div><div class="case-meta"><span>01 / BRAND & BUSINESS</span><b>Een merk met ruimte <i>↗</i></b><small>Conceptvisual</small></div></a>
+<a class="web-case" href="portfolio.html"><div class="case-screen case-digital"><span>FIELD NOTES — 2026</span><strong>Less noise.<br><em>More meaning.</em></strong><small>CREATIVE STUDIO</small></div><div class="case-meta"><span>02 / CREATIVE</span><b>Een digitale identiteit <i>↗</i></b><small>Conceptvisual</small></div></a></div><a class="web-all-work" href="portfolio.html">Bekijk alle concepten <span>↗</span></a></section>
+<section class="web-cta"><p class="web-kicker">Jouw volgende stap</p><h2>Goed idee.<br><em>Sterke website.</em></h2><p>Heb je plannen voor een nieuwe website of is je huidige site toe aan een frisse blik? Dan maken we er iets sterks van.</p><button class="web-button" type="button" data-open-contact>Start een project <span>↗</span></button></section>
+</main><footer class="web-footer"><a class="wordmark" href="index.html">DRUB<span>®</span></a><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven ↑</a><span>© 2026 DRUB</span></div></footer></body></html>
