@@ -1,0 +1,1 @@
+(()=>{const finish=()=>{window.setTimeout(()=>{document.documentElement.classList.add('drub-intro-done');document.documentElement.classList.remove('drub-intro-active');window.setTimeout(()=>document.getElementById('drub-intro')?.remove(),400)},720)};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',finish,{once:true})}else{finish()}})();
