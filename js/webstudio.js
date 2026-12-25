@@ -21,3 +21,26 @@ document.addEventListener("DOMContentLoaded",()=>{
  reduce.addEventListener?.("change",requestUpdate);
  update();
 });
+
+
+/* Scroll controls the orbit of the website planets */
+document.addEventListener("DOMContentLoaded",()=>{
+ const section=document.querySelector(".planet-scroll-section");
+ const system=section?.querySelector(".planet-system");
+ if(!section||!system)return;
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let frame=0;
+ const update=()=>{
+  frame=0;
+  if(reduce.matches){system.style.setProperty("--orbit-turn","0deg");return;}
+  const rect=section.getBoundingClientRect();
+  const travel=section.offsetHeight-window.innerHeight;
+  const progress=travel>0?Math.min(1,Math.max(0,-rect.top/travel)):0;
+  system.style.setProperty("--orbit-turn",(progress*300).toFixed(2)+"deg");
+ };
+ const requestUpdate=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ window.addEventListener("scroll",requestUpdate,{passive:true});
+ window.addEventListener("resize",requestUpdate);
+ reduce.addEventListener?.("change",requestUpdate);
+ update();
+});
