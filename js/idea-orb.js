@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{const orb=document.querySelector(".drub-idea-orb");if(!orb)return;orb.addEventListener("click",()=>{const active=orb.classList.toggle("is-building");orb.setAttribute("aria-pressed",String(active));orb.setAttribute("aria-label",active?"Toon de oorspronkelijke ontwerpbol":"Ontdek hoe DRUB een idee omzet in een website");});});
