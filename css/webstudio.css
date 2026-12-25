@@ -271,3 +271,12 @@
 @media(max-width:760px){
   .webstudio-page .web-footer .footer-drub-logo{margin-bottom:14px}
 }
+
+
+/* DRUB footer social links */
+.web-footer-social{display:flex;align-items:center;gap:26px;margin-top:24px;color:#8f8e85;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.web-footer-social>span{color:#77766f;font-size:8px;letter-spacing:.16em}
+.web-footer-social a{display:inline-flex;align-items:center;gap:8px;color:#f8f7f3;text-decoration:none;transition:opacity .2s ease}
+.web-footer-social a:hover{opacity:.62}
+.web-footer-social small{color:#99988f;font-size:8px;letter-spacing:.04em;text-transform:none}
+@media(max-width:640px){.web-footer-social{flex-wrap:wrap;gap:16px 22px}.web-footer-social>span{width:100%}}
