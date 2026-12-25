@@ -1,122 +1,13 @@
-/* DRUB / Dirt-inspired visual system — bold type, clean editorial rhythm, monochrome */
-:root{--drub-paper:#f4f4f1;--drub-white:#fff;--drub-ink:#111;--drub-muted:#777;--drub-line:#d8d8d4;--drub-accent:#a7b8cc}
-html{scroll-behavior:smooth;background:var(--drub-paper)}
-body.webstudio-page,body.services-page{background:var(--drub-paper)!important;color:var(--drub-ink)!important;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-.webstudio-page *, .services-page *{box-sizing:border-box}
-.webstudio-page a,.services-page a{color:inherit}
-.webstudio-page .showreel-logo,.services-page .showreel-logo{position:fixed;top:24px;left:5vw;z-index:1001;color:#111!important;font:800 21px/1 Inter,Arial,sans-serif;letter-spacing:-.09em}
-.webstudio-page .showreel-logo span,.services-page .showreel-logo span{font-size:8px;vertical-align:top;margin-left:2px}
-.webstudio-page .drub-top-contact,.services-page .drub-top-contact{position:fixed;top:16px;right:calc(5vw + 100px);z-index:1001;border:1px solid #111!important;background:transparent!important;color:#111!important;padding:12px 15px;font:600 9px Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.webstudio-page .drub-top-contact span,.services-page .drub-top-contact span{color:#111!important}
-.webstudio-page .drub-menu,.services-page .drub-menu{position:fixed;top:16px;right:5vw;z-index:1002;color:#111!important}
-.webstudio-page .drub-menu summary,.services-page .drub-menu summary{list-style:none;cursor:pointer;border:1px solid #111;padding:13px 15px;font:600 9px Inter,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--drub-paper)}
-.webstudio-page .drub-menu summary::-webkit-details-marker,.services-page .drub-menu summary::-webkit-details-marker{display:none}
-.webstudio-page .drub-menu-panel,.services-page .drub-menu-panel{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;padding:8px 16px;background:#111!important;color:#fff!important;border:1px solid #111}
-.webstudio-page .drub-menu-panel a,.services-page .drub-menu-panel a{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ffffff30;color:#fff!important;font-size:12px}
-.webstudio-page .drub-contact-modal,.services-page .drub-contact-modal{color:#fff}
-.webstudio-page .web-kicker,.webstudio-page .services-kicker,.services-page .web-kicker,.services-page .services-kicker{color:#777!important;font:600 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.webstudio-page .web-hero{min-height:100svh;padding:170px 8vw 90px;background:var(--drub-paper)!important;display:flex;align-items:center;position:relative;overflow:hidden}
-.webstudio-page .web-hero-grid{position:relative;z-index:2;max-width:980px;width:100%;display:block}
-.webstudio-page .web-hero h1,.webstudio-page .web-sub-hero h1,.webstudio-page .web-about-hero h1{font:500 clamp(76px,12.5vw,180px)/.82 Inter,Arial,sans-serif!important;letter-spacing:-.105em!important;color:#111;margin:30px 0 34px;max-width:1100px}
-.webstudio-page .web-hero h1 em,.webstudio-page .web-sub-hero h1 em,.webstudio-page .web-about-hero h1 em,.webstudio-page .web-intro-section h2 em,.webstudio-page .web-section-head h2 em,.webstudio-page .web-cta h2 em,.webstudio-page .web-about-story h2 em,.services-page h1 em,.services-page h2 em,.services-page h3 em{font-family:Inter,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;color:#8b9caf!important}
-.webstudio-page .web-hero-copy{max-width:450px;color:#555!important;font-size:15px;line-height:1.65;margin:0 0 30px}
-.webstudio-page .web-button{background:#111!important;color:#fff!important;padding:16px 19px;font:600 10px Inter,Arial,sans-serif;border:1px solid #111;transition:background .2s,color .2s}
-.webstudio-page .web-button:hover{background:transparent!important;color:#111!important}
-.webstudio-page .web-text-link{color:#111;border-color:#aaa}
-.webstudio-page .web-hero:after{content:"";position:absolute;right:8vw;top:22%;width:min(27vw,350px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 4%,#dce4ec 15%,#9aabba 43%,#4c5968 70%,#1d252e 100%);box-shadow:inset -28px -20px 50px #10182055,0 30px 80px #1112;animation:drub-orb-float 8s ease-in-out infinite}
-@keyframes drub-orb-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
-.webstudio-page .planet-scroll-section{min-height:0!important;padding:130px 8vw 145px;background:#fff!important;color:#111!important;overflow:hidden}
-.webstudio-page .planet-scroll-sticky{position:relative!important;top:auto!important;min-height:0!important;display:block!important;padding:0!important;overflow:visible!important}
-.webstudio-page .planet-intro{max-width:850px!important;margin:0 0 70px!important}
-.webstudio-page .planet-intro h2{font:500 clamp(50px,8vw,108px)/.9 Inter,Arial,sans-serif!important;letter-spacing:-.09em!important;color:#111}
-.webstudio-page .planet-intro h2 em{font:inherit!important;color:#8b9caf!important}
-.webstudio-page .planet-intro>p:not(.web-kicker){max-width:520px;color:#666;font-size:15px;line-height:1.7;margin-top:22px}
-.webstudio-page .planet-legend,.webstudio-page .planet-starfield,.webstudio-page .planet-system-caption,.webstudio-page .planet-earth,.webstudio-page .planet-orbit{display:none!important}
-.webstudio-page .planet-system{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:100%!important;max-width:none!important;aspect-ratio:auto!important;perspective:none!important}
-.webstudio-page .planet-orbit{position:static!important;display:block!important;width:auto!important;height:auto!important;transform:none!important;border:0!important}
-.webstudio-page .planet-node,.webstudio-page .orbit-outer .planet-node,.webstudio-page .orbit-middle .planet-node,.webstudio-page .orbit-inner .planet-node{position:static!important;display:flex!important;align-items:stretch!important;transform:none!important;gap:12px}
-.webstudio-page .planet-card{width:100%!important;aspect-ratio:1.65!important;padding:12px!important;background:#e8e9e7!important;box-shadow:none!important;border:1px solid #ddd!important;transform:none!important;transition:transform .35s ease,background .35s ease}
-.webstudio-page .planet-node:hover .planet-card{transform:translateY(-5px)!important;background:#e0e5e9!important}
-.webstudio-page .planet-browser{height:20px!important;padding-bottom:7px!important}
-.webstudio-page .planet-browser i{width:5px;height:5px}
-.webstudio-page .planet-browser span{font-size:7px}
-.webstudio-page .mini-shop,.webstudio-page .mini-business,.webstudio-page .mini-blog,.webstudio-page .mini-portfolio{padding:18px!important}
-.webstudio-page .mini-shop b,.webstudio-page .mini-business b,.webstudio-page .mini-blog b,.webstudio-page .mini-portfolio b{font-size:clamp(23px,3vw,42px)!important}
-.webstudio-page .mini-shop small,.webstudio-page .mini-business small,.webstudio-page .mini-blog small,.webstudio-page .mini-portfolio small,.webstudio-page .mini-shop>span,.webstudio-page .mini-business>span,.webstudio-page .mini-blog>span,.webstudio-page .mini-portfolio>span{font-size:8px}
-.webstudio-page .planet-node>p{font-size:9px!important;letter-spacing:.12em;color:#777!important}
-.webstudio-page .web-intro-section,.webstudio-page .web-services-section,.webstudio-page .web-work-section,.webstudio-page .web-cta,.webstudio-page .web-about-story,.webstudio-page .web-about-values{background:var(--drub-paper)!important;color:#111!important}
-.webstudio-page .web-intro-section h2,.webstudio-page .web-section-head h2,.webstudio-page .web-cta h2,.webstudio-page .web-about-story h2{color:#111!important;font-family:Inter,Arial,sans-serif!important;letter-spacing:-.08em!important}
-.webstudio-page .web-intro-section p,.webstudio-page .web-about-story p,.webstudio-page .web-about-hero p{color:#666!important}
-.webstudio-page .web-subpage,.webstudio-page .web-about{background:var(--drub-paper)!important;color:#111!important}
-.webstudio-page .web-sub-hero,.webstudio-page .web-about-hero{background:var(--drub-paper)!important;color:#111!important;padding:180px 8vw 100px!important}
-.webstudio-page .web-sub-hero>p:last-child{color:#666!important;max-width:540px;font-size:15px;line-height:1.7}
-.webstudio-page .web-portfolio-grid{background:#fff!important;padding:70px 8vw 120px!important}
-.webstudio-page .web-portfolio-card{color:#111!important}
-.webstudio-page .web-portfolio-card h2,.webstudio-page .web-portfolio-card h3{color:#111!important}
-.webstudio-page .web-about-hero{display:grid;grid-template-columns:1fr .8fr;gap:7vw;align-items:center}
-.webstudio-page .about-visual-window{background:#e2e5e7!important;color:#111!important;box-shadow:none!important;border:1px solid #d5d8db}
-.webstudio-page .about-visual-window strong{font-family:Inter,Arial,sans-serif!important;letter-spacing:-.08em}
-.webstudio-page .web-about-story{padding:110px 8vw!important}
-.webstudio-page .web-about-story h2{font-size:clamp(44px,7vw,86px)!important}
-.webstudio-page footer,.webstudio-page .site-footer{background:#111!important;color:#fff!important}
-.webstudio-page footer a,.webstudio-page .site-footer a{color:#fff!important}
-.services-page .services-main{background:var(--drub-paper)!important;color:#111!important}
-.services-page .services-intro{min-height:100svh;padding:170px 8vw 90px;background:var(--drub-paper)!important;color:#111!important}
-.services-page .services-intro h1{font:500 clamp(76px,12.5vw,180px)/.82 Inter,Arial,sans-serif!important;letter-spacing:-.105em!important}
-.services-page .services-intro>p:not(.services-kicker){color:#666!important;font-size:15px;line-height:1.7}
-.services-page .services-intro>a{color:#111;border-color:#aaa}
-.services-page .services-scroll{background:#fff!important;color:#111!important}
-.services-page .services-stage{padding-left:8vw!important;padding-right:8vw!important;background:#fff!important}
-.services-page .services-stage-top h2{font:500 clamp(48px,7vw,92px)/.9 Inter,Arial,sans-serif!important;letter-spacing:-.09em!important;color:#111}
-.services-page .services-scroll-hint,.services-page .services-description,.services-page .services-tags{color:#666!important}
-.services-page .services-feature h3{font:500 clamp(42px,6vw,78px)/.9 Inter,Arial,sans-serif!important;letter-spacing:-.08em!important;color:#111}
-.services-page .services-outro{background:#111!important;color:#fff!important}
-@media(max-width:700px){.webstudio-page .showreel-logo,.services-page .showreel-logo{top:20px;left:5vw}.webstudio-page .drub-top-contact,.services-page .drub-top-contact{top:14px;right:calc(5vw + 86px);padding:11px 9px;font-size:8px}.webstudio-page .drub-menu,.services-page .drub-menu{top:14px;right:5vw}.webstudio-page .drub-menu summary,.services-page .drub-menu summary{padding:12px 10px;font-size:8px}.webstudio-page .web-hero{padding:145px 7vw 70px;min-height:90svh}.webstudio-page .web-hero h1,.webstudio-page .web-sub-hero h1,.webstudio-page .web-about-hero h1,.services-page .services-intro h1{font-size:clamp(65px,15vw,108px)!important}.webstudio-page .web-hero:after{width:34vw;right:4vw;top:17%;opacity:.6}.webstudio-page .planet-scroll-section{padding:85px 7vw 95px}.webstudio-page .planet-intro{margin-bottom:38px!important}.webstudio-page .planet-system{grid-template-columns:1fr!important;gap:25px}.webstudio-page .planet-card{aspect-ratio:1.8!important}.webstudio-page .web-sub-hero,.webstudio-page .web-about-hero{padding:145px 7vw 75px!important}.webstudio-page .web-about-hero{grid-template-columns:1fr;gap:40px}.webstudio-page .web-portfolio-grid{padding:45px 7vw 80px!important}.webstudio-page .web-about-story{padding:75px 7vw!important}.services-page .services-intro{padding:145px 7vw 75px}.services-page .services-stage{padding:90px 7vw 25px!important}}
-@media(prefers-reduced-motion:reduce){.webstudio-page .web-hero:after{animation:none!important}.webstudio-page .planet-card{transition:none!important}}
-
-/* Centered black DRUB wordmark, using the Inter Tight grotesk direction seen on Dirt. */
-.webstudio-page .showreel-logo,.services-page .showreel-logo{
- position:fixed!important;left:50%!important;right:auto!important;top:24px!important;
- transform:translateX(-50%)!important;color:#000!important;
- font-family:"Inter Tight",Inter,Arial,sans-serif!important;font-size:25px!important;
- font-weight:800!important;letter-spacing:-.105em!important;line-height:1!important;
- text-align:center;white-space:nowrap;z-index:1100;
-}
-.webstudio-page .showreel-logo span,.services-page .showreel-logo span{
- color:#000!important;font-family:"Inter Tight",Inter,Arial,sans-serif!important;
- font-size:8px!important;font-weight:700!important;letter-spacing:0!important;
- vertical-align:top!important;margin-left:3px!important;
-}
-@media(max-width:700px){
- .webstudio-page .showreel-logo,.services-page .showreel-logo{top:20px!important;font-size:23px!important;left:50%!important}
-}
-
-/* Restore the original DRUB wordmark placement and styling, in black. */
-.webstudio-page .showreel-logo,.services-page .showreel-logo{
- position:fixed!important;top:24px!important;left:5vw!important;right:auto!important;
- transform:none!important;color:#000!important;
- font:800 21px/1 Inter,Arial,sans-serif!important;letter-spacing:-.09em!important;
- text-align:left!important;white-space:nowrap;z-index:1100;
-}
-.webstudio-page .showreel-logo span,.services-page .showreel-logo span{
- color:#000!important;font:700 8px/1 Inter,Arial,sans-serif!important;
- letter-spacing:0!important;vertical-align:top!important;margin-left:2px!important;
-}
-@media(max-width:700px){
- .webstudio-page .showreel-logo,.services-page .showreel-logo{top:20px!important;left:5vw!important}
-}
-
-/* Force the restored wordmark to render genuinely black, without blend effects. */
+/* DRUB wordmark: invert against changing backgrounds using difference blending. */
 body.webstudio-page .showreel-logo,
 body.services-page .showreel-logo{
- color:#000!important;
- mix-blend-mode:normal!important;
- -webkit-text-fill-color:#000!important;
- text-shadow:none!important;
- opacity:1!important;
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ mix-blend-mode:difference!important;
+ isolation:auto!important;
 }
 body.webstudio-page .showreel-logo span,
 body.services-page .showreel-logo span{
- color:#000!important;
- -webkit-text-fill-color:#000!important;
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
 }
