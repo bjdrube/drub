@@ -254,37 +254,20 @@
 @media(prefers-reduced-motion:reduce){.earth-glow,.earth-surface:before{animation:none!important}}
 
 
-/* Match the footer wordmark precisely to the top-left DRUB logo */
-.webstudio-page .web-footer .footer-typing-wordmark{
-  display:inline-flex;
-  align-items:baseline;
+.webstudio-page .web-footer .footer-drub-logo{
+  display:inline-block;
+  margin-bottom:18px;
+  color:#111!important;
   font:800 21px/1 Inter,Arial,sans-serif!important;
   letter-spacing:-.09em!important;
-  min-width:3.2em;
-  min-height:0;
-  margin-bottom:18px;
   text-decoration:none;
 }
-.webstudio-page .web-footer .footer-typing-text{
-  display:inline-block;
-  font:inherit!important;
-  letter-spacing:inherit!important;
-  min-width:2.55em;
-}
-.webstudio-page .web-footer .footer-typing-cursor{
-  width:2px;
-  height:.82em;
-  margin-left:3px;
-}
-.webstudio-page .web-footer .footer-typing-registered{
+.webstudio-page .web-footer .footer-drub-logo span{
   font:500 8px/1 Inter,Arial,sans-serif!important;
   letter-spacing:0!important;
-  align-self:flex-start;
+  vertical-align:top;
   margin-left:2px;
 }
 @media(max-width:760px){
-  .webstudio-page .web-footer .footer-typing-wordmark{
-    font-size:21px!important;
-    margin-bottom:14px;
-  }
+  .webstudio-page .web-footer .footer-drub-logo{margin-bottom:14px}
 }
