@@ -280,3 +280,17 @@
 .web-footer-social a:hover{opacity:.62}
 .web-footer-social small{color:#99988f;font-size:8px;letter-spacing:.04em;text-transform:none}
 @media(max-width:640px){.web-footer-social{flex-wrap:wrap;gap:16px 22px}.web-footer-social>span{width:100%}}
+
+
+/* DRUB footer social buttons */
+.web-footer-social{align-items:center;gap:12px}
+.web-footer-social>span{margin-right:8px}
+.web-footer-social .web-social-button{min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #ffffff35;border-radius:3px;background:#ffffff08;color:#f8f7f3;text-decoration:none;transition:background .22s ease,border-color .22s ease,transform .22s ease, color .22s ease}
+.web-footer-social .web-social-button:hover{background:#d0a98d;border-color:#d0a98d;color:#171816;opacity:1;transform:translateY(-2px)}
+.web-footer-social .web-social-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.web-footer-social .web-social-button svg .social-dot{fill:currentColor;stroke:none}
+.web-footer-social .web-social-button>span{font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.web-footer-social .web-social-button small{color:#aaa99f;font-size:8px;letter-spacing:0;text-transform:none}
+.web-footer-social .web-social-button:hover small{color:#3c3028}
+.web-footer-social .web-social-button>b{font-size:12px;font-weight:400;margin-left:4px}
+@media(max-width:640px){.web-footer-social{gap:10px}.web-footer-social>span{width:100%;margin:0 0 3px}.web-footer-social .web-social-button{min-height:40px;padding:0 11px;gap:7px}}
