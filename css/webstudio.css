@@ -305,7 +305,9 @@
 /* DRUB homepage — bewegende zee als achtergrond */
 .webstudio-page .web-hero{isolation:isolate;background:#171816}
 .webstudio-page .web-hero-ocean{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-1;pointer-events:none}
-.webstudio-page .web-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,15,14,.78) 0%,rgba(13,15,14,.48) 48%,rgba(13,15,14,.22) 100%),linear-gradient(0deg,rgba(13,15,14,.38),transparent 55%);pointer-events:none}
+.webstudio-page .web-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,11,10,.91) 0%,rgba(9,11,10,.82) 48%,rgba(9,11,10,.72) 100%),linear-gradient(0deg,rgba(9,11,10,.58),rgba(9,11,10,.16) 58%,rgba(9,11,10,.3));pointer-events:none}
 .webstudio-page .web-hero-grid{position:relative;z-index:1;grid-column:1/-1}
-@media(max-width:800px){.webstudio-page .web-hero-ocean{object-position:58% center}.webstudio-page .web-hero:after{background:linear-gradient(90deg,rgba(13,15,14,.68),rgba(13,15,14,.3)),linear-gradient(0deg,rgba(13,15,14,.42),transparent 60%)}}
+.webstudio-page .web-hero-grid .web-kicker,.webstudio-page .web-hero-grid h1,.webstudio-page .web-hero-grid .web-hero-copy,.webstudio-page .web-hero-meta,.webstudio-page .exploded-callout{ text-shadow:0 2px 18px rgba(0,0,0,.62)}
+.webstudio-page .web-hero-grid .web-hero-copy{color:#e0ded7}
+@media(max-width:800px){.webstudio-page .web-hero-ocean{object-position:58% center}.webstudio-page .web-hero:after{background:linear-gradient(90deg,rgba(9,11,10,.9),rgba(9,11,10,.78)),linear-gradient(0deg,rgba(9,11,10,.62),rgba(9,11,10,.24) 60%,rgba(9,11,10,.35))}}
 @media(prefers-reduced-motion:reduce){.webstudio-page .web-hero-ocean{display:none}}
