@@ -311,3 +311,10 @@
 .webstudio-page .web-hero-grid .web-hero-copy{color:#e0ded7}
 @media(max-width:800px){.webstudio-page .web-hero-ocean{object-position:58% center}.webstudio-page .web-hero:after{background:linear-gradient(90deg,rgba(9,11,10,.9),rgba(9,11,10,.78)),linear-gradient(0deg,rgba(9,11,10,.62),rgba(9,11,10,.24) 60%,rgba(9,11,10,.35))}}
 @media(prefers-reduced-motion:reduce){.webstudio-page .web-hero-ocean{display:none}}
+
+
+/* DRUB — zee schuimt en stroomt over de homepage-letters */
+.webstudio-page .web-hero h1 .hero-wave-text{position:relative;display:inline-block;color:#d0a98d}
+.webstudio-page .web-hero h1 .hero-wave-text:after{content:attr(data-text);position:absolute;inset:0;color:transparent;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(174deg,transparent 0 8px,rgba(115,183,195,.08) 9px 10px,rgba(174,222,224,.9) 11px 13px,rgba(244,249,239,.72) 14px 15px,rgba(84,157,174,.55) 16px 18px,transparent 20px 27px);background-size:190% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen;pointer-events:none;animation:drub-wave-wash 5s linear infinite;filter:drop-shadow(0 1px 5px rgba(111,184,199,.25))}
+@keyframes drub-wave-wash{0%{background-position:0 0;transform:translateX(-1.5px) skewX(-1deg)}50%{background-position:95% 0;transform:translateX(1.5px) skewX(1deg)}100%{background-position:190% 0;transform:translateX(-1.5px) skewX(-1deg)}}
+@media(prefers-reduced-motion:reduce){.webstudio-page .web-hero h1 .hero-wave-text:after{animation:none}}
