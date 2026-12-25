@@ -19,3 +19,27 @@
 @media(max-width:800px){.web-hero{grid-template-columns:1fr;padding:140px 7% 90px;gap:45px}.web-hero h1{font-size:clamp(65px,13vw,96px)}.web-browser{max-width:540px;margin:auto}.browser-screen{min-height:340px}.web-hero-meta{left:7%;right:7%;font-size:7px}.web-intro-section,.web-about-story{grid-template-columns:1fr;gap:35px;padding:85px 7%}.web-pillars,.web-about-values{grid-template-columns:1fr;padding:70px 7%;gap:25px}.web-showcase{padding:85px 7%}.web-section-head{display:block}.web-section-head>p:last-child{margin-top:20px}.web-showcase-grid{grid-template-columns:1fr;gap:45px}.web-case:nth-child(2){margin-top:0}.case-screen{min-height:340px}.web-cta{padding:85px 7%}.web-footer{padding:35px 7% 25px}.web-footer-line{flex-wrap:wrap}.web-sub-hero{padding:145px 7% 70px}.web-portfolio-grid{padding:25px 7% 85px;grid-template-columns:1fr;gap:55px}.web-portfolio-card:nth-child(2),.web-portfolio-card:nth-child(3){margin:0;width:auto;grid-column:auto}.portfolio-mock{min-height:350px}.web-about-hero{grid-template-columns:1fr;padding:140px 7% 75px;gap:40px}.web-about-hero h1{font-size:clamp(62px,13vw,94px)}.about-visual{min-height:360px}.about-visual-window{min-height:280px}}
 @media(max-width:480px){.web-hero h1{font-size:clamp(58px,14vw,76px)}.web-hero-meta span:last-child{display:none}.web-browser{padding:6px}.browser-screen{min-height:290px}.mock-content strong{font-size:56px}.web-footer-line{display:grid;gap:12px}}
 @media(prefers-reduced-motion:reduce){.webstudio-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Interactive homepage browser mockup */
+.web-hero-visual{perspective:1200px;isolation:isolate}
+.web-hero-visual:before,.web-hero-visual:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.web-hero-visual:before{width:190px;height:190px;right:-7%;top:-9%;background:radial-gradient(circle,#d0a98d88,transparent 70%);animation:mock-orbit 8s ease-in-out infinite}
+.web-hero-visual:after{width:130px;height:130px;left:-9%;bottom:8%;background:radial-gradient(circle,#a6a99a88,transparent 70%);animation:mock-orbit 10s ease-in-out infinite reverse}
+.web-browser{position:relative;transform:rotate(2deg) translateY(0);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s;animation:mock-float 6s ease-in-out infinite}
+.web-hero-visual:hover .web-browser{transform:rotate(0deg) translateY(-7px) rotateX(1deg);box-shadow:0 45px 110px #000a}
+.browser-screen:before{content:"";position:absolute;inset:-30% auto -30% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:mock-shine 7s ease-in-out infinite;pointer-events:none}
+.mock-menu-toggle{border:0;background:transparent;color:inherit;padding:5px 0 5px 10px;font:inherit;font-size:8px;letter-spacing:.15em;cursor:pointer;display:flex;align-items:center;gap:7px}
+.mock-menu-toggle span{font-size:15px;line-height:1;transition:transform .3s}
+.mock-menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
+.mock-menu{position:absolute;z-index:5;right:24px;top:57px;width:min(220px,70%);padding:17px 19px;background:#171816;color:#f8f7f3;box-shadow:0 15px 40px #0004;transform-origin:top right;animation:mock-menu-in .28s cubic-bezier(.2,.8,.2,1)}
+.mock-menu[hidden]{display:none}
+.mock-menu a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff25;font-size:11px;letter-spacing:.04em}
+.mock-menu a:last-child{border:0}.mock-menu a span{color:#d0a98d}
+.mock-content{transition:transform .5s ease}
+.web-browser:has(.mock-menu:not([hidden])) .mock-content{transform:translateY(12px) scale(.97);opacity:.28}
+@keyframes mock-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes mock-orbit{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-12px,18px,0) scale(1.12)}}
+@keyframes mock-shine{0%,35%{left:-45%;opacity:0}48%{opacity:1}72%,100%{left:130%;opacity:0}}
+@keyframes mock-menu-in{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.web-browser,.web-hero-visual:before,.web-hero-visual:after,.browser-screen:before{animation:none!important}}
