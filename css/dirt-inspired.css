@@ -200,3 +200,19 @@ body.services-page .showreel-logo span{
 @media(prefers-reduced-motion:reduce){.idea-build-section{height:auto;min-height:100svh}.idea-build-sticky{position:relative;min-height:100svh}.build-orb,.build-grid{display:none}.build-browser{opacity:1;transform:none}.build-nav,.build-hero-copy,.build-hero-image,.build-bottom{opacity:1;transform:none}}
 
 
+
+/* Shared adaptive navigation controls; keep the expanded menu panel unblended. */
+body.webstudio-page .drub-top-contact,body.services-page .drub-top-contact,
+body.webstudio-page .drub-menu:not([open]):not(:hover):not(:focus-within),body.services-page .drub-menu:not([open]):not(:hover):not(:focus-within){
+ mix-blend-mode:difference!important;color:#fff!important;isolation:auto!important;
+}
+body.webstudio-page .drub-top-contact,body.services-page .drub-top-contact,
+body.webstudio-page .drub-menu summary,body.services-page .drub-menu summary{
+ background:transparent!important;border-color:#fff!important;color:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.webstudio-page .drub-top-contact span,body.services-page .drub-top-contact span,
+body.webstudio-page .drub-top-contact .drub-arrow-icon,body.services-page .drub-top-contact .drub-arrow-icon,
+body.webstudio-page .drub-menu summary span,body.services-page .drub-menu summary span{color:inherit!important}
+body.webstudio-page .drub-menu[open] summary,body.services-page .drub-menu[open] summary,
+body.webstudio-page .drub-menu:focus-within summary,body.services-page .drub-menu:focus-within summary{background:#111!important;border-color:#111!important;color:#fff!important}
+@media(hover:hover){body.webstudio-page .drub-menu:hover summary,body.services-page .drub-menu:hover summary{background:#111!important;border-color:#111!important;color:#fff!important}}
