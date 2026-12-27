@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head>
+<html lang="nl" class="drub-home-page"><head>
 <meta charset="utf-8"><script>try{if(sessionStorage.getItem("drubIntroPlayed")){document.documentElement.classList.add("drub-intro-done")}else{sessionStorage.setItem("drubIntroPlayed","1");document.documentElement.classList.add("drub-intro-active")}}catch(e){document.documentElement.classList.add("drub-intro-active")}</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171816">
 <meta name="description" content="DRUB bouwt onderscheidende websites voor ondernemers en bedrijven. Van strategie en webdesign tot realisatie en livegang."><title>DRUB — Websites met karakter</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,6 +219,16 @@ body.webstudio-page .web-hero .web-hero-ocean::-webkit-media-controls-overlay-pl
 }
 @media(prefers-reduced-motion:reduce){
  body.webstudio-page .web-hero .web-hero-ocean{display:none!important;transition:none}
+}
+</style><style id="drub-home-scroll-alignment">
+/* The homepage has floating navigation, not a document-flow header.
+   Align destination sections to the actual viewport edge. */
+html.drub-home-page{scroll-padding-top:0!important;scroll-padding-block-start:0!important}
+html.drub-home-page body.showreel-page.webstudio-page #volgende-sectie{
+ scroll-margin-top:0!important;
+ scroll-margin-block-start:0!important;
+ scroll-snap-align:start;
+ min-height:100svh;
 }
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
