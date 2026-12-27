@@ -225,6 +225,106 @@ html.drub-home-page body.showreel-page.webstudio-page #volgende-sectie{
  scroll-snap-align:start;
  min-height:100svh;
 }
+</style><style id="drub-iphone-cinema">
+/* One continuous cinematic sequence. Page scrolling stays native, including touch. */
+html.drub-home-page,html.drub-home-page body.showreel-page.webstudio-page{scroll-snap-type:none!important}
+html.drub-home-page body.showreel-page.webstudio-page{overflow-x:clip;overflow-y:visible}
+body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema{
+ position:relative;padding:0;overflow:visible;
+ background:#111815;color:#f5f6ef;
+ scroll-snap-align:none!important;scroll-snap-stop:normal!important;
+}
+.drub-cinema-stage{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#34433b 0%,#1b2520 48%,#101613 100%);
+ padding:105px 7vw 70px;min-height:100svh;
+}
+.drub-cinema-glow{
+ position:absolute;z-index:-1;inset:-25%;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 47%,#bac9af26,transparent 46%);
+ opacity:.65;
+}
+.drub-cinema-title{text-align:center;max-width:1180px;margin:0 auto}
+.drub-cinema-title h2{
+ font:500 clamp(54px,9vw,140px)/.91 Inter,Arial,sans-serif;
+ letter-spacing:-.09em;margin:0;color:#f5f6ef;
+}
+.drub-cinema-title h2>span,.drub-cinema-title h2>em{display:block;font:inherit;letter-spacing:inherit}
+.drub-cinema-title h2>em{font-weight:400;font-style:normal;color:#b9c9b9}
+.drub-cinema-title>p{font:400 clamp(12px,1.3vw,16px)/1.7 Inter,Arial,sans-serif;max-width:470px;margin:25px auto 0;color:#d4dfd4}
+.drub-cinema-phone{position:relative;width:min(86vw,42svh,490px);margin:38px auto 0}
+body.webstudio-page .drub-cinema-device.iphone-device{
+ width:100%;max-width:none;aspect-ratio:.485;
+ --frame:clamp(7px,1.05vw,12px);padding:var(--frame);
+ border-radius:clamp(38px,5.2vw,65px);
+ background:linear-gradient(145deg,#a4aaa2 0%,#2c3330 8%,#090b0a 28%,#4c5750 65%,#0e1210 89%,#69746c 100%);
+ box-shadow:0 36px 85px #0008,inset 0 0 0 1px #ffffff72,inset 0 0 0 3px #1119;
+}
+body.webstudio-page .drub-cinema-screen.iphone-screen{
+ inset:var(--frame);border-radius:clamp(30px,4.2vw,54px);
+ background:#e9e9e4;overflow:hidden;container-type:inline-size;
+}
+body.webstudio-page .drub-cinema-screen .iphone-island{top:9px;width:28%;height:clamp(17px,5cqw,26px);background:#080b09}
+.drub-phone-status{height:clamp(34px,12cqw,53px);padding:clamp(11px,4cqw,17px) 7% 0;display:flex;justify-content:space-between;align-items:flex-start;font:700 clamp(9px,3.2cqw,14px)/1 Inter,Arial,sans-serif;color:#131a15}
+.drub-phone-status-icons{display:flex;gap:4px;align-items:center}
+.drub-phone-signal{width:12px;height:8px;background:linear-gradient(to right,#131a15 20%,transparent 20% 27%,#131a15 27% 48%,transparent 48% 55%,#131a15 55% 76%,transparent 76% 83%,#131a15 83%);clip-path:polygon(0 70%,27% 70%,27% 47%,55% 47%,55% 24%,83% 24%,83% 0,100% 0,100% 100%,0 100%)}
+.drub-phone-battery{position:relative;width:15px;height:8px;border:1px solid #131a15;border-radius:2px;background:linear-gradient(#131a15,#131a15) center/78% 70% no-repeat}
+.drub-phone-battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:#131a15;border-radius:1px}
+.drub-phone-web{height:calc(100% - clamp(34px,12cqw,53px));overflow:hidden;background:#e9e9e4}
+.drub-phone-content{position:relative;transform:translate3d(0,0,0)}
+.drub-phone-nav{height:clamp(38px,13cqw,58px);display:flex;justify-content:space-between;align-items:center;padding:0 6%;background:#eef0e9;color:#161d17}
+.drub-phone-nav strong{font:800 clamp(18px,7cqw,32px)/1 Inter,Arial,sans-serif;letter-spacing:-.11em}
+.drub-phone-nav strong span{font-size:.38em;vertical-align:top;margin-left:2px}
+.drub-phone-nav>span{display:flex;align-items:center;gap:6px;border:1px solid #161d1755;border-radius:99px;padding:5px 8px;font:600 clamp(7px,2.7cqw,11px)/1 Inter,Arial,sans-serif;text-transform:uppercase}
+.drub-phone-nav b{font-size:1.3em;font-weight:400}
+.drub-phone-hero{position:relative;isolation:isolate;min-height:128cqw;padding:15% 7% 12%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff;background:linear-gradient(100deg,#111b13b8,#17201947),url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=1260&h=750&dpr=1") 58% center/cover no-repeat,#283a2c}
+.drub-phone-kicker{display:block;font:600 clamp(8px,2.85cqw,12px)/1.4 Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.drub-phone-hero h3{font:500 clamp(30px,13cqw,58px)/.93 Inter,Arial,sans-serif;letter-spacing:-.085em;margin:10% 0;color:#fff}
+.drub-phone-hero h3 em{font-weight:400;font-style:normal;color:#d3e2d4}
+.drub-phone-cta{font:600 clamp(8px,3cqw,12px)/1.35 Inter,Arial,sans-serif;display:inline-flex;align-items:center;gap:12px;border:1px solid #ffffffa6;border-radius:99px;padding:8px 11px;text-transform:uppercase}
+.drub-phone-cta svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drub-phone-detail{padding:10% 7%;background:#e9e9e4;color:#172019}
+.drub-phone-detail h4{font:500 clamp(26px,11cqw,50px)/.93 Inter,Arial,sans-serif;letter-spacing:-.08em;margin:9% 0 5%}
+.drub-phone-detail h4 em{color:#718379;font-style:normal}
+.drub-phone-detail p{font:400 clamp(10px,3.6cqw,15px)/1.6 Inter,Arial,sans-serif;color:#46534a;margin:0 0 7%}
+.drub-phone-art{height:56cqw;display:flex;align-items:flex-end;padding:6%;background:radial-gradient(circle at 30% 28%,#e0e9db 0%,#829687 24%,#35483d 65%,#14231a 100%);color:#eaf1e7}
+.drub-phone-art span{font:800 clamp(20px,7cqw,36px)/1 Inter,Arial,sans-serif;letter-spacing:-.09em}
+.drub-phone-footer{padding:8% 7%;font:600 clamp(8px,2.9cqw,12px)/1.3 Inter,Arial,sans-serif;color:#fff;background:#172019}
+body.webstudio-page .drub-cinema-screen .iphone-home-indicator{background:#151b17;bottom:5px}
+.drub-cinema-progress{display:none}
+body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:255svh;min-height:255svh}
+.drub-cinema-ready .drub-cinema-stage{position:sticky;top:0;height:100svh;min-height:0;padding:0}
+.drub-cinema-ready .drub-cinema-title{
+ position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ max-width:none;padding:75px 6vw 65px;z-index:2;
+ opacity:var(--title-opacity,1);transform:translate3d(0,var(--title-y,0px),0) scale(var(--title-scale,1));pointer-events:none;will-change:transform,opacity;
+}
+.drub-cinema-ready .drub-cinema-title h2>span{
+ opacity:var(--line-one,1);transform:translate3d(var(--line-one-x,0px),var(--line-one-y,0px),0);will-change:transform,opacity;
+}
+.drub-cinema-ready .drub-cinema-title h2>em{
+ opacity:var(--line-two,1);transform:translate3d(var(--line-two-x,0px),var(--line-two-y,0px),0);will-change:transform,opacity;
+}
+.drub-cinema-ready .drub-cinema-title>p{opacity:var(--line-two,1)}
+.drub-cinema-ready .drub-cinema-phone{
+ position:absolute;left:50%;top:50%;margin:0;z-index:3;opacity:var(--phone-opacity,0);
+ transform:translate3d(-50%,-50%,0) translate3d(0,var(--phone-y,75vh),0) scale(var(--phone-scale,.65)) rotate(var(--phone-angle,-8deg));
+ will-change:transform,opacity;pointer-events:none;
+}
+.drub-cinema-ready .drub-phone-content{transform:translate3d(0,var(--mock-y,0px),0);will-change:transform}
+.drub-cinema-ready .drub-cinema-glow{transform:translate3d(0,var(--glow-y,0px),0) scale(var(--glow-scale,1))}
+.drub-cinema-ready .drub-cinema-progress{display:block;position:absolute;z-index:4;bottom:max(15px,env(safe-area-inset-bottom));left:50%;width:76px;height:2px;transform:translateX(-50%);border-radius:2px;background:#ffffff30;pointer-events:none}
+.drub-cinema-progress i{height:100%;width:100%;display:block;background:#d7e4d7;border-radius:2px;transform-origin:left;transform:scaleX(var(--scene-progress,0))}
+@media(max-width:700px){
+ .drub-cinema-title h2{font-size:clamp(43px,11.8vw,82px);letter-spacing:-.08em}
+ .drub-cinema-title>p{max-width:310px;margin-top:20px}
+ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:235svh;min-height:235svh}
+ .drub-cinema-ready .drub-cinema-title{padding:70px 5vw 58px}
+ .drub-cinema-phone{width:min(86vw,42svh,400px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.drub-home-page,html.drub-home-page body.showreel-page.webstudio-page{scroll-behavior:auto!important}
+}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -276,45 +376,30 @@ html.drub-home-page body.showreel-page.webstudio-page #volgende-sectie{
 
 </section>
 
-<section class="iphone-showcase" id="volgende-sectie" aria-label="Interactieve websitevoorbeelden op iPhone">
- <div class="iphone-showcase-head">
-  <div><p class="web-kicker">Klein scherm. Grote indruk.</p><h2>Jouw website,<br><em>in je broekzak.</em></h2></div>
-  <p>De meeste bezoekers bekijken je website op hun telefoon. Daarom ontwerpen we ervaringen die ook op een klein scherm groots aanvoelen. Scroll door de previews en klik gerust rond.</p>
+<section class="drub-iphone-cinema" id="volgende-sectie" aria-labelledby="drub-iphone-cinema-title">
+ <div class="drub-cinema-stage">
+  <div class="drub-cinema-glow" aria-hidden="true"></div>
+  <div class="drub-cinema-title">
+   <h2 id="drub-iphone-cinema-title"><span>Jouw website,</span><em>in je broekzak.</em></h2>
+   <p>De meeste bezoekers bekijken je website op hun telefoon. Daarom ontwerpen we ervaringen die ook op een klein scherm groots aanvoelen.</p>
+  </div>
+  <div class="drub-cinema-phone" aria-hidden="true">
+   <div class="iphone-device drub-cinema-device"><div class="iphone-screen drub-cinema-screen">
+    <div class="drub-phone-status"><span>9:41</span><span class="drub-phone-status-icons"><i class="drub-phone-signal"></i><i class="drub-phone-battery"></i></span></div>
+    <div class="iphone-island"></div>
+    <div class="drub-phone-web">
+     <div class="drub-phone-content">
+      <div class="drub-phone-nav"><strong>DRUB<span>®</span></strong><span>Menu <b>+</b></span></div>
+      <div class="drub-phone-hero"><span class="drub-phone-kicker">DRUB® · Webdesign &amp; websitebouw</span><h3>Geef je bedrijf<br><em>online smoel ;)</em></h3><span class="drub-phone-cta">Ontdek wat mogelijk is <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+      <div class="drub-phone-detail"><span class="drub-phone-kicker">Niet zomaar online</span><h4>Een goede<br>website doet <em>meer.</em></h4><p>De uitstraling, structuur en snelheid moeten samen kloppen. Wij brengen het samen in één sterk digitaal geheel.</p><div class="drub-phone-art"><span>DRUB®</span></div></div>
+      <div class="drub-phone-footer">DRUB® · Websites met karakter</div>
+     </div>
+    </div>
+    <div class="iphone-home-indicator"></div>
+   </div></div>
+  </div>
+  <div class="drub-cinema-progress" aria-hidden="true"><i></i></div>
  </div>
- <div class="iphone-stage">
-  <article class="iphone-unit">
-   <div class="iphone-caption"><b>01 / HOME</b><span>DRUB® WEBSITE</span></div>
-   <div class="iphone-device"><div class="iphone-screen"><div class="iphone-island"></div><div class="iphone-status"><span>9:41</span><span>●●●  ▰</span></div><div class="iphone-web">
-    <div class="iphone-nav"><strong>DRUB®</strong><small>MENU　＋</small></div>
-    <div class="iphone-home-hero"><span class="iphone-eyebrow">Webdesign · Websitebouw</span><h3>Geef je bedrijf<br><em>online smoel.</em></h3><p>Een website die jouw verhaal vertelt en bezoekers in beweging brengt.</p><a class="iphone-link" href="diensten.html">Ontdek DRUB <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    <div class="iphone-art"></div>
-    <div class="iphone-feature"><span class="iphone-eyebrow">Een goede website doet meer</span><h4>Niet zomaar<br><em>online.</em></h4><p>De uitstraling, structuur en snelheid moeten samen kloppen. Wij brengen het samen in één sterk digitaal geheel.</p><div class="iphone-mini-grid"><div>STRATEGIE</div><div>DESIGN</div><div>REALISATIE</div><div>RESULTAAT</div></div></div>
-    <div class="iphone-footer">DRUB® — Websites met karakter<br><a href="projecten.html" style="color:#fff">Bekijk de projecten <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-   </div><div class="iphone-home-indicator"></div></div></div>
-  </article>
-  <article class="iphone-unit">
-   <div class="iphone-caption"><b>02 / DIENSTEN</b><span>DESIGN & BUILD</span></div>
-   <div class="iphone-device"><div class="iphone-screen"><div class="iphone-island"></div><div class="iphone-status"><span>9:41</span><span>●●●  ▰</span></div><div class="iphone-web">
-    <div class="iphone-nav"><strong>DRUB®</strong><small><a href="index.html" style="text-decoration:none">HOME</a>　＋</small></div>
-    <div class="iphone-page-hero"><span class="iphone-eyebrow">Wat we voor je doen</span><h3>Van eerste idee<br>tot <em>online.</em></h3><p style="font:9px/1.6 Inter,Arial,sans-serif;color:#666">Een helder proces. Een sterk eindresultaat.</p></div>
-    <div class="iphone-service-row"><span>01 / Strategie</span><small>Richting bepalen <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></small></div><div class="iphone-service-row"><span>02 / Webdesign</span><small>Een eigen gezicht <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></small></div><div class="iphone-service-row"><span>03 / Websitebouw</span><small>Alles op z'n plek <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></small></div><div class="iphone-service-row"><span>04 / Optimalisatie</span><small>Blijven verbeteren <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></small></div>
-    <div class="iphone-feature"><span class="iphone-eyebrow">Samen aan de slag</span><h4>Goed plan.<br><em>Sterke site.</em></h4><p>Van de eerste schets tot de laatste pixel: we maken het helder en persoonlijk.</p></div>
-    <a class="iphone-screen-cta" href="diensten.html">Bekijk alle diensten <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-   </div><div class="iphone-home-indicator"></div></div></div>
-  </article>
-  <article class="iphone-unit">
-   <div class="iphone-caption"><b>03 / PROJECTEN</b><span>PROJECTEN</span></div>
-   <div class="iphone-device"><div class="iphone-screen"><div class="iphone-island"></div><div class="iphone-status"><span>9:41</span><span>●●●  ▰</span></div><div class="iphone-web">
-    <div class="iphone-nav"><strong>DRUB®</strong><small>PROJECTEN　＋</small></div>
-    <div class="iphone-page-hero"><span class="iphone-eyebrow">Geselecteerde concepten</span><h3>Ideeën die<br><em>vorm krijgen.</em></h3><p style="font:9px/1.6 Inter,Arial,sans-serif;color:#666">Een indruk van digitale werelden met een eigen karakter.</p></div>
-    <div class="iphone-project"><span>01 / BRAND & BUSINESS</span><strong>Form follows<br>feeling.</strong><span>CONCEPTVISUAL <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-    <div class="iphone-project"><span>02 / CREATIVE STUDIO</span><strong>Less noise.<br>More meaning.</strong><span>CONCEPTVISUAL <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-    <div class="iphone-project"><span>03 / E-COMMERCE</span><strong>Objects<br>with soul.</strong><span>CONCEPTVISUAL <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
-    <a class="iphone-screen-cta" href="projecten.html">Bekijk de projecten <svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-   </div><div class="iphone-home-indicator"></div></div></div>
-  </article>
- </div>
- <div class="iphone-stage-note"><span>SCROLL BINNEN DE TELEFOONS OM MEER TE ZIEN</span><span>SWIPE OM TE ONTDEKKEN　→</span></div>
 </section>
 
 <section class="web-intro-section"><p class="web-kicker">Niet zomaar online</p><div><h2>Een goede website<br>doet <em>meer.</em></h2><p>Je website is vaak de eerste kennismaking met je bedrijf. Daarom moet alles kloppen: de uitstraling, de structuur, de snelheid en het verhaal. DRUB brengt dat samen in één sterk digitaal geheel.</p></div></section>
@@ -367,5 +452,64 @@ html.drub-home-page body.showreel-page.webstudio-page #volgende-sectie{
  if(reduce.addEventListener)reduce.addEventListener("change",motionChanged);
  else if(reduce.addListener)reduce.addListener(motionChanged);
  if(reduce.matches){video.pause();hide()}else play();
+})();
+</script><script id="drub-iphone-cinema-script">
+(()=>{
+ const scene=document.querySelector(".drub-iphone-cinema");
+ if(!scene)return;
+ const stage=scene.querySelector(".drub-cinema-stage");
+ const screen=scene.querySelector(".drub-phone-web");
+ const content=scene.querySelector(".drub-phone-content");
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ const clamp=(n)=>Math.min(1,Math.max(0,n));
+ const smooth=(n)=>{n=clamp(n);return n*n*(3-2*n)};
+ const phase=(n,a,b)=>smooth((n-a)/(b-a));
+ let frame=0,stageHeight=0,travel=0,previewTravel=0;
+ const set=(name,value)=>scene.style.setProperty(name,value);
+ const measure=()=>{
+  stageHeight=stage.getBoundingClientRect().height||window.innerHeight;
+  travel=Math.max(1,scene.offsetHeight-stageHeight);
+  previewTravel=Math.max(0,Math.min(content.scrollHeight-screen.clientHeight,screen.clientHeight*.65));
+ };
+ const paint=()=>{
+  frame=0;
+  if(reduce.matches)return;
+  const top=scene.getBoundingClientRect().top;
+  if(!stageHeight)measure();
+  const entry=clamp(1-top/stageHeight);
+  const p=clamp(-top/travel);
+  const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
+  const exit=phase(p,.12,.43),arrive=phase(p,.21,.69);
+  const showPhone=phase(p,.20,.42);
+  set("--line-one",one.toFixed(3));set("--line-two",two.toFixed(3));
+  set("--line-one-x",(-stage.clientWidth*.14*(1-one)).toFixed(2)+"px");
+  set("--line-one-y",(stageHeight*.07*(1-one)).toFixed(2)+"px");
+  set("--line-two-x",(stage.clientWidth*.14*(1-two)).toFixed(2)+"px");
+  set("--line-two-y",(stageHeight*.08*(1-two)).toFixed(2)+"px");
+  set("--title-y",(-stageHeight*.36*exit).toFixed(2)+"px");
+  set("--title-scale",(1-.10*exit).toFixed(3));
+  set("--title-opacity",(1-exit).toFixed(3));
+  set("--phone-opacity",showPhone.toFixed(3));
+  set("--phone-y",(stageHeight*.74*(1-arrive)).toFixed(2)+"px");
+  set("--phone-scale",(.63+.37*arrive).toFixed(3));
+  set("--phone-angle",(-10*(1-arrive)).toFixed(3)+"deg");
+  set("--glow-scale",(1+.28*arrive).toFixed(3));
+  set("--glow-y",(-stageHeight*.04*arrive).toFixed(2)+"px");
+  set("--mock-y",(-previewTravel*phase(p,.76,.98)).toFixed(2)+"px");
+  set("--scene-progress",p.toFixed(3));
+ };
+ const request=()=>{if(!frame)frame=requestAnimationFrame(paint)};
+ const resize=()=>{measure();request()};
+ const mode=()=>{
+  scene.classList.toggle("drub-cinema-ready",!reduce.matches);
+  measure();request();
+ };
+ window.addEventListener("scroll",request,{passive:true});
+ window.addEventListener("resize",resize,{passive:true});
+ window.addEventListener("pageshow",resize);
+ if(reduce.addEventListener)reduce.addEventListener("change",mode);else if(reduce.addListener)reduce.addListener(mode);
+ if("ResizeObserver" in window)new ResizeObserver(resize).observe(stage);
+ document.fonts?.ready.then(resize);
+ mode();
 })();
 </script></body></html>
