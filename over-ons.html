@@ -11,25 +11,38 @@ body.about-page.webstudio-page .drub-founder-hero>div:first-child>p:not(.web-kic
 body.about-page.webstudio-page .drub-founder-hero .about-visual-window strong{font-size:clamp(42px,5.1vw,77px)}
 @media(max-width:700px){body.about-page.webstudio-page .drub-founder-hero h1{font-size:clamp(43px,11.4vw,78px)!important}body.about-page.webstudio-page .drub-founder-hero .about-visual-window strong{font-size:clamp(41px,10vw,65px)}}
 </style><style id="drub-about-continuity">
-/* One continuous canvas from the founder introduction into the personal invitation. */
-body.about-page.webstudio-page main.web-about{
- background:radial-gradient(ellipse at 86% 79%,#dce4e4 0%,transparent 56%),linear-gradient(180deg,var(--drub-paper,#f4f4f1) 0%,var(--drub-paper,#f4f4f1) 39%,#e8eeeb 100%);
-}
+/* A physical, layered coastal contour separates the two chapters. */
+body.about-page.webstudio-page main.web-about{background:var(--drub-paper,#f4f4f1)}
 body.about-page.webstudio-page .drub-founder-hero{
- background:transparent!important;
+ background:var(--drub-paper,#f4f4f1)!important;
  padding-bottom:clamp(36px,5.5vw,82px)!important;
 }
-body.about-page.webstudio-page .web-cta.drub-about-contact{
- background:transparent!important;
- padding:clamp(44px,6vw,90px) 8vw clamp(75px,9vw,140px);
+body.about-page.webstudio-page .drub-about-divider{
+ height:clamp(66px,10vw,148px);
+ width:100%;position:relative;overflow:hidden;
+ background:#19251f;
 }
+.drub-about-divider::before,.drub-about-divider::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+}
+.drub-about-divider::before{background:#a8b9af;clip-path:polygon(0 0,100% 0,100.00% 45.47%,98.33% 44.83%,96.67% 44.32%,95.00% 43.94%,93.33% 43.71%,91.67% 43.63%,90.00% 43.71%,88.33% 43.96%,86.67% 44.38%,85.00% 44.97%,83.33% 45.74%,81.67% 46.67%,80.00% 47.77%,78.33% 49.04%,76.67% 50.45%,75.00% 52.01%,73.33% 53.71%,71.67% 55.52%,70.00% 57.44%,68.33% 59.45%,66.67% 61.53%,65.00% 63.67%,63.33% 65.85%,61.67% 68.05%,60.00% 70.25%,58.33% 72.43%,56.67% 74.56%,55.00% 76.64%,53.33% 78.65%,51.67% 80.55%,50.00% 82.34%,48.33% 84.00%,46.67% 85.51%,45.00% 86.86%,43.33% 88.03%,41.67% 89.02%,40.00% 89.81%,38.33% 90.40%,36.67% 90.78%,35.00% 90.94%,33.33% 90.89%,31.67% 90.62%,30.00% 90.14%,28.33% 89.44%,26.67% 88.55%,25.00% 87.46%,23.33% 86.18%,21.67% 84.72%,20.00% 83.11%,18.33% 81.35%,16.67% 79.45%,15.00% 77.45%,13.33% 75.34%,11.67% 73.16%,10.00% 70.92%,8.33% 68.65%,6.67% 66.35%,5.00% 64.06%,3.33% 61.79%,1.67% 59.56%,0.00% 57.38%)}
+.drub-about-divider::after{background:var(--drub-paper,#f4f4f1);clip-path:polygon(0 0,100% 0,100.00% 19.47%,98.33% 18.83%,96.67% 18.32%,95.00% 17.94%,93.33% 17.71%,91.67% 17.63%,90.00% 17.71%,88.33% 17.96%,86.67% 18.38%,85.00% 18.97%,83.33% 19.74%,81.67% 20.67%,80.00% 21.77%,78.33% 23.04%,76.67% 24.45%,75.00% 26.01%,73.33% 27.71%,71.67% 29.52%,70.00% 31.44%,68.33% 33.45%,66.67% 35.53%,65.00% 37.67%,63.33% 39.85%,61.67% 42.05%,60.00% 44.25%,58.33% 46.43%,56.67% 48.56%,55.00% 50.64%,53.33% 52.65%,51.67% 54.55%,50.00% 56.34%,48.33% 58.00%,46.67% 59.51%,45.00% 60.86%,43.33% 62.03%,41.67% 63.02%,40.00% 63.81%,38.33% 64.40%,36.67% 64.78%,35.00% 64.94%,33.33% 64.89%,31.67% 64.62%,30.00% 64.14%,28.33% 63.44%,26.67% 62.55%,25.00% 61.46%,23.33% 60.18%,21.67% 58.72%,20.00% 57.11%,18.33% 55.35%,16.67% 53.45%,15.00% 51.45%,13.33% 49.34%,11.67% 47.16%,10.00% 44.92%,8.33% 42.65%,6.67% 40.35%,5.00% 38.06%,3.33% 35.79%,1.67% 33.56%,0.00% 31.38%)}
+body.about-page.webstudio-page .web-cta.drub-about-contact{
+ background:#19251f!important;color:#f5f6ef!important;
+ padding:clamp(38px,5.5vw,78px) 8vw clamp(75px,9vw,140px);
+}
+body.about-page.webstudio-page .drub-about-contact .web-kicker{color:#c3d0c4!important}
 body.about-page.webstudio-page .drub-about-contact h2{
  font-size:clamp(48px,7.2vw,106px)!important;
- line-height:.94;
- max-width:1100px;
+ line-height:.94;max-width:1100px;color:#f5f6ef!important;
 }
-body.about-page.webstudio-page .drub-about-contact h2 em{color:#607787!important}
-body.about-page.webstudio-page .drub-about-contact .web-button{margin-top:30px}
+body.about-page.webstudio-page .drub-about-contact h2 em{color:#b8c8bc!important}
+body.about-page.webstudio-page .drub-about-contact .web-button{
+ margin-top:30px;background:#eff4ed!important;color:#19251f!important;border-color:#eff4ed!important;
+}
+body.about-page.webstudio-page .drub-about-contact .web-button:is(:hover,:focus-visible){
+ background:transparent!important;color:#eff4ed!important;
+}
 @media(max-width:700px){
  body.about-page.webstudio-page .drub-about-contact{padding:42px 7vw 80px!important}
  body.about-page.webstudio-page .drub-about-contact h2{font-size:clamp(43px,10.8vw,72px)!important}
@@ -85,6 +98,7 @@ body.about-page.webstudio-page .drub-about-contact .web-button{margin-top:30px}
   </div><main class="web-about"><section class="web-about-hero drub-founder-hero"><div><p class="web-kicker">Over DRUB · De persoon achter de studio</p><h1>Hoi, ik ben<br><em>Bjorn Drube.</em></h1><p>Ik ben de oprichter en maker achter DRUB, een onafhankelijke webstudio uit Katwijk aan Zee. Ik help ondernemers en bedrijven om online sterker voor de dag te komen, met websites die niet alleen mooi zijn, maar ook prettig werken.</p><p>Bij DRUB vind ik persoonlijk contact, korte lijnen en aandacht voor ieder detail belangrijk. Je schakelt rechtstreeks met mij, van het eerste idee tot de livegang van je website.</p></div><div class="about-visual"><div class="about-visual-window"><span>DRUB® / KATWIJK AAN ZEE</span><strong>Aan zee.<br><em>Online overal.</em></strong><small>WEBDESIGN · WEBSITEBOUW</small></div></div></section>
 
 
+<div class="drub-about-divider" aria-hidden="true"></div>
 <section class="web-cta drub-about-contact"><p class="web-kicker">Samen iets goeds bouwen</p><h2>Vertel eens.<br><em>Wat heb je nodig?</em></h2><button class="web-button" type="button" data-open-contact>Start een project <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button></section></main><footer class="web-footer"><a class="wordmark" href="index.html">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer><script id="drub-about-continuity-script">
 (()=>{
  const cta=document.querySelector(".drub-about-contact");
