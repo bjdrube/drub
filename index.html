@@ -452,16 +452,6 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
 .drub-laptop-fact strong{font-size:clamp(42px,5vw,72px)}
 .drub-laptop-fact p{font-size:clamp(11px,1.25vw,15px);max-width:230px}
 .drub-cinema-laptop{width:min(79vw,85svh,900px)}
-.drub-cinema-verdict{max-width:900px;margin:75px auto 0;color:#f5f6ef;text-align:center;padding:clamp(20px,4vw,60px) 0}
-.drub-cinema-ready .drub-cinema-verdict{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;max-width:none;margin:0;padding:72px 7vw 45px;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
-.drub-verdict-stat{font:500 clamp(90px,18vw,232px)/.82 Inter,Arial,sans-serif;letter-spacing:-.105em;color:#d7e7d2;font-variant-numeric:tabular-nums;white-space:nowrap;display:block;margin-left:-.07em}
-.drub-verdict-copy{font:400 clamp(14px,1.9vw,22px)/1.4 Inter,Arial,sans-serif;max-width:520px;color:#e6eee5;margin:20px auto 0;text-wrap:pretty}
-.drub-verdict-copy small{display:block;font:400 11px/1.5 Inter,Arial,sans-serif;color:#aebfb1;margin-top:7px}
-.drub-cinema-verdict h3{font:500 clamp(31px,5.25vw,69px)/.96 Inter,Arial,sans-serif;letter-spacing:-.07em;color:#f5f6ef;text-wrap:balance;margin:clamp(18px,3.8vh,38px) auto 0}
-.drub-cinema-verdict h3 em{font-weight:400;font-style:normal;color:#b9c9b9}
-.drub-verdict-speed{display:flex;align-items:center;gap:12px;max-width:520px;margin:clamp(15px,3vh,28px) auto 0;padding-top:13px;border-top:1px solid #d5e8d23b;text-align:left;color:#c5d5c6;font:400 12px/1.45 Inter,Arial,sans-serif}
-.drub-verdict-speed strong{font:500 clamp(28px,4vw,48px)/.9 Inter,Arial,sans-serif;letter-spacing:-.07em;white-space:nowrap;color:#f5f6ef}
-.drub-verdict-speed small{display:block;color:#aebfb1;font-size:10px;margin-top:3px}
 .drub-cinema-sources{background:#101613;color:#aebfb1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 15px;padding:12px 6vw 20px;text-align:center;font:400 11px/1.5 Inter,Arial,sans-serif}
 .drub-cinema-sources a{color:#d7e7d2!important;text-decoration:underline;text-underline-offset:3px}
 .drub-cinema-sources a:focus-visible{outline:2px solid #d7e7d2;outline-offset:3px}
@@ -476,10 +466,6 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  .drub-laptop-fact{margin-top:13px;gap:12px}
  .drub-laptop-fact strong{font-size:clamp(43px,12vw,60px)}
  .drub-laptop-fact p{font-size:12px}
- .drub-cinema-verdict h3{font-size:clamp(31px,8.5vw,49px)}
- .drub-verdict-stat{font-size:clamp(84px,23vw,126px)}
- .drub-verdict-copy{margin-top:14px;max-width:300px}
- .drub-verdict-speed{font-size:11px;max-width:310px;gap:10px}
  .drub-cinema-sources{font-size:10px}
 }
 @media(max-height:550px) and (min-width:701px){
@@ -489,15 +475,8 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  .drub-laptop-heading h3{font-size:32px}
  .drub-laptop-fact{margin-top:8px}
  .drub-laptop-fact strong{font-size:40px}
- .drub-verdict-stat{font-size:clamp(72px,18vh,110px)}
- .drub-cinema-verdict h3{font-size:clamp(28px,7vh,45px);margin-top:14px}
- .drub-verdict-copy{margin-top:10px;font-size:15px}
- .drub-verdict-speed{margin-top:12px;padding-top:7px}
- .drub-cinema-ready .drub-cinema-verdict{padding:60px 7vw 18px}
 }
-@media(prefers-reduced-motion:reduce){
- .drub-cinema-verdict{visibility:visible;opacity:1}
-}
+
 </style><style id="drub-cinema-contact-finale">
 /* The call to action is the final beat of the cinematic sticky sequence. */
 body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:575svh;min-height:575svh}
@@ -527,6 +506,48 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
 }
 @media(prefers-reduced-motion:reduce){
  body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button{transition:none}
+}
+</style><style id="drub-cinema-proof-focus">
+/* One fact per frame, centered on the same baseline throughout the transition. */
+body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:635svh;min-height:635svh}
+.drub-cinema-proof{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:clamp(12px,2.15svh,23px);text-align:center;max-width:760px;margin:60px auto 0;
+ padding:45px 5vw;color:#f5f6ef;
+}
+.drub-cinema-ready .drub-cinema-proof{
+ position:absolute;inset:0;z-index:6;max-width:none;margin:0;
+ padding:clamp(64px,9svh,100px) 7vw clamp(26px,5svh,50px);
+ opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;
+}
+body.showreel-page.webstudio-page .drub-cinema-proof h3{
+ color:#f5f6ef!important;margin:0;max-width:760px;
+ font:500 clamp(27px,min(5.3vw,7.2svh),63px)/1.02 Inter,Arial,sans-serif;
+ letter-spacing:-.065em;text-wrap:balance;
+}
+.drub-cinema-proof .drub-proof-number{
+ display:block;color:#d7e7d2;font:500 clamp(70px,min(24vw,23svh),190px)/.90 Inter,Arial,sans-serif;
+ letter-spacing:-.09em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:5px 0;padding-right:.09em;
+}
+body.showreel-page.webstudio-page .drub-cinema-proof p{
+ margin:0;color:#e3ebe1!important;font:400 clamp(14px,min(1.7vw,2.9svh),19px)/1.45 Inter,Arial,sans-serif;
+ letter-spacing:0;max-width:460px;text-wrap:pretty;
+}
+.drub-cinema-proof small{margin:0;color:#aabdaf;font:400 11px/1.35 Inter,Arial,sans-serif;letter-spacing:.025em}
+@media(max-width:700px){
+ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:600svh;min-height:600svh}
+ .drub-cinema-proof{gap:16px}
+ .drub-cinema-ready .drub-cinema-proof{padding:72px 7vw 40px}
+ body.showreel-page.webstudio-page .drub-cinema-proof h3{font-size:clamp(27px,8.2vw,40px);max-width:340px}
+ body.showreel-page.webstudio-page .drub-cinema-proof p{font-size:14px;max-width:310px}
+}
+@media(max-height:500px){
+ .drub-cinema-proof{gap:10px}
+ .drub-cinema-ready .drub-cinema-proof{padding:58px 6vw 23px}
+ body.showreel-page.webstudio-page .drub-cinema-proof h3{font-size:clamp(24px,6.6svh,35px)}
+ .drub-cinema-proof .drub-proof-number{font-size:clamp(57px,19svh,95px);margin:2px 0}
+ body.showreel-page.webstudio-page .drub-cinema-proof p{font-size:12px}
+ .drub-cinema-proof small{font-size:10px}
 }
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
@@ -638,11 +659,17 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
     <div class="drub-laptop-base"><i></i></div><div class="drub-laptop-foot"></div>
    </div>
   </div>
-  <div class="drub-cinema-verdict">
-   <strong class="drub-verdict-stat">85,5%</strong>
-   <p class="drub-verdict-copy">van de Nederlandse 12-plussers zoekt online naar informatie over goederen.<small>CBS · 2026</small></p>
-   <h3>Word gevonden.<br><em>En geef mensen een reden om te blijven.</em></h3>
-   <div class="drub-verdict-speed"><strong>0,1 s</strong><span>sneller laden op mobiel hing samen met een <b>8,4% hogere conversieratio</b> bij retailers.<small>Deloitte · 2020 · gemeten samenhang, geen garantie</small></span></div>
+  <div class="drub-cinema-verdict drub-cinema-proof">
+   <h3>Word gevonden.</h3>
+   <strong class="drub-proof-number">85,5%</strong>
+   <p>van de Nederlandse 12-plussers zoekt online naar informatie over goederen.</p>
+   <small>CBS · 2026</small>
+  </div>
+  <div class="drub-cinema-speed drub-cinema-proof">
+   <h3>Geef mensen een reden<br>om te blijven.</h3>
+   <strong class="drub-proof-number">+8,4%</strong>
+   <p>hogere conversieratio bij retailers, in samenhang met 0,1 seconde sneller laden op mobiel.</p>
+   <small>Deloitte · 2020 · geen garantie</small>
   </div>
   <section class="drub-cinema-contact" aria-labelledby="drub-cinema-contact-title">
    <h3 id="drub-cinema-contact-title">Goed idee.<br><em>Sterke website.</em></h3>
@@ -716,7 +743,7 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
  if(!scene)return;
  const stage=scene.querySelector(".drub-cinema-stage"), title=scene.querySelector(".drub-cinema-title");
  const line1=title.querySelector("h2>span"),line2=title.querySelector("h2>em"),copy=title.querySelector("p");
- const laptop=scene.querySelector(".drub-cinema-laptop"),mobileFact=scene.querySelector(".drub-cinema-mobile-fact"),verdict=scene.querySelector(".drub-cinema-verdict"),contact=scene.querySelector(".drub-cinema-contact");
+ const laptop=scene.querySelector(".drub-cinema-laptop"),mobileFact=scene.querySelector(".drub-cinema-mobile-fact"),verdict=scene.querySelector(".drub-cinema-verdict"),speed=scene.querySelector(".drub-cinema-speed"),contact=scene.querySelector(".drub-cinema-contact");
  const phone=scene.querySelector(".drub-cinema-phone"),glow=scene.querySelector(".drub-cinema-glow");
  const units=Array.from(phone.querySelectorAll(".drub-phone-unit")).map(el=>({el,screen:el.querySelector(".drub-phone-web"),content:el.querySelector(".drub-phone-content"),center:el.classList.contains("drub-phone-unit--center"),previewTravel:0}));
  const bar=scene.querySelector(".drub-cinema-progress i");
@@ -759,7 +786,7 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
    if(!active)return;
    active=false;
   }else active=true;
-  const entry=clamp(1-(start-scroll)/height),progress=clamp((scroll-start)/travel),timeline=clamp(progress/.80),p=clamp(timeline/.80);
+  const entry=clamp(1-(start-scroll)/height),progress=clamp((scroll-start)/travel),timeline=clamp(progress/.70),p=clamp(timeline/.80);
   const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
   const mobile=compact.matches;
   const phoneProgress=clamp(p/.52);
@@ -794,11 +821,15 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
   opacity(laptop,phase(p,.61,.78)*(1-laptopExit));
   const laptopScale=(mobile ? .86 : .77)+(mobile ? .14 : .23)*laptopArrive;
   set(laptop,"transform","translate3d(-50%,-50%,0) translate3d(0,"+px(height*((mobile ? .36 : .52)*(1-laptopArrive)-.18*laptopExit))+"px,0) scale("+laptopScale.toFixed(4)+")");
-  const reveal=phase(timeline,.78,.91),verdictExit=phase(progress,.78,.86);
+  const reveal=phase(progress,.59,.63),verdictExit=phase(progress,.69,.74);
   const verdictAlpha=reveal*(1-verdictExit);
-  opacity(verdict,verdictAlpha);move(verdict,0,35*(1-reveal)-42*verdictExit,.98+.02*reveal-.025*verdictExit);
+  opacity(verdict,verdictAlpha);move(verdict,0,22*(1-reveal)-18*verdictExit);
   set(verdict,"visibility",verdictAlpha>.001?"visible":"hidden");
-  const contactIn=phase(progress,.82,.92);
+  const speedIn=phase(progress,.74,.79),speedExit=phase(progress,.85,.89);
+  const speedAlpha=speedIn*(1-speedExit);
+  opacity(speed,speedAlpha);move(speed,0,22*(1-speedIn)-18*speedExit);
+  set(speed,"visibility",speedAlpha>.001?"visible":"hidden");
+  const contactIn=phase(progress,.89,.94);
   opacity(contact,contactIn);move(contact,0,44*(1-contactIn),.97+.03*contactIn);
   set(contact,"visibility",contactIn>.001?"visible":"hidden");
   set(contact,"pointerEvents",contactIn>.8?"auto":"none");
@@ -810,7 +841,7 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:focus-v
   scene.classList.toggle("drub-cinema-ready",!reduce.matches);
   if(reduce.matches){
    document.body.classList.remove("drub-cinema-in-motion");headerQuiet=false;
-   [title,line1,line2,copy,phone,glow,bar,laptop,mobileFact,verdict,contact,...units.flatMap(unit=>[unit.el,unit.content])].forEach(el=>{
+   [title,line1,line2,copy,phone,glow,bar,laptop,mobileFact,verdict,speed,contact,...units.flatMap(unit=>[unit.el,unit.content])].forEach(el=>{
     el.style.removeProperty("transform");el.style.removeProperty("opacity");el.style.removeProperty("visibility");el.style.removeProperty("pointer-events");cache.delete(el);
    });
   }else resize();
