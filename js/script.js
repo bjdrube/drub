@@ -262,6 +262,69 @@ const intakeToggle = document.querySelector("#drub-intake-toggle");
 const intakeForm = document.querySelector("#drub-intake-form");
 const pigeonToggle = document.querySelector("#drub-pigeon-toggle");
 const pigeonMessage = document.querySelector("#drub-pigeon-message");
+// Shared premium contact composition, using the existing working actions on every page.
+const enhanceContactPanel = () => {
+  const panel = contactModal?.querySelector(".drub-contact-panel");
+  if (!panel || panel.classList.contains("drub-contact-premium")) return;
+  const eyebrow = panel.querySelector(".eyebrow");
+  const heading = panel.querySelector("#drub-contact-title");
+  const intro = panel.querySelector(".drub-contact-intro");
+  const options = panel.querySelector(".drub-contact-options");
+  const phone = options?.querySelector('a[href^="tel:"]');
+  const whatsapp = options?.querySelector('a[href*="wa.me/"]');
+  if (!eyebrow || !heading || !intro || !options || !phone || !whatsapp) return;
+  const make = (className, tag = "div") => {
+    const element = document.createElement(tag);
+    element.className = className;
+    return element;
+  };
+  const visual = make("drub-contact-visual");
+  const copy = make("drub-contact-visual-copy");
+  const person = make("drub-contact-person");
+  person.innerHTML = '<span class="drub-contact-person-mark" aria-hidden="true">D</span><span><strong>Bjorn Drube</strong><small>Katwijk aan Zee</small></span>';
+  intro.textContent = "Een idee voor je website? Vertel me wat je voor ogen hebt.";
+  copy.append(heading, intro);
+  visual.append(eyebrow, copy, person);
+  const content = make("drub-contact-content");
+  const selection = make("drub-contact-selection-title", "h3");
+  selection.textContent = "Hoe wil je contact opnemen?";
+  const primary = make("drub-contact-primary");
+  const other = make("drub-contact-other");
+  const rest = Array.from(options.children).filter(el => el !== phone && el !== whatsapp);
+  whatsapp.classList.add("drub-contact-whatsapp");
+  phone.classList.add("drub-contact-phone");
+  const whatsappHint = whatsapp.querySelector("small");
+  const phoneHint = phone.querySelector("small");
+  if (whatsappHint) whatsappHint.textContent = "Stuur Bjorn een bericht";
+  if (phoneHint) phoneHint.textContent = "Bel rechtstreeks";
+  primary.append(whatsapp, phone);
+  other.append(...[intakeToggle, ...rest.filter(el => el !== intakeToggle && el !== pigeonToggle), pigeonToggle].filter(Boolean));
+  options.append(primary, other);
+  content.append(selection, options);
+  if (pigeonMessage) content.append(pigeonMessage);
+  if (intakeForm && intakeToggle) {
+    intakeToggle.setAttribute("aria-expanded", String(!intakeForm.hidden));
+    intakeToggle.setAttribute("aria-controls", intakeForm.id);
+    const hint = intakeToggle.querySelector("small");
+    if (hint) hint.textContent = "Spreek een moment af";
+    const note = intakeForm.querySelector(".drub-intake-note");
+    if (note) {
+      note.textContent = "Het formulier is nog niet actief. Je kunt wel direct een terugbelmoment afspreken via WhatsApp.";
+      const url = new URL(whatsapp.href);
+      url.searchParams.set("text", "Hoi Bjorn, ik wil graag een terugbelmoment afspreken.");
+      const link = make("drub-contact-callback-link", "a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Vraag een terugbelmoment via WhatsApp";
+      note.after(link);
+    }
+    content.append(intakeForm);
+  }
+  panel.append(visual, content);
+  panel.classList.add("drub-contact-premium");
+};
+enhanceContactPanel();
 let contactFocusReturn = null;
 const openContactModal = (trigger) => {
   if (!contactModal) return;
@@ -269,7 +332,11 @@ const openContactModal = (trigger) => {
   contactModal.classList.add("is-open");
   contactModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("contact-modal-open");
-  contactModal.querySelector(".drub-contact-close")?.focus();
+  const panel = contactModal.querySelector(".drub-contact-panel");
+  if (panel) panel.scrollTop = 0;
+  const content = contactModal.querySelector(".drub-contact-content");
+  if (content) content.scrollTop = 0;
+  contactModal.querySelector(".drub-contact-close")?.focus({ preventScroll: true });
 };
 const closeContactModal = () => {
   if (!contactModal) return;
@@ -298,13 +365,14 @@ if (contactTrigger && contactModal) {
     const isHidden = intakeForm.hidden;
     intakeForm.hidden = !isHidden;
     intakeToggle.classList.toggle("is-selected", isHidden);
-    if (isHidden) intakeForm.querySelector("input")?.focus();
+    intakeToggle.setAttribute("aria-expanded", String(isHidden));
+    if (isHidden) (intakeForm.querySelector(".drub-contact-callback-link") || intakeForm.querySelector("input"))?.focus();
   });
   document.addEventListener("keydown", (event) => {
     if (!contactModal.classList.contains("is-open")) return;
     if (event.key === "Escape") closeContactModal();
     if (event.key === "Tab") {
-      const focusable = Array.from(contactModal.querySelectorAll('button:not(:disabled),input:not(:disabled)')).filter((el) => !el.closest("[hidden]"));
+      const focusable = Array.from(contactModal.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')).filter((el) => !el.closest("[hidden]") && el.getClientRects().length);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
