@@ -198,6 +198,54 @@ body.showreel-page.webstudio-page .web-hero .drub-heart-scroll svg{
  .drub-heart-scroll:hover .drub-heart-arrow{transform:translateY(2px);transition:transform .25s ease}
 }
 @keyframes drubHeartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.075)}30%{transform:scale(1)}40%{transform:scale(1.035)}55%{transform:scale(1)}}
+</style><style id="drub-glass-title">
+/* Inflated, polished silver glass. The reflective gradients are clipped to the glyphs. */
+body.webstudio-page .web-hero h1.drub-editorial-title{
+ font-weight:700!important;
+ letter-spacing:-.07em!important;
+ filter:drop-shadow(0 3px 4px #0a151580) drop-shadow(0 9px 16px #09110f45);
+}
+body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
+ font-weight:700!important;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .drub-editorial-title .drub-title-first{
+  --drub-glass-surface:linear-gradient(180deg,#f9ffff 0%,#d1dfde 12%,#ffffff 26%,#d2dede 39%,#8a9e9d 48%,#c2d0d0 54%,#f6fcfb 66%,#a7bcbc 83%,#eaf4f1 95%,#a3b8b5 100%);
+ }
+ .drub-editorial-title .drub-title-second{
+  --drub-glass-surface:linear-gradient(180deg,#fafdf4 0%,#d2e0d6 13%,#ffffff 26%,#d2e3d9 39%,#899e92 48%,#c0d4c8 54%,#f4fcf6 66%,#a1baa9 83%,#e4f2e7 95%,#98afa0 100%);
+ }
+ body.webstudio-page .web-hero h1.drub-editorial-title :is(.drub-glass-letters,.drub-hero-smiley>span){
+  background-image:linear-gradient(113deg,transparent 25%,#ffffff90 40%,transparent 55%),var(--drub-glass-surface);
+  background-repeat:no-repeat;
+  background-size:250% 100%,100% 100%;
+  background-position:110% 0,0 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent!important;
+  -webkit-text-stroke:.006em rgba(245,255,251,.76);
+  text-shadow:none!important;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+ }
+ @media(prefers-reduced-motion:no-preference){
+  body.webstudio-page .web-hero h1.drub-editorial-title .drub-glass-letters{
+   animation:drubGlassReflection 9s ease-in-out infinite;
+  }
+  .drub-title-second .drub-glass-letters{animation-delay:-.65s!important}
+ }
+ @keyframes drubGlassReflection{
+  0%,18%{background-position:110% 0,0 0}
+  46%,100%{background-position:-25% 0,0 0}
+ }
+}
+@media(max-width:700px){
+ body.webstudio-page .web-hero h1.drub-editorial-title{
+  font-size:clamp(37px,11.5vw,76px)!important;
+  letter-spacing:-.07em!important;
+ }
+}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -240,8 +288,8 @@ body.showreel-page.webstudio-page .web-hero .drub-heart-scroll svg{
 <section class="web-hero">
 <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="https://www.pexels.com/download/video/8371485/" type="video/mp4"></video>
 <div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
-<h1 class="drub-editorial-title"><span class="drub-title-first">Geef je bedrijf</span>
-<em class="drub-title-second">online smoel <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+<h1 class="drub-editorial-title"><span class="drub-title-first"><span class="drub-glass-letters">Geef je bedrijf</span></span>
+<em class="drub-title-second"><span class="drub-glass-letters">online smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
 
 <div class="web-hero-actions"><a class="web-button web-discover-button" href="diensten.html">Ontdek wat mogelijk is <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a><a class="web-text-link" href="projecten.html">Bekijk projecten</a></div>
 </div>
