@@ -19,13 +19,13 @@
 </style><style id="drub-editorial-title">
 /* Editorial typography, with two independently revealed title lines. */
 body.webstudio-page .web-hero h1.drub-editorial-title{
- --drub-title-indent:clamp(32px,4.7vw,68px);
  display:grid;gap:.07em;
  max-width:100%;
  font:500 clamp(54px,9.3vw,148px)/.98 Inter,Arial,sans-serif!important;
  letter-spacing:-.085em!important;
  margin:30px 0 42px;
  text-shadow:0 3px 28px #0005;
+ text-align:left;
  text-wrap:initial;
 }
 .drub-editorial-title .drub-title-first{
@@ -35,7 +35,7 @@ body.webstudio-page .web-hero h1.drub-editorial-title{
 body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
  display:block;
  position:relative;
- margin:0;padding:0 0 0 var(--drub-title-indent);
+ margin:0;padding:0;
  font:400 1.035em/.98 Inter,Arial,sans-serif!important;
  letter-spacing:inherit;
  color:#e1e9ed!important;
@@ -55,7 +55,6 @@ body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
 }
 @media(max-width:700px){
  body.webstudio-page .web-hero h1.drub-editorial-title{
-  --drub-title-indent:0px;
   font-size:clamp(39px,12vw,76px)!important;
   line-height:1.04!important;
   letter-spacing:-.075em!important;
@@ -70,8 +69,8 @@ body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
 /* Soft, asymmetrical contours inspired by the moving dune grass.
    Only the outline moves; labels and hit areas stay in place. */
 body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button){
- border-radius:28% 22% 30% 20% / 65% 48% 64% 49%;
- transition:background .38s ease,color .38s ease,border-color .38s ease,box-shadow .38s ease;
+ border-radius:28px 34px 30px 26px / 27px 25px 29px 28px;
+ transition:background .38s ease,color .38s ease,border-color .38s ease,box-shadow .38s ease,scale .38s cubic-bezier(.2,1.5,.4,1);
 }
 body.showreel-page.webstudio-page .web-hero .web-hero-actions{
  gap:14px 20px;
@@ -101,9 +100,9 @@ body.showreel-page.webstudio-page .web-hero .web-hero-actions > :is(.web-button,
 }
 body.showreel-page.webstudio-page .web-hero .web-hero-actions .web-button::after,
 body.showreel-page.webstudio-page .web-cta .web-button::after{
- content:"";position:absolute;inset:-5px;
+ content:"";position:absolute;inset:-3px;
  border:1px solid currentColor;border-radius:inherit;
- opacity:.24;pointer-events:none;
+ opacity:.17;pointer-events:none;
 }
 body.showreel-page.webstudio-page .web-cta .web-button{
  position:relative;min-height:54px;padding:15px 25px;
@@ -117,7 +116,7 @@ body.showreel-page.webstudio-page .web-hero .hero-scroll-link{
  border-radius:48% 52% 43% 57% / 55% 46% 54% 45%;
 }
 body.showreel-page.webstudio-page .drub-menu[open] summary{
- animation:none;border-radius:18px 18px 10px 10px;
+ animation:none;border-radius:22px 28px 24px 19px / 23px 21px 24px 22px;
 }
 body.showreel-page.webstudio-page :is(.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.drub-top-contact,.drub-menu summary,.web-footer-social .web-social-button,.hero-scroll-link):focus-visible{
  outline:2px solid currentColor;outline-offset:5px;
@@ -137,8 +136,9 @@ body.showreel-page.webstudio-page :is(.web-hero-actions .web-button,.web-hero-ac
  }
 }
 @keyframes drubLivingContour{
- 0%,100%{border-radius:28% 22% 30% 20% / 65% 48% 64% 49%}
- 50%{border-radius:20% 30% 22% 28% / 48% 65% 49% 64%}
+ 0%,100%{border-radius:28px 34px 30px 26px / 27px 25px 29px 28px}
+ 33%{border-radius:34px 27px 29px 32px / 24px 29px 26px 29px}
+ 67%{border-radius:26px 31px 35px 28px / 29px 26px 28px 24px}
 }
 @keyframes drubLivingCircle{
  0%,100%{border-radius:48% 52% 43% 57% / 55% 46% 54% 45%}
@@ -146,7 +146,7 @@ body.showreel-page.webstudio-page :is(.web-hero-actions .web-button,.web-hero-ac
 }
 @keyframes drubLivingEcho{
  0%,100%{transform:scale(1);opacity:.19}
- 50%{transform:scale(1.025,1.08);opacity:.38}
+ 50%{transform:scale(1.025,1.045);opacity:.26}
 }
 @media(max-width:700px){
  body.showreel-page.webstudio-page .web-hero .web-hero-actions{gap:12px}
@@ -156,6 +156,24 @@ body.showreel-page.webstudio-page :is(.web-hero-actions .web-button,.web-hero-ac
 }
 @media(prefers-reduced-motion:reduce){
  body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button,.hero-scroll-link){animation:none;transition:none}
+}
+/* Tactile feedback: a quick compression and soft expansion on release. */
+body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button,.hero-scroll-link):active{
+ scale:.94;
+ box-shadow:0 0 0 7px #cbd9cb35;
+ transition-duration:.11s;
+}
+body.showreel-page.webstudio-page .web-hero .web-hero-actions > :is(.web-button,.web-text-link):active{
+ background:#c9d6cb!important;
+ color:#20251f!important;
+ border-color:#c9d6cb!important;
+ box-shadow:0 0 0 9px #c9d6cb33;
+}
+body.showreel-page.webstudio-page .web-hero .hero-scroll-link{
+ transition:background .25s,border-color .25s,transform .25s,scale .38s cubic-bezier(.2,1.5,.4,1),box-shadow .38s;
+}
+@media(prefers-reduced-motion:reduce){
+ body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button,.hero-scroll-link):active{scale:1}
 }
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
