@@ -16,6 +16,71 @@
 }
 @keyframes drub-smiley-open{0%,100%{opacity:1}55%{opacity:0}98%{opacity:1}}
 @keyframes drub-smiley-wink{0%,100%{opacity:0}55%{opacity:1}98%{opacity:0}}
+</style><style id="drub-editorial-title">
+/* Editorial typography, with two independently revealed title lines. */
+body.webstudio-page .web-hero h1.drub-editorial-title{
+ --drub-title-indent:clamp(32px,4.7vw,68px);
+ display:grid;gap:.07em;
+ max-width:100%;
+ font:500 clamp(54px,9.3vw,148px)/.98 Inter,Arial,sans-serif!important;
+ letter-spacing:-.085em!important;
+ margin:30px 0 42px;
+ text-shadow:0 3px 28px #0005;
+ text-wrap:initial;
+}
+.drub-editorial-title .drub-title-first{
+ display:block;
+ text-wrap:balance;
+}
+body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
+ display:block;
+ position:relative;
+ margin:0;padding:0 0 0 var(--drub-title-indent);
+ font:400 1.035em/.98 Inter,Arial,sans-serif!important;
+ letter-spacing:inherit;
+ color:#e1e9ed!important;
+ text-wrap:balance;
+}
+.drub-title-second::before{
+ content:"";
+ position:absolute;left:0;top:.56em;
+ width:calc(var(--drub-title-indent) - 16px);
+ height:1px;background:currentColor;opacity:.85;
+ transform-origin:left center;
+}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.drub-intro-active) .drub-title-first{
+  animation:drubEditorialReveal .95s cubic-bezier(.16,1,.3,1) .18s both;
+ }
+ html:not(.drub-intro-active) .drub-title-second{
+  animation:drubEditorialReveal 1.05s cubic-bezier(.16,1,.3,1) .38s both;
+ }
+ html:not(.drub-intro-active) .drub-title-second::before{
+  animation:drubEditorialRule .8s cubic-bezier(.16,1,.3,1) .7s both;
+ }
+}
+@keyframes drubEditorialReveal{
+ from{opacity:0;transform:translateY(.28em);filter:blur(7px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes drubEditorialRule{
+ from{opacity:0;transform:scaleX(0)}
+ to{opacity:.85;transform:scaleX(1)}
+}
+@media(max-width:700px){
+ body.webstudio-page .web-hero h1.drub-editorial-title{
+  --drub-title-indent:0px;
+  font-size:clamp(39px,12vw,76px)!important;
+  line-height:1.04!important;
+  letter-spacing:-.075em!important;
+  gap:.09em;
+  margin:24px 0 32px;
+ }
+ body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
+  font-size:1.02em!important;line-height:1.04!important;
+ }
+ .drub-title-second::before{display:none}
+}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -58,7 +123,8 @@
 <section class="web-hero">
 <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="https://www.pexels.com/download/video/8371485/" type="video/mp4"></video>
 <div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
-<h1>Geef je bedrijf<br><em>online smoel <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+<h1 class="drub-editorial-title"><span class="drub-title-first">Geef je bedrijf</span>
+<em class="drub-title-second">online smoel <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
 
 <div class="web-hero-actions"><a class="web-button web-discover-button" href="diensten.html">Ontdek wat mogelijk is <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a><a class="web-text-link" href="projecten.html">Bekijk projecten</a></div>
 </div>
