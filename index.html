@@ -627,7 +627,7 @@ body.showreel-page.webstudio-page .web-hero .web-hero-actions>.drub-hero-action.
 }
 </style><style id="drub-cinema-search-style">
 /* A deliberately fictional search interface, animated by the existing timeline. */
-body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:680svh;min-height:680svh}
+body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:725svh;min-height:725svh}
 .drub-cinema-search{position:relative;max-width:1150px;margin:55px auto 0;padding:52px 0;color:#f5f6ef}
 .drub-cinema-ready .drub-cinema-search{position:absolute;inset:0;z-index:6;display:grid;place-items:center;max-width:none;min-height:0;margin:0;padding:clamp(72px,10svh,105px) 8vw 45px;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
 .drub-search-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(25px,6vw,92px);align-items:center;width:min(100%,1150px);margin:auto}
@@ -654,13 +654,16 @@ body.showreel-page.webstudio-page .drub-search-message p{margin:0;color:#e3ebe1;
 .drub-search-result-inner{display:grid;grid-template-columns:42px minmax(0,1fr) 25px;align-items:center;gap:10px;margin-top:12px}
 .drub-search-result-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#284535;color:#e0eade}
 .drub-search-result-icon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.drub-search-result-icon .drub-search-icon-creator{display:none}
+.drub-search-result[data-search-kind="creator"] .drub-search-icon-business{display:none}
+.drub-search-result[data-search-kind="creator"] .drub-search-icon-creator{display:block}
 .drub-search-result-inner strong{display:block;color:#223a2a;font:600 clamp(15px,1.8vw,22px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.04em}
 .drub-search-result-inner small{display:block;color:#4b6552;font:400 clamp(10px,1.05vw,12px)/1.3 Inter,Arial,sans-serif;margin-top:5px}
 .drub-search-result-arrow{display:grid;place-items:center;width:25px;height:25px;border:1px solid #4b655260;border-radius:50%;color:#304f3a}
 .drub-search-result-arrow svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:400 10px/1.4 Inter,Arial,sans-serif;margin:12px 0 0;text-align:center}
 @media(max-width:700px){
- body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:645svh;min-height:645svh}
+ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:690svh;min-height:690svh}
  .drub-cinema-ready .drub-cinema-search{padding:72px 7vw 39px}
  .drub-search-layout{grid-template-columns:minmax(0,1fr);gap:20px;max-width:350px}
  .drub-search-message{text-align:center}
@@ -814,12 +817,12 @@ body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:4
      <div class="drub-search-preview" aria-hidden="true">
       <div class="drub-search-top"><span class="drub-search-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><strong>Zoeken</strong></div>
       <div class="drub-search-query"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><span class="drub-search-typed">Een bedrijf in de buurt</span><i class="drub-search-cursor"></i></div>
-      <div class="drub-search-result">
+      <div class="drub-search-result" data-search-kind="business">
        <div class="drub-search-result-label"><span></span> Zoekresultaat</div>
-       <div class="drub-search-result-inner"><div class="drub-search-result-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01M7 13h8M7 16h5"/></svg></div><div><strong>Jouw bedrijf</strong><small>Jouw aanbod · Jouw werk · Contact</small></div><span class="drub-search-result-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <div class="drub-search-result-inner"><div class="drub-search-result-icon"><svg class="drub-search-icon-business" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01M7 13h8M7 16h5"/></svg><svg class="drub-search-icon-creator" viewBox="0 0 24 24" fill="none"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M19 3v6m-3-3h6"/></svg></div><div><strong class="drub-search-result-title">Jouw bedrijf</strong><small class="drub-search-result-copy">Jouw aanbod · Jouw werk · Contact</small></div><span class="drub-search-result-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
       </div>
      </div>
-     <p class="drub-search-example-note">Illustratie van een zoekopdracht</p>
+     <p class="drub-search-example-note">Voorbeeldzoekopdrachten · Bedrijven &amp; creators</p>
     </div>
    </div>
   </section>
@@ -918,7 +921,8 @@ body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:4
  const stage=scene.querySelector(".drub-cinema-stage"), title=scene.querySelector(".drub-cinema-title");
  const line1=title.querySelector("h2>span"),line2=title.querySelector("h2>em"),copy=title.querySelector("p");
  const laptop=scene.querySelector(".drub-cinema-laptop"),mobileFact=scene.querySelector(".drub-cinema-mobile-fact"),verdict=scene.querySelector(".drub-cinema-verdict"),daynight=scene.querySelector(".drub-cinema-daynight"),contact=scene.querySelector(".drub-cinema-contact");
- const typed=verdict.querySelector(".drub-search-typed"),searchResult=verdict.querySelector(".drub-search-result"),searchCursor=verdict.querySelector(".drub-search-cursor"),queryText=typed.textContent;
+ const typed=verdict.querySelector(".drub-search-typed"),searchResult=verdict.querySelector(".drub-search-result"),searchCursor=verdict.querySelector(".drub-search-cursor"),queryText=typed.textContent,searchTitle=searchResult.querySelector(".drub-search-result-title"),searchCopy=searchResult.querySelector(".drub-search-result-copy");
+ const searchExamples=[{kind:"business",query:queryText,title:"Jouw bedrijf",copy:"Jouw aanbod · Jouw werk · Contact"},{kind:"creator",query:"Influencer voor mijn merk",title:"Jouw creatorprofiel",copy:"Content · Samenwerkingen · Contact"}];
  const clock=daynight.querySelector(".drub-daynight-clock"),night=daynight.querySelector(".drub-daynight-night"),stars=daynight.querySelector(".drub-daynight-stars"),sun=daynight.querySelector(".drub-daynight-sun"),moon=daynight.querySelector(".drub-daynight-moon");
  const phone=scene.querySelector(".drub-cinema-phone"),glow=scene.querySelector(".drub-cinema-glow");
  const units=Array.from(phone.querySelectorAll(".drub-phone-unit")).map(el=>({el,screen:el.querySelector(".drub-phone-web"),content:el.querySelector(".drub-phone-content"),center:el.classList.contains("drub-phone-unit--center"),previewTravel:0}));
@@ -962,7 +966,7 @@ body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:4
    if(!active)return;
    active=false;
   }else active=true;
-  const entry=clamp(1-(start-scroll)/height),progress=clamp((scroll-start)/travel),sequence=clamp(progress/.91),timeline=clamp(sequence/.70),p=clamp(timeline/.80);
+  const entry=clamp(1-(start-scroll)/height),progress=clamp((scroll-start)/travel),sequence=clamp(progress/.845),timeline=clamp(sequence/.70),p=clamp(timeline/.80);
   const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
   const mobile=compact.matches;
   const phoneProgress=clamp(p/.52);
@@ -997,24 +1001,34 @@ body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:4
   opacity(laptop,phase(p,.61,.78)*(1-laptopExit));
   const laptopScale=(mobile ? .86 : .77)+(mobile ? .14 : .23)*laptopArrive;
   set(laptop,"transform","translate3d(-50%,-50%,0) translate3d(0,"+px(height*((mobile ? .36 : .52)*(1-laptopArrive)-.18*laptopExit))+"px,0) scale("+laptopScale.toFixed(4)+")");
-  const reveal=phase(progress,.535,.57),verdictExit=phase(progress,.69,.735);
+  const reveal=phase(progress,.50,.53),verdictExit=phase(progress,.73,.765);
   const verdictAlpha=reveal*(1-verdictExit);
   opacity(verdict,verdictAlpha);move(verdict,0,18*(1-reveal)-18*verdictExit);
   set(verdict,"visibility",verdictAlpha>.001?"visible":"hidden");
   if(verdictAlpha>.001){
-   const count=Math.floor(queryText.length*clamp((progress-.55)/.055));
-   const part=queryText.slice(0,count);
+   const creator=progress>=.635;
+   const example=searchExamples[creator?1:0];
+   const typingStart=creator ? .64 : .515,typingEnd=creator ? .680 : .55;
+   const count=Math.floor(example.query.length*clamp((progress-typingStart)/(typingEnd-typingStart)));
+   const part=example.query.slice(0,count);
    if(typed.textContent!==part)typed.textContent=part;
-   opacity(searchCursor,1-phase(progress,.60,.615));
-   const resultIn=phase(progress,.607,.642);
-   opacity(searchResult,resultIn);move(searchResult,0,12*(1-resultIn));
+   const clearing=creator?1:1-phase(progress,.62,.635);
+   opacity(typed,clearing);
+   opacity(searchCursor,(1-phase(progress,typingEnd,typingEnd+.012))*clearing);
+   const resultIn=phase(progress,creator ? .681 : .551,creator ? .704 : .575);
+   const resultAlpha=resultIn*(creator?1:1-phase(progress,.611,.635));
+   if(searchResult.getAttribute("data-search-kind")!==example.kind){
+    searchResult.setAttribute("data-search-kind",example.kind);
+    searchTitle.textContent=example.title;searchCopy.textContent=example.copy;
+   }
+   opacity(searchResult,resultAlpha);move(searchResult,0,12*(1-resultIn));
   }
-  const dayIn=phase(progress,.74,.78),dayOut=phase(progress,.89,.92),dayAlpha=dayIn*(1-dayOut);
+  const dayIn=phase(progress,.765,.80),dayOut=phase(progress,.89,.92),dayAlpha=dayIn*(1-dayOut);
   opacity(daynight,dayAlpha);
   set(daynight,"visibility",dayAlpha>.001?"visible":"hidden");
   // Only the clock text and compositor-friendly layers change during this chapter.
   if(dayAlpha>.001){
-   const time=clamp((progress-.775)/.105);
+   const time=clamp((progress-.795)/.085);
    const dark=phase(time,.22,.85);
    const minutes=Math.round(480+959*time);
    const timeText=String(Math.floor(minutes/60)).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0");
@@ -1037,8 +1051,8 @@ body.showreel-page.webstudio-page .drub-search-example-note{color:#aabdaf;font:4
   scene.classList.toggle("drub-cinema-ready",!reduce.matches);
   if(reduce.matches){
    document.body.classList.remove("drub-cinema-in-motion");headerQuiet=false;
-   clock.textContent="24/7";typed.textContent=queryText;
-   [title,line1,line2,copy,phone,glow,bar,laptop,mobileFact,verdict,searchResult,searchCursor,daynight,night,stars,sun,moon,contact,...units.flatMap(unit=>[unit.el,unit.content])].forEach(el=>{
+   clock.textContent="24/7";typed.textContent="Een bedrijf of creator";searchResult.setAttribute("data-search-kind","creator");searchTitle.textContent="Jouw merk";searchCopy.textContent="Aanbod · Content · Samenwerkingen";
+   [title,line1,line2,copy,phone,glow,bar,laptop,mobileFact,verdict,typed,searchResult,searchCursor,daynight,night,stars,sun,moon,contact,...units.flatMap(unit=>[unit.el,unit.content])].forEach(el=>{
     el.style.removeProperty("transform");el.style.removeProperty("opacity");el.style.removeProperty("visibility");el.style.removeProperty("pointer-events");cache.delete(el);
    });
   }else resize();
