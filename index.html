@@ -340,6 +340,51 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  body.showreel-page.webstudio-page.drub-cinema-in-motion .drub-top-contact,
  body.showreel-page.webstudio-page.drub-cinema-in-motion .drub-menu:not([open]) summary{animation-play-state:paused}
 }
+</style><style id="drub-cinema-laptop-style">
+/* The exact same website reflowed into a landscape laptop mockup. */
+.drub-cinema-laptop{width:min(82vw,105svh,1080px);position:relative;margin:65px auto 0;text-align:center;pointer-events:none}
+.drub-laptop-heading{margin:0 auto clamp(16px,3.2vh,35px)}
+.drub-laptop-heading h3{margin:0;color:#f5f6ef;font:500 clamp(31px,5.4vw,72px)/.95 Inter,Arial,sans-serif;letter-spacing:-.08em}
+.drub-laptop-heading p{margin:11px 0 0;color:#b9c9b9;font:400 clamp(12px,1.3vw,16px)/1.45 Inter,Arial,sans-serif}
+.drub-laptop-device{width:100%;position:relative}
+.drub-laptop-lid{position:relative;aspect-ratio:16/10;padding:clamp(6px,1vw,12px);border:1px solid #6d7870;border-radius:clamp(10px,1.65vw,22px) clamp(10px,1.65vw,22px) 5px 5px;background:linear-gradient(140deg,#5b6860,#111714 8%,#090c0a 85%,#46534a);box-shadow:0 22px 65px #0006,inset 0 0 0 1px #ffffff20}
+.drub-laptop-camera{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#697c71;z-index:2}
+.drub-laptop-screen{position:absolute;inset:clamp(6px,1vw,12px);overflow:hidden;border-radius:clamp(4px,.7vw,10px) clamp(4px,.7vw,10px) 2px 2px;container-type:inline-size;background:#e9e9e4;text-align:left}
+.drub-laptop-site{height:100%;position:relative}
+.drub-laptop-nav{height:7.6cqw;max-height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:absolute;z-index:1;inset:0 0 auto;color:#fff}
+.drub-laptop-nav strong{font:800 2.45cqw/1 Inter,Arial,sans-serif;letter-spacing:-.11em}
+.drub-laptop-nav strong span{font-size:.38em;vertical-align:top;margin-left:1px}
+.drub-laptop-nav>div{display:flex;gap:.8cqw}
+.drub-laptop-nav>div>span,.drub-laptop-actions>span{display:inline-flex;align-items:center;gap:.8cqw;font:600 clamp(5px,.95cqw,10px)/1 Inter,Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;border:1px solid #ffffff85;border-radius:999px;padding:.95cqw 1.2cqw;white-space:nowrap}
+.drub-laptop-nav svg,.drub-laptop-actions svg{width:1.2cqw;height:1.2cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.drub-laptop-hero{height:76%;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8% 8% 4%;background:linear-gradient(100deg,#111b13b8,#17201947),url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=1260&h=750&dpr=1") center 55%/cover no-repeat,#283a2c;color:#fff}
+.drub-laptop-kicker{font:600 clamp(5px,.95cqw,10px)/1.35 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.drub-laptop-hero>strong{font:500 9.1cqw/.91 Inter,Arial,sans-serif;letter-spacing:-.08em;display:block;margin:2.2% 0 2.8%;color:#fff}
+.drub-laptop-hero>strong em{font-weight:400;font-style:normal;color:#d3e2d4}
+.drub-laptop-actions{display:flex;gap:1cqw}
+.drub-laptop-detail{height:24%;background:#e9e9e4;color:#172019;padding:2.7% 7%;display:grid;grid-template-columns:20% 47% 1fr;gap:2%;align-items:center}
+.drub-laptop-detail>span{text-transform:uppercase;font:600 .95cqw/1.3 Inter,Arial,sans-serif;letter-spacing:.08em}
+.drub-laptop-detail>strong{font:500 3.8cqw/.91 Inter,Arial,sans-serif;letter-spacing:-.08em}
+.drub-laptop-detail>strong em{font-style:normal;color:#718379}
+.drub-laptop-detail>p{margin:0;font:400 1.2cqw/1.5 Inter,Arial,sans-serif;color:#46534a}
+.drub-laptop-base{position:relative;width:110%;height:clamp(9px,1.45vw,18px);margin:0 -5%;border-radius:1px 1px 45% 45% / 1px 1px 65% 65%;background:linear-gradient(180deg,#c8cec8 0%,#8d9990 20%,#48544c 84%,#28312c 100%);box-shadow:0 11px 24px #0006}
+.drub-laptop-base i{position:absolute;top:0;left:42%;width:16%;height:44%;border-radius:0 0 6px 6px;background:#546258}
+.drub-laptop-foot{height:2px;width:89%;margin:0 auto;border-radius:0 0 50% 50%;background:#1b231f}
+body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:420svh;min-height:420svh}
+.drub-cinema-ready .drub-cinema-laptop{
+ position:absolute;left:50%;top:50%;margin:0;z-index:4;
+ opacity:0;transform:translate3d(-50%,-50%,0) translate3d(0,55vh,0) scale(.8);
+ will-change:transform,opacity;
+}
+@media(max-width:700px){
+ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinema-ready{height:385svh;min-height:385svh}
+ .drub-cinema-laptop{width:min(87vw,105svh,700px)}
+ .drub-laptop-heading h3{font-size:clamp(31px,8.5vw,47px)}
+ .drub-laptop-heading{margin-bottom:20px}
+ .drub-laptop-lid{box-shadow:0 13px 30px #0006}
+ .drub-laptop-base{box-shadow:0 7px 15px #0005}
+ .drub-cinema-ready .drub-cinema-laptop{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -413,6 +458,21 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
     <div class="iphone-home-indicator"></div>
    </div></div>
   </div>
+  <div class="drub-cinema-laptop">
+   <div class="drub-laptop-heading"><h3>Ook op je laptop.</h3><p>Dezelfde website, afgestemd op ieder scherm.</p></div>
+   <div class="drub-laptop-device" aria-hidden="true">
+    <div class="drub-laptop-lid"><div class="drub-laptop-camera"></div>
+     <div class="drub-laptop-screen">
+      <div class="drub-laptop-site">
+       <div class="drub-laptop-nav"><strong>DRUB<span>®</span></strong><div><span>Start een project <svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span>Menu +</span></div></div>
+       <div class="drub-laptop-hero"><span class="drub-laptop-kicker">DRUB® · Webdesign &amp; websitebouw</span><strong>Geef je bedrijf<br><em>online smoel ;)</em></strong><div class="drub-laptop-actions"><span>Ontdek wat mogelijk is <svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span>Bekijk projecten</span></div></div>
+       <div class="drub-laptop-detail"><span>Niet zomaar online</span><strong>Een goede website<br>doet <em>meer.</em></strong><p>De uitstraling, structuur en snelheid moeten samen kloppen.</p></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-laptop-base"><i></i></div><div class="drub-laptop-foot"></div>
+   </div>
+  </div>
   <div class="drub-cinema-progress" aria-hidden="true"><i></i></div>
  </div>
 </section>
@@ -483,6 +543,7 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  if(!scene)return;
  const stage=scene.querySelector(".drub-cinema-stage"), title=scene.querySelector(".drub-cinema-title");
  const line1=title.querySelector("h2>span"),line2=title.querySelector("h2>em"),copy=title.querySelector("p");
+ const laptop=scene.querySelector(".drub-cinema-laptop");
  const phone=scene.querySelector(".drub-cinema-phone"),glow=scene.querySelector(".drub-cinema-glow");
  const screen=scene.querySelector(".drub-phone-web"),content=scene.querySelector(".drub-phone-content"),bar=scene.querySelector(".drub-cinema-progress i");
  const hero=document.querySelector(".web-hero");
@@ -527,20 +588,25 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
   const entry=clamp(1-(start-scroll)/height),p=clamp((scroll-start)/travel);
   const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
   const mobile=compact.matches;
-  const exit=phase(p,.12,.43),arrive=phase(p,.21,.69);
-  const showPhone=phase(p,.20,.42);
+  const phoneProgress=clamp(p/.52);
+  const exit=phase(phoneProgress,.12,.43),arrive=phase(phoneProgress,.21,.69);
+  const phoneExit=phase(p,.53,.69),laptopArrive=phase(p,.61,.89);
+  const showPhone=phase(phoneProgress,.20,.42)*(1-phoneExit);
   opacity(line1,one);opacity(line2,two);opacity(copy,two);
   move(line1,-width*(mobile ? .055 : .14)*(1-one),height*(mobile ? .035 : .07)*(1-one));
   move(line2,width*(mobile ? .055 : .14)*(1-two),height*(mobile ? .045 : .08)*(1-two));
   move(title,0,-height*(mobile ? .25 : .36)*exit,mobile?1:1-.10*exit);
   opacity(title,1-exit);
   opacity(phone,showPhone);
-  const phoneShift=height*(mobile ? .54 : .74)*(1-arrive);
-  const phoneScale=mobile ? .80+.20*arrive : .63+.37*arrive;
+  const phoneShift=height*((mobile ? .54 : .74)*(1-arrive)-(mobile ? .43 : .65)*phoneExit);
+  const phoneScale=(mobile ? .80+.20*arrive : .63+.37*arrive)-.12*phoneExit;
   set(phone,"transform","translate3d(-50%,-50%,0) translate3d(0,"+px(phoneShift)+"px,0) scale("+phoneScale.toFixed(4)+")"+(mobile?"":" rotate("+(-10*(1-arrive)).toFixed(3)+"deg)"));
   if(!mobile)move(glow,0,-height*.04*arrive,1+.28*arrive);
   else set(glow,"transform","none");
-  move(content,0,-previewTravel*phase(p,.76,.98));
+  move(content,0,-previewTravel*phase(phoneProgress,.76,.98));
+  opacity(laptop,phase(p,.61,.78));
+  const laptopScale=(mobile ? .86 : .77)+(mobile ? .14 : .23)*laptopArrive;
+  set(laptop,"transform","translate3d(-50%,-50%,0) translate3d(0,"+px(height*(mobile ? .36 : .52)*(1-laptopArrive))+"px,0) scale("+laptopScale.toFixed(4)+")");
   set(bar,"transform","scaleX("+p.toFixed(4)+")");
  };
  const request=()=>{if(!frame)frame=requestAnimationFrame(paint)};
@@ -549,7 +615,7 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
   scene.classList.toggle("drub-cinema-ready",!reduce.matches);
   if(reduce.matches){
    document.body.classList.remove("drub-cinema-in-motion");headerQuiet=false;
-   [title,line1,line2,copy,phone,glow,content,bar].forEach(el=>{
+   [title,line1,line2,copy,phone,glow,content,bar,laptop].forEach(el=>{
     el.style.removeProperty("transform");el.style.removeProperty("opacity");cache.delete(el);
    });
   }else resize();
