@@ -285,3 +285,46 @@ body:is(.webstudio-page,.services-page) .drub-menu summary{
 @media(max-width:360px){
   body:is(.webstudio-page,.services-page) .drub-top-contact{padding-inline:7px;gap:5px;font-size:7px}
 }
+
+/* Organic navigation panel; keep the pointer path continuous for hover navigation. */
+body:is(.webstudio-page,.services-page) .drub-menu-panel{
+ top:100%;
+ width:220px;
+ min-width:0;
+ box-sizing:border-box;
+ padding:17px 19px 19px;
+ border-radius:30px 39px 33px 40px / 24px 30px 38px 29px;
+ background:#161916!important;
+ border:1px solid #ffffff24;
+ box-shadow:0 12px 35px #0005;
+ transform-origin:top right;
+}
+body:is(.webstudio-page,.services-page) .drub-menu summary{
+ border-radius:22px 28px 24px 19px / 23px 21px 24px 22px;
+}
+body:is(.webstudio-page,.services-page) .drub-menu-panel a{
+ border:0;
+ border-radius:12px 18px 14px 16px;
+ padding:13px 10px;
+ transition:background .22s,color .22s,scale .25s cubic-bezier(.2,1.5,.4,1);
+}
+body:is(.webstudio-page,.services-page) .drub-menu-panel a+a{border-top:0}
+body:is(.webstudio-page,.services-page) .drub-menu-panel a:is(:hover,:focus-visible){background:#ffffff14;color:#fff!important}
+body:is(.webstudio-page,.services-page) .drub-menu-panel a:active{scale:.95;background:#ffffff25}
+body:is(.webstudio-page,.services-page) .drub-menu-panel a:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+ body:is(.webstudio-page,.services-page) .drub-menu[open] .drub-menu-panel{animation:drubOrganicMenuIn .42s cubic-bezier(.15,.7,.2,1) both}
+}
+@keyframes drubOrganicMenuIn{
+ 0%{opacity:0;transform:scale(.94,.88);border-radius:39px 27px 43px 32px / 27px 24px 31px 37px}
+ 65%{opacity:1;transform:scale(1.015,1.02)}
+ 100%{opacity:1;transform:scale(1);border-radius:30px 39px 33px 40px / 24px 30px 38px 29px}
+}
+@media(max-width:700px){
+ body:is(.webstudio-page,.services-page) .drub-menu-panel{width:205px;padding:14px 15px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:is(.webstudio-page,.services-page) .drub-menu-panel,
+ body:is(.webstudio-page,.services-page) .drub-menu-panel a{animation:none;transition:none}
+ body:is(.webstudio-page,.services-page) .drub-menu-panel a:active{scale:1}
+}
