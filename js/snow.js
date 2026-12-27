@@ -63,16 +63,16 @@ body:has(.archive-viewer.is-open) .drub-snowflake,
     layer.replaceChildren();
     if (motion.matches) return;
     const mobile = compact.matches;
-    const total = mobile ? 8 : 18;
+    const total = mobile ? 12 : 28;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < total; i++) {
       const flake = document.createElement("span");
       flake.className = "drub-snowflake";
       const edge = i % 4 !== 0;
       const x = edge ? (i % 2 ? random(3, 29) : random(71, 97)) : random(29, 71);
-      const duration = random(16, 29);
-      const size = random(1.7, mobile ? 3.2 : 4.1);
-      const alpha = random(.24, edge ? .57 : .37);
+      const duration = random(15, 26);
+      const size = random(2.0, mobile ? 4.0 : 5.2);
+      const alpha = random(.33, edge ? .74 : .49);
       const sway = random(-18, 18);
       const drift = random(-35, 35);
       const vars = {
