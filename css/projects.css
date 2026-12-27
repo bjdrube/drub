@@ -523,7 +523,7 @@ body.gallery-page{overflow-x:clip!important}
  .gallery-pinned .project-stage.gallery-is-intro .project-details,
  .gallery-pinned .project-stage.gallery-is-intro .project-toolbar{pointer-events:none}
  .gallery-pinned .project-visual{
-  position:absolute;top:56%;left:50%;width:min(70vw,1060px,91svh);margin:0;
+  position:absolute;top:56%;left:50%;width:min(70vw,1060px,86svh);margin:0;
   transform:translate(-50%,-50%) translate(var(--device-x),var(--device-y)) scale(var(--device-scale));
   opacity:var(--device-opacity);will-change:transform,opacity;
  }
@@ -534,7 +534,7 @@ body.gallery-page{overflow-x:clip!important}
  }
  .gallery-pinned #project-track>.project-slide.is-active{opacity:1;transform:scale(1);visibility:visible}
  .gallery-pinned .gallery-detail{
-  position:absolute;top:54%;right:4.7vw;width:min(35vw,470px);align-items:end;margin:0;
+  position:absolute;top:54%;right:max(4.7vw,calc((100vw - 1580px)/2));width:min(35vw,470px);align-items:end;margin:0;
   transform:translate(var(--detail-x),-45%);opacity:var(--detail-alpha);will-change:opacity,transform;pointer-events:none;
  }
  .gallery-pinned .project-toolbar{

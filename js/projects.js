@@ -109,7 +109,7 @@
     css('--intro-y', (-65*introProgress).toFixed(2)+'px');
     css('--scene-alpha', ease(.34,introUnits,unit).toFixed(4));
     css('--device-scale', ((.62+.38*introProgress)*sceneMotion*(1-.18*detailAmount)).toFixed(4));
-    css('--device-x', (-innerWidth*.15*detailAmount + innerWidth*.09*(1-introProgress)).toFixed(2)+'px');
+    css('--device-x', (-Math.min(innerWidth,1600)*.165*detailAmount + innerWidth*.09*(1-introProgress)).toFixed(2)+'px');
     css('--device-y', (38*(1-introProgress)+18*(1-arriving)-15*exiting).toFixed(2)+'px');
     css('--device-opacity', ((.27+.73*introProgress)*(1-.18*exiting)).toFixed(4));
     css('--detail-alpha', detailAmount.toFixed(4));
@@ -118,6 +118,7 @@
     const introActive = unit < .43;
     stage.classList.toggle('gallery-is-intro',introActive);
     enter.tabIndex = introActive ? 0 : -1;
+    if (!introActive && document.activeElement===enter) {name.tabIndex=-1;name.focus({preventScroll:true});}
     enter.setAttribute('aria-hidden',String(!introActive));
     details.inert = introActive;
     toolbar.inert = introActive;
