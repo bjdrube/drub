@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const item=content[node.dataset.core];
   nodes.forEach(button=>button.setAttribute("aria-pressed",String(button===node)));
   kicker.textContent=item.kicker;title.textContent=item.title;copy.textContent=item.copy;link.textContent=item.link;
-  link.href=node.dataset.core==="portfolio"?"portfolio.html":"diensten.html";
+  link.href=node.dataset.core==="portfolio"?"projecten.html":"index.html#volgende-sectie";
   demo.dataset.siteTheme=node.dataset.core;
  };
  nodes.forEach(node=>node.addEventListener("click",()=>select(node)));
