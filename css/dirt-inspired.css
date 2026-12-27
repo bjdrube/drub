@@ -244,3 +244,44 @@ body.webstudio-page .drub-menu:focus-within summary,body.services-page .drub-men
 :is(.webstudio-page,.services-page) .drub-pigeon-message{background:#11111106;border:1px solid #1113;color:#111}
 :is(.webstudio-page,.services-page) .drub-pigeon-message p{color:#111}
 @media(max-width:650px){:is(.webstudio-page,.services-page) .drub-contact-panel{padding:42px 22px 24px;max-height:calc(100dvh - 24px)}:is(.webstudio-page,.services-page) .drub-contact-panel h2{font-size:clamp(38px,11vw,56px)}:is(.webstudio-page,.services-page) .drub-contact-option{min-height:62px;padding:12px 0}:is(.webstudio-page,.services-page) .drub-contact-close{top:12px;right:12px}}
+
+/* Independent header buttons: fixed menu width leaves a real gap for the project CTA. */
+body:is(.webstudio-page,.services-page){
+  --drub-menu-button-width:104px;
+  --drub-header-button-gap:14px;
+  --drub-header-button-height:42px;
+  --drub-header-button-top:16px;
+}
+body:is(.webstudio-page,.services-page) .drub-menu{
+  top:var(--drub-header-button-top);
+  right:5vw;
+  width:var(--drub-menu-button-width);
+}
+body:is(.webstudio-page,.services-page) .drub-top-contact{
+  top:var(--drub-header-button-top);
+  right:calc(5vw + var(--drub-menu-button-width) + var(--drub-header-button-gap));
+  height:var(--drub-header-button-height);
+  box-sizing:border-box;
+  justify-content:center;
+  white-space:nowrap;
+}
+body:is(.webstudio-page,.services-page) .drub-menu summary{
+  width:100%;
+  height:var(--drub-header-button-height);
+  box-sizing:border-box;
+  justify-content:space-between;
+  gap:10px;
+}
+@media(max-width:700px){
+  body:is(.webstudio-page,.services-page){
+    --drub-menu-button-width:76px;
+    --drub-header-button-gap:8px;
+    --drub-header-button-height:40px;
+    --drub-header-button-top:14px;
+  }
+  body:is(.webstudio-page,.services-page) .drub-menu summary{gap:6px;padding-inline:9px}
+}
+
+@media(max-width:360px){
+  body:is(.webstudio-page,.services-page) .drub-top-contact{padding-inline:7px;gap:5px;font-size:7px}
+}
