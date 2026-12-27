@@ -198,53 +198,27 @@ body.showreel-page.webstudio-page .web-hero .drub-heart-scroll svg{
  .drub-heart-scroll:hover .drub-heart-arrow{transform:translateY(2px);transition:transform .25s ease}
 }
 @keyframes drubHeartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.075)}30%{transform:scale(1)}40%{transform:scale(1.035)}55%{transform:scale(1)}}
-</style><style id="drub-glass-title">
-/* Inflated, polished silver glass. The reflective gradients are clipped to the glyphs. */
-body.webstudio-page .web-hero h1.drub-editorial-title{
- font-weight:700!important;
- letter-spacing:-.07em!important;
- filter:drop-shadow(0 3px 4px #0a151580) drop-shadow(0 9px 16px #09110f45);
+</style><style id="drub-mobile-video">
+/* The exact source thumbnail remains visible until a video frame is playing. */
+body.webstudio-page .web-hero{
+ background-image:url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=1260&h=750&dpr=1")!important;
+ background-size:cover!important;
+ background-position:center 55%!important;
 }
-body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
- font-weight:700!important;
+body.webstudio-page .web-hero .web-hero-ocean{
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .4s ease;
 }
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
- .drub-editorial-title .drub-title-first{
-  --drub-glass-surface:linear-gradient(180deg,#f9ffff 0%,#d1dfde 12%,#ffffff 26%,#d2dede 39%,#8a9e9d 48%,#c2d0d0 54%,#f6fcfb 66%,#a7bcbc 83%,#eaf4f1 95%,#a3b8b5 100%);
- }
- .drub-editorial-title .drub-title-second{
-  --drub-glass-surface:linear-gradient(180deg,#fafdf4 0%,#d2e0d6 13%,#ffffff 26%,#d2e3d9 39%,#899e92 48%,#c0d4c8 54%,#f4fcf6 66%,#a1baa9 83%,#e4f2e7 95%,#98afa0 100%);
- }
- body.webstudio-page .web-hero h1.drub-editorial-title :is(.drub-glass-letters,.drub-hero-smiley>span){
-  background-image:linear-gradient(113deg,transparent 25%,#ffffff90 40%,transparent 55%),var(--drub-glass-surface);
-  background-repeat:no-repeat;
-  background-size:250% 100%,100% 100%;
-  background-position:110% 0,0 0;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  color:transparent!important;
-  -webkit-text-stroke:.006em rgba(245,255,251,.76);
-  text-shadow:none!important;
-  -webkit-box-decoration-break:clone;
-  box-decoration-break:clone;
- }
- @media(prefers-reduced-motion:no-preference){
-  body.webstudio-page .web-hero h1.drub-editorial-title .drub-glass-letters{
-   animation:drubGlassReflection 9s ease-in-out infinite;
-  }
-  .drub-title-second .drub-glass-letters{animation-delay:-.65s!important}
- }
- @keyframes drubGlassReflection{
-  0%,18%{background-position:110% 0,0 0}
-  46%,100%{background-position:-25% 0,0 0}
- }
+body.webstudio-page .web-hero .web-hero-ocean.is-playing{opacity:1}
+body.webstudio-page .web-hero .web-hero-ocean::-webkit-media-controls,
+body.webstudio-page .web-hero .web-hero-ocean::-webkit-media-controls-start-playback-button,
+body.webstudio-page .web-hero .web-hero-ocean::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none!important}
+@media(max-width:800px){
+ body.webstudio-page .web-hero{background-position:58% center!important}
 }
-@media(max-width:700px){
- body.webstudio-page .web-hero h1.drub-editorial-title{
-  font-size:clamp(37px,11.5vw,76px)!important;
-  letter-spacing:-.07em!important;
- }
+@media(prefers-reduced-motion:reduce){
+ body.webstudio-page .web-hero .web-hero-ocean{display:none!important;transition:none}
 }
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
@@ -286,10 +260,10 @@ body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
   </div>
 <main id="home">
 <section class="web-hero">
-<video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="https://www.pexels.com/download/video/8371485/" type="video/mp4"></video>
+<video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
 <div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
-<h1 class="drub-editorial-title"><span class="drub-title-first"><span class="drub-glass-letters">Geef je bedrijf</span></span>
-<em class="drub-title-second"><span class="drub-glass-letters">online smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+<h1 class="drub-editorial-title"><span class="drub-title-first">Geef je bedrijf</span>
+<em class="drub-title-second">online smoel <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
 
 <div class="web-hero-actions"><a class="web-button web-discover-button" href="diensten.html">Ontdek wat mogelijk is <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a><a class="web-text-link" href="projecten.html">Bekijk projecten</a></div>
 </div>
@@ -342,4 +316,51 @@ body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
 <section class="web-pillars"><article><span>01 / STRATEGIE</span><h3>Eerst scherpstellen.</h3><p>Wat wil je bereiken, wie wil je aanspreken en wat moet een bezoeker onthouden? We beginnen bij de kern.</p></article><article><span>02 / DESIGN</span><h3>Een eigen gezicht.</h3><p>Een onderscheidend ontwerp dat past bij jouw merk. Geen standaard templategevoel, maar een herkenbare digitale identiteit.</p></article><article><span>03 / REALISATIE</span><h3>Gebouwd om te werken.</h3><p>Responsive, overzichtelijk en prettig in gebruik. Een website die op mobiel net zo goed werkt als op desktop.</p></article></section>
 
 <section class="web-cta"><p class="web-kicker">Jouw volgende stap</p><h2>Goed idee.<br><em>Sterke website.</em></h2><p>Heb je plannen voor een nieuwe website of is je huidige site toe aan een frisse blik? Dan maken we er iets sterks van.</p><button class="web-button" type="button" data-open-contact>Start een project <span><svg class="drub-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button></section>
-</main><footer class="web-footer"><a class="footer-drub-logo" href="index.html" aria-label="DRUB">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer></body></html>
+</main><footer class="web-footer"><a class="footer-drub-logo" href="index.html" aria-label="DRUB">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer><script id="drub-video-start">
+(()=>{
+ const video=document.querySelector(".web-hero-ocean");
+ if(!video)return;
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const show=()=>{if(!reduce.matches&&!video.paused)video.classList.add("is-playing")};
+ const hide=()=>video.classList.remove("is-playing");
+ let pending=false;
+ const play=()=>{
+  if(reduce.matches||document.hidden){hide();return}
+  if(!video.paused&&!video.ended){if(video.readyState>=2)show();return}
+  if(pending)return;
+  video.defaultMuted=true;video.muted=true;video.playsInline=true;video.controls=false;
+  try{
+   const result=video.play();
+   if(result&&typeof result.then==="function"){
+    pending=true;
+    result.then(()=>{pending=false;show()}).catch(()=>{pending=false;hide()});
+   }
+  }catch(error){pending=false;hide()}
+ };
+ video.addEventListener("playing",show);
+ video.addEventListener("pause",hide);
+ video.addEventListener("error",hide);
+ video.addEventListener("canplay",play);
+ window.addEventListener("pageshow",play);
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)play();
+ });
+ // Safari may not start inline autoplay while the DRUB intro hides the main page.
+ const observer=new MutationObserver(()=>{
+  if(!document.documentElement.classList.contains("drub-intro-active")){
+   play();observer.disconnect();
+  }
+ });
+ if(document.documentElement.classList.contains("drub-intro-active")){
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+ }
+ // Retry on a user's real interaction without interfering with navigation.
+ ["pointerdown","touchend","click","keydown"].forEach(event=>{
+  document.addEventListener(event,play,{capture:true,passive:true});
+ });
+ const motionChanged=()=>{if(reduce.matches){video.pause();hide()}else play()};
+ if(reduce.addEventListener)reduce.addEventListener("change",motionChanged);
+ else if(reduce.addListener)reduce.addListener(motionChanged);
+ if(reduce.matches){video.pause();hide()}else play();
+})();
+</script></body></html>
