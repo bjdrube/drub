@@ -325,6 +325,21 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
 @media(prefers-reduced-motion:reduce){
  html.drub-home-page,html.drub-home-page body.showreel-page.webstudio-page{scroll-behavior:auto!important}
 }
+</style><style id="drub-mobile-cinema-performance">
+@media(max-width:700px),(pointer:coarse){
+ /* Do not resize the scroll track as the browser's toolbars expand/collapse. */
+ body.webstudio-page .web-hero{min-height:100svh!important}
+ .drub-cinema-ready .drub-cinema-stage{contain:layout paint;overscroll-behavior:contain}
+ .drub-cinema-ready .drub-cinema-glow{transform:none!important;inset:0;will-change:auto}
+ .drub-cinema-ready .drub-cinema-phone,
+ .drub-cinema-ready .drub-phone-content{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+ body.webstudio-page .drub-cinema-device.iphone-device{
+  box-shadow:0 15px 32px #0007,inset 0 0 0 1px #ffffff65;
+ }
+ /* Avoid repainting header borders while the GPU moves the large phone. */
+ body.showreel-page.webstudio-page.drub-cinema-in-motion .drub-top-contact,
+ body.showreel-page.webstudio-page.drub-cinema-in-motion .drub-menu:not([open]) summary{animation-play-state:paused}
+}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-wordmark" aria-hidden="true"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -411,11 +426,14 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  const video=document.querySelector(".web-hero-ocean");
  if(!video)return;
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
- const show=()=>{if(!reduce.matches&&!video.paused)video.classList.add("is-playing")};
+ const show=()=>{if(heroVisible&&!document.hidden&&!reduce.matches&&!video.paused)video.classList.add("is-playing")};
  const hide=()=>video.classList.remove("is-playing");
  let pending=false;
+ const hero=video.closest(".web-hero");
+ const bounds=hero?.getBoundingClientRect();
+ let heroVisible=!bounds||(bounds.bottom>0&&bounds.top<window.innerHeight);
  const play=()=>{
-  if(reduce.matches||document.hidden){hide();return}
+  if(reduce.matches||document.hidden||!heroVisible){hide();return}
   if(!video.paused&&!video.ended){if(video.readyState>=2)show();return}
   if(pending)return;
   video.defaultMuted=true;video.muted=true;video.playsInline=true;video.controls=false;
@@ -423,7 +441,7 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
    const result=video.play();
    if(result&&typeof result.then==="function"){
     pending=true;
-    result.then(()=>{pending=false;show()}).catch(()=>{pending=false;hide()});
+    result.then(()=>{pending=false;if(!heroVisible||document.hidden||reduce.matches){video.pause();hide()}else show()}).catch(()=>{pending=false;hide()});
    }
   }catch(error){pending=false;hide()}
  };
@@ -433,7 +451,7 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  video.addEventListener("canplay",play);
  window.addEventListener("pageshow",play);
  document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden)play();
+  if(document.hidden){video.pause();hide()}else play();
  });
  // Safari may not start inline autoplay while the DRUB intro hides the main page.
  const observer=new MutationObserver(()=>{
@@ -448,6 +466,12 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
  ["pointerdown","touchend","click","keydown"].forEach(event=>{
   document.addEventListener(event,play,{capture:true,passive:true});
  });
+ if(hero&&"IntersectionObserver" in window){
+  new IntersectionObserver(entries=>{
+   heroVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>.015;
+   if(heroVisible)play();else{video.pause();hide()}
+  },{threshold:[0,.015]}).observe(hero);
+ }
  const motionChanged=()=>{if(reduce.matches){video.pause();hide()}else play()};
  if(reduce.addEventListener)reduce.addEventListener("change",motionChanged);
  else if(reduce.addListener)reduce.addListener(motionChanged);
@@ -457,58 +481,92 @@ body.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema.drub-cinem
 (()=>{
  const scene=document.querySelector(".drub-iphone-cinema");
  if(!scene)return;
- const stage=scene.querySelector(".drub-cinema-stage");
- const screen=scene.querySelector(".drub-phone-web");
- const content=scene.querySelector(".drub-phone-content");
- const reduce=matchMedia("(prefers-reduced-motion: reduce)");
- const clamp=(n)=>Math.min(1,Math.max(0,n));
- const smooth=(n)=>{n=clamp(n);return n*n*(3-2*n)};
+ const stage=scene.querySelector(".drub-cinema-stage"), title=scene.querySelector(".drub-cinema-title");
+ const line1=title.querySelector("h2>span"),line2=title.querySelector("h2>em"),copy=title.querySelector("p");
+ const phone=scene.querySelector(".drub-cinema-phone"),glow=scene.querySelector(".drub-cinema-glow");
+ const screen=scene.querySelector(".drub-phone-web"),content=scene.querySelector(".drub-phone-content"),bar=scene.querySelector(".drub-cinema-progress i");
+ const hero=document.querySelector(".web-hero");
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)"),compact=matchMedia("(max-width: 700px), (pointer: coarse)");
+ const clamp=n=>Math.min(1,Math.max(0,n));
+ const smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
  const phase=(n,a,b)=>smooth((n-a)/(b-a));
- let frame=0,stageHeight=0,travel=0,previewTravel=0;
- const set=(name,value)=>scene.style.setProperty(name,value);
+ const px=n=>Math.round(n*10)/10;
+ const cache=new WeakMap();
+ let frame=0,needsMeasure=true,height=0,width=0,start=0,travel=1,previewTravel=0,active=false,lastScroll=NaN,lastViewportWidth=0,headerQuiet=false;
+ const set=(el,key,value)=>{
+  let previous=cache.get(el);
+  if(!previous){previous={};cache.set(el,previous)}
+  if(previous[key]!==value){el.style[key]=value;previous[key]=value}
+ };
+ const move=(el,x,y,scale=1,angle=0)=>set(el,"transform","translate3d("+px(x)+"px,"+px(y)+"px,0) scale("+scale.toFixed(4)+") rotate("+angle.toFixed(3)+"deg)");
+ const opacity=(el,n)=>set(el,"opacity",n.toFixed(3));
  const measure=()=>{
-  stageHeight=stage.getBoundingClientRect().height||window.innerHeight;
-  travel=Math.max(1,scene.offsetHeight-stageHeight);
+  // All layout reads are grouped before the compositor-only writes.
+  const rect=scene.getBoundingClientRect();
+  height=stage.offsetHeight||window.innerHeight;
+  width=stage.clientWidth;
+  start=window.scrollY+rect.top;
+  travel=Math.max(1,scene.offsetHeight-height);
   previewTravel=Math.max(0,Math.min(content.scrollHeight-screen.clientHeight,screen.clientHeight*.65));
+  lastViewportWidth=window.innerWidth;needsMeasure=false;lastScroll=NaN;
  };
  const paint=()=>{
   frame=0;
   if(reduce.matches)return;
-  const top=scene.getBoundingClientRect().top;
-  if(!stageHeight)measure();
-  const entry=clamp(1-top/stageHeight);
-  const p=clamp(-top/travel);
+  if(needsMeasure)measure();
+  const scroll=window.scrollY;
+  if(scroll===lastScroll)return;
+  lastScroll=scroll;
+  const quiet=compact.matches&&scroll>=start-height*.3&&scroll<=start+travel+height*.25;
+  if(quiet!==headerQuiet){document.body.classList.toggle("drub-cinema-in-motion",quiet);headerQuiet=quiet}
+  // Do not update anything when the sequence is far beyond the viewport.
+  if(scroll<start-height*1.1||scroll>start+travel+height*.3){
+   if(!active)return;
+   active=false;
+  }else active=true;
+  const entry=clamp(1-(start-scroll)/height),p=clamp((scroll-start)/travel);
   const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
+  const mobile=compact.matches;
   const exit=phase(p,.12,.43),arrive=phase(p,.21,.69);
   const showPhone=phase(p,.20,.42);
-  set("--line-one",one.toFixed(3));set("--line-two",two.toFixed(3));
-  set("--line-one-x",(-stage.clientWidth*.14*(1-one)).toFixed(2)+"px");
-  set("--line-one-y",(stageHeight*.07*(1-one)).toFixed(2)+"px");
-  set("--line-two-x",(stage.clientWidth*.14*(1-two)).toFixed(2)+"px");
-  set("--line-two-y",(stageHeight*.08*(1-two)).toFixed(2)+"px");
-  set("--title-y",(-stageHeight*.36*exit).toFixed(2)+"px");
-  set("--title-scale",(1-.10*exit).toFixed(3));
-  set("--title-opacity",(1-exit).toFixed(3));
-  set("--phone-opacity",showPhone.toFixed(3));
-  set("--phone-y",(stageHeight*.74*(1-arrive)).toFixed(2)+"px");
-  set("--phone-scale",(.63+.37*arrive).toFixed(3));
-  set("--phone-angle",(-10*(1-arrive)).toFixed(3)+"deg");
-  set("--glow-scale",(1+.28*arrive).toFixed(3));
-  set("--glow-y",(-stageHeight*.04*arrive).toFixed(2)+"px");
-  set("--mock-y",(-previewTravel*phase(p,.76,.98)).toFixed(2)+"px");
-  set("--scene-progress",p.toFixed(3));
+  opacity(line1,one);opacity(line2,two);opacity(copy,two);
+  move(line1,-width*(mobile ? .055 : .14)*(1-one),height*(mobile ? .035 : .07)*(1-one));
+  move(line2,width*(mobile ? .055 : .14)*(1-two),height*(mobile ? .045 : .08)*(1-two));
+  move(title,0,-height*(mobile ? .25 : .36)*exit,mobile?1:1-.10*exit);
+  opacity(title,1-exit);
+  opacity(phone,showPhone);
+  const phoneShift=height*(mobile ? .54 : .74)*(1-arrive);
+  const phoneScale=mobile ? .80+.20*arrive : .63+.37*arrive;
+  set(phone,"transform","translate3d(-50%,-50%,0) translate3d(0,"+px(phoneShift)+"px,0) scale("+phoneScale.toFixed(4)+")"+(mobile?"":" rotate("+(-10*(1-arrive)).toFixed(3)+"deg)"));
+  if(!mobile)move(glow,0,-height*.04*arrive,1+.28*arrive);
+  else set(glow,"transform","none");
+  move(content,0,-previewTravel*phase(p,.76,.98));
+  set(bar,"transform","scaleX("+p.toFixed(4)+")");
  };
  const request=()=>{if(!frame)frame=requestAnimationFrame(paint)};
- const resize=()=>{measure();request()};
+ const resize=()=>{needsMeasure=true;request()};
  const mode=()=>{
   scene.classList.toggle("drub-cinema-ready",!reduce.matches);
-  measure();request();
+  if(reduce.matches){
+   document.body.classList.remove("drub-cinema-in-motion");headerQuiet=false;
+   [title,line1,line2,copy,phone,glow,content,bar].forEach(el=>{
+    el.style.removeProperty("transform");el.style.removeProperty("opacity");cache.delete(el);
+   });
+  }else resize();
  };
  window.addEventListener("scroll",request,{passive:true});
- window.addEventListener("resize",resize,{passive:true});
+ window.addEventListener("resize",()=>{
+  // iOS address-bar changes trigger repeated window resize events, even
+  // though the stable svh stage itself has not changed dimensions.
+  if(compact.matches&&window.innerWidth===lastViewportWidth)return;
+  resize();
+ },{passive:true});
  window.addEventListener("pageshow",resize);
  if(reduce.addEventListener)reduce.addEventListener("change",mode);else if(reduce.addListener)reduce.addListener(mode);
- if("ResizeObserver" in window)new ResizeObserver(resize).observe(stage);
+ if(compact.addEventListener)compact.addEventListener("change",resize);else if(compact.addListener)compact.addListener(resize);
+ if("ResizeObserver" in window){
+  const observer=new ResizeObserver(resize);observer.observe(stage);if(hero)observer.observe(hero);
+ }
  document.fonts?.ready.then(resize);
  mode();
 })();
