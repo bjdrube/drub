@@ -176,22 +176,28 @@ body.showreel-page.webstudio-page .web-hero .hero-scroll-link{
  body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button,.hero-scroll-link):active{scale:1}
 }
 </style><style id="drub-arrow-scroll">
+/* Match the circular project-page scroll control; keep the homepage's scroll target and position. */
 body.showreel-page.webstudio-page .web-hero .hero-scroll-link.drub-arrow-scroll{
- width:48px;height:48px;min-width:48px;padding:0;
- border:0!important;border-radius:0;background:transparent!important;
- box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;
- color:#fff;animation:none;display:grid;place-items:center;
+ width:53px;height:53px;min-width:53px;padding:0;box-sizing:border-box;
+ border:1px solid #e8f0df65!important;border-radius:50%;
+ background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+ color:#e8f0df;animation:none;display:grid;place-items:center;
+ transition:background .3s,transform .3s;
 }
 body.showreel-page.webstudio-page .web-hero .drub-arrow-scroll svg{
- display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.55;
- stroke-linecap:round;stroke-linejoin:round;
- filter:drop-shadow(0 2px 4px #0007);animation:none;
- transition:transform .28s ease;
+ display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;
+ stroke-linecap:round;stroke-linejoin:round;filter:none;animation:none;
 }
-body.showreel-page.webstudio-page .web-hero .drub-arrow-scroll:hover svg{transform:translateY(3px)}
+body.showreel-page.webstudio-page .web-hero .hero-scroll-link.drub-arrow-scroll:hover{
+ background:#ffffff1a!important;transform:translate(-50%,4px);
+}
+body.showreel-page.webstudio-page .web-hero .hero-scroll-link.drub-arrow-scroll:focus-visible{
+ outline:2px solid currentColor;outline-offset:4px;
+}
 @media(prefers-reduced-motion:reduce){
- body.showreel-page.webstudio-page .web-hero .drub-arrow-scroll svg{transition:none}
- body.showreel-page.webstudio-page .web-hero .drub-arrow-scroll:hover svg{transform:none}
+ body.showreel-page.webstudio-page .web-hero .hero-scroll-link.drub-arrow-scroll{transition:none}
+ body.showreel-page.webstudio-page .web-hero .hero-scroll-link.drub-arrow-scroll:hover{transform:translateX(-50%)}
 }
 </style><style id="drub-mobile-video">
 /* The exact source thumbnail remains visible until a video frame is playing. */
@@ -921,7 +927,7 @@ body.showreel-page.webstudio-page .drub-compare-note{color:#526a56;font:400 11px
  <a class="web-button drub-hero-action" href="projecten.html"><span class="drub-hero-action-label">Bekijk projecten</span><span class="drub-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
 </div>
 </div>
-<a class="hero-scroll-link drub-arrow-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></a>
+<a class="hero-scroll-link drub-arrow-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 
 </section>
 
