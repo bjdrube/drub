@@ -92,7 +92,7 @@ body.about-page.webstudio-page .drub-personal-intro h1{
 .drub-story-ready .drub-speech-card{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
 .drub-story-ready .drub-speech-card article{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transform:translate3d(0,7px,0);transition:opacity .32s ease,transform .4s ease,visibility .32s}
 .drub-story-ready .drub-speech-card article.is-active{visibility:visible;opacity:1;transform:translate3d(0,0,0)}
-.drub-story-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding:0 4px}
+.drub-story-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding:0 4px}
 .drub-story-nav[hidden]{display:none}
 .drub-story-indicator{font:500 11px/1 Inter,Arial,sans-serif;color:#607566;font-variant-numeric:tabular-nums}
 .drub-story-controls{display:flex;gap:7px;align-items:center}
@@ -174,8 +174,7 @@ body.about-page.webstudio-page .drub-personal-intro h1{
  <div class="drub-meet-stage">
   <figure class="drub-founder-visual">
    <div class="drub-portrait-halo" aria-hidden="true"></div>
-   <picture class="drub-founder-picture"><source id="drub-founder-animation" media="(prefers-reduced-motion: no-preference)" srcset="assets/bjorn-wandelt.gif"><img src="assets/bjorn-wandelt.png" alt="Bjorn Drube loopt naar voren" width="440" height="440" decoding="async" fetchpriority="high"></picture>
-   <figcaption class="drub-founder-caption"><button hidden class="drub-founder-motion" type="button" aria-label="Pauzeer de kennismaking">Pauzeren</button></figcaption>
+   <picture class="drub-founder-picture"><img src="assets/bjorn-portret.webp" alt="Bjorn Drube, oprichter en webdesigner van DRUB" width="1200" height="1200" decoding="async" fetchpriority="high"></picture>
   </figure>
   <div class="drub-founder-story" aria-label="Een persoonlijke kennismaking">
    <div class="drub-speech-card" id="drub-story-slides">
@@ -184,7 +183,7 @@ body.about-page.webstudio-page .drub-personal-intro h1{
     <article><h2>Vertel me over jouw bedrijf.</h2><p>Of je nu net begint of al jaren onderneemt: ik wil weten wat jou uniek maakt. Daar bouwen we samen iets moois omheen.</p></article>
    </div>
    <div class="drub-story-nav" hidden>
-    <span class="drub-story-indicator" aria-hidden="true">1 / 3</span>
+    <span class="drub-story-indicator" aria-hidden="true">1 / 3</span><button hidden class="drub-founder-motion" type="button" aria-label="Pauzeer de wisselende introductietekst">Pauzeren</button>
     <span class="drub-story-controls"><button class="drub-story-control" type="button" data-story-step="-1" aria-controls="drub-story-slides" aria-label="Vorige introductie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><button class="drub-story-control" type="button" data-story-step="1" aria-controls="drub-story-slides" aria-label="Volgende introductie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></span>
    </div>
   </div>
@@ -208,10 +207,10 @@ body.about-page.webstudio-page .drub-personal-intro h1{
 })();
 </script><script id="drub-founder-animation-script">
 (()=>{
- const source=document.getElementById("drub-founder-animation"),button=document.querySelector(".drub-founder-motion"),story=document.querySelector(".drub-founder-story"),hero=document.querySelector(".drub-personal-hero");
- if(!source||!button||!story||!hero)return;
+ const button=document.querySelector(".drub-founder-motion"),story=document.querySelector(".drub-founder-story"),hero=document.querySelector(".drub-personal-hero");
+ if(!button||!story||!hero)return;
  const slides=[...story.querySelectorAll(".drub-speech-card article")],nav=story.querySelector(".drub-story-nav"),indicator=story.querySelector(".drub-story-indicator"),preference=matchMedia("(prefers-reduced-motion: reduce)");
- let playing=!preference.matches,visible=true,index=0,timer=0,manual=false;
+ let playing=!preference.matches,visible=true,index=0,timer=0;
  const show=i=>{
   index=(i+slides.length)%slides.length;
   slides.forEach((slide,n)=>{slide.classList.toggle("is-active",n===index);slide.setAttribute("aria-hidden",n===index?"false":"true")});
@@ -219,17 +218,16 @@ body.about-page.webstudio-page .drub-personal-intro h1{
  };
  const schedule=()=>{
   clearTimeout(timer);
-  if(playing&&visible&&!document.hidden&&!manual&&index<slides.length-1)timer=setTimeout(()=>{show(index+1);schedule()},7500);
+  if(playing&&visible&&!document.hidden&&index<slides.length-1)timer=setTimeout(()=>{show(index+1);if(index===slides.length-1)playing=false;render()},7500);
  };
  const render=()=>{
-  source.media=playing?"all":"not all";
   button.textContent=playing?"Pauzeren":"Afspelen";
-  button.setAttribute("aria-label",playing?"Pauzeer de kennismaking":"Speel de kennismaking af");
+  button.setAttribute("aria-label",playing?"Pauzeer de wisselende introductietekst":"Speel de introductietekst af");
   schedule();
  };
  story.classList.add("drub-story-ready");nav.hidden=false;button.hidden=false;show(0);render();
- nav.querySelectorAll("[data-story-step]").forEach(control=>control.addEventListener("click",()=>{manual=true;show(index+Number(control.dataset.storyStep));schedule()}));
- button.addEventListener("click",()=>{playing=!playing;if(playing){manual=false;if(index===slides.length-1)show(0)}render()});
+ nav.querySelectorAll("[data-story-step]").forEach(control=>control.addEventListener("click",()=>{playing=false;show(index+Number(control.dataset.storyStep));render()}));
+ button.addEventListener("click",()=>{playing=!playing;if(playing&&index===slides.length-1)show(0);render()});
  preference.addEventListener?.("change",e=>{playing=!e.matches;render()});
  document.addEventListener("visibilitychange",schedule);
  if("IntersectionObserver" in window){
