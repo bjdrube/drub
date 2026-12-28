@@ -480,3 +480,78 @@ body:is(.webstudio-page,.services-page) .drub-contact-premium .drub-intake-submi
  body:is(.webstudio-page,.services-page) .drub-contact-panel.drub-contact-premium{transition:none}
  body:is(.webstudio-page,.services-page) .drub-contact-premium :is(.drub-contact-option,.drub-contact-close){transition:none;transform:none}
 }
+
+
+/* Unified DRUB primary action — same green, organic contour and feedback as the homepage. */
+body:is(.webstudio-page,.services-page){
+ --drub-primary:#dcebcf;--drub-primary-hover:#f2fae9;--drub-primary-ink:#1c3023;
+}
+body:is(.webstudio-page,.services-page) .drub-top-contact{
+ mix-blend-mode:normal!important;isolation:isolate!important;
+ background:var(--drub-primary)!important;border-color:var(--drub-primary)!important;color:var(--drub-primary-ink)!important;
+ min-width:155px;padding:8px 11px 8px 15px;gap:8px;
+ font:700 10px/1.1 Inter,Arial,sans-serif;letter-spacing:.045em;
+ border-radius:28px 34px 30px 26px / 27px 25px 29px 28px;
+ box-shadow:0 3px 14px #101e1640,0 0 0 1px #182b2130;
+ transition:background .25s,color .25s,border-color .25s,box-shadow .3s,transform .25s cubic-bezier(.2,.8,.2,1.3);
+}
+body:is(.webstudio-page,.services-page) .drub-top-contact>span{
+ display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;
+ border-radius:50%;background:#21382a;color:#f2fae9!important;transform:none;
+}
+body:is(.webstudio-page,.services-page) .drub-top-contact>span .drub-arrow-icon{width:12px;height:12px;color:inherit!important}
+body:is(.webstudio-page,.services-page) .drub-top-contact:is(:hover,:focus-visible){
+ background:var(--drub-primary-hover)!important;border-color:var(--drub-primary-hover)!important;
+ box-shadow:0 4px 21px #101e1650,0 0 0 4px #dcebcf38;transform:translateY(-1px);
+}
+body:is(.webstudio-page,.services-page) .drub-top-contact:active{scale:1;transform:scale(.955);transition-duration:.11s}
+body:is(.webstudio-page,.services-page) .drub-top-contact:focus-visible{outline:2px solid #dcebcf;outline-offset:4px}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]{
+ display:inline-flex;align-items:center;justify-content:space-between;gap:15px;
+ min-height:64px;min-width:245px;max-width:100%;padding:12px 15px 12px 24px;
+ background:var(--drub-primary)!important;color:var(--drub-primary-ink)!important;
+ border:1px solid var(--drub-primary)!important;font:700 13px/1.1 Inter,Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;
+ border-radius:32px 38px 29px 34px / 29px 32px 35px 30px;
+ box-shadow:0 5px 22px #111f1645,0 0 0 1px #e4f0dc18;cursor:pointer;
+ transition:background .25s,color .25s,border-color .25s,box-shadow .3s,transform .25s cubic-bezier(.2,.8,.2,1.3);
+}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]>span{
+ display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;
+ background:#21382a!important;color:#f2fae9!important;border-color:#21382a!important;
+}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]>span .drub-arrow-icon{width:17px;height:17px;color:inherit!important}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:is(:hover,:focus-visible){
+ background:var(--drub-primary-hover)!important;color:var(--drub-primary-ink)!important;border-color:var(--drub-primary-hover)!important;
+ box-shadow:0 7px 28px #101e1655,0 0 0 5px #dcebcf30;transform:translateY(-3px);
+}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:active{transform:scale(.955);transition-duration:.12s}
+body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:focus-visible{outline:2px solid #21382a;outline-offset:4px}
+@keyframes drubSharedLivingContour{
+ 0%,100%{border-radius:28px 34px 30px 26px / 27px 25px 29px 28px}
+ 33%{border-radius:34px 27px 29px 32px / 24px 29px 26px 29px}
+ 67%{border-radius:26px 31px 35px 28px / 29px 26px 28px 24px}
+}
+@keyframes drubSharedPrimaryBreath{
+ 0%,100%{border-radius:32px 38px 29px 34px / 29px 32px 35px 30px}
+ 50%{border-radius:38px 30px 35px 28px / 32px 27px 30px 35px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:is(.webstudio-page,.services-page) .drub-top-contact{animation:drubSharedLivingContour 9s ease-in-out infinite}
+ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]{animation:drubSharedPrimaryBreath 8s ease-in-out infinite}
+}
+@media(max-width:700px){
+ body:is(.webstudio-page,.services-page) .drub-top-contact{min-width:0;padding:7px 9px 7px 12px;gap:6px;font-size:9px}
+ body:is(.webstudio-page,.services-page) .drub-top-contact>span{width:22px;height:22px;flex-basis:22px}
+ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]{min-height:56px;min-width:222px;font-size:12px}
+ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]>span{width:32px;height:32px;flex-basis:32px}
+}
+@media(max-width:360px){
+ body:is(.webstudio-page,.services-page) .drub-top-contact{padding:7px 7px 7px 9px;font-size:8px;gap:5px}
+ body:is(.webstudio-page,.services-page) .drub-top-contact>span{width:20px;height:20px;flex-basis:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:is(.webstudio-page,.services-page) .drub-top-contact,
+ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]{animation:none;transition:none}
+ body:is(.webstudio-page,.services-page) .drub-top-contact:is(:hover,:focus-visible,:active),
+ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:is(:hover,:focus-visible,:active){transform:none;scale:1}
+}
