@@ -5,12 +5,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css"><link rel="stylesheet" href="css/dirt-inspired.css?v=4">
-<script src="js/script.js?v=3" defer></script><script src="js/snow.js?v=2" defer></script><link rel="stylesheet" href="css/drub-intro.css?v=3"><script src="js/drub-intro.js?v=3" defer></script><style id="drub-founder-heading">
-body.about-page.webstudio-page .drub-founder-hero h1{font-size:clamp(54px,7vw,112px)!important;line-height:.92!important;letter-spacing:-.08em!important}
-body.about-page.webstudio-page .drub-founder-hero>div:first-child>p:not(.web-kicker){max-width:570px;line-height:1.75}
-body.about-page.webstudio-page .drub-founder-hero .about-visual-window strong{font-size:clamp(42px,5.1vw,77px)}
-@media(max-width:700px){body.about-page.webstudio-page .drub-founder-hero h1{font-size:clamp(43px,11.4vw,78px)!important}body.about-page.webstudio-page .drub-founder-hero .about-visual-window strong{font-size:clamp(41px,10vw,65px)}}
-</style><style id="drub-about-continuity">
+<script src="js/script.js?v=3" defer></script><script src="js/snow.js?v=2" defer></script><link rel="stylesheet" href="css/drub-intro.css?v=3"><script src="js/drub-intro.js?v=3" defer></script><style id="drub-about-continuity">
 /* A physical, layered coastal contour separates the two chapters. */
 body.about-page.webstudio-page main.web-about{background:var(--drub-paper,#f4f4f1)}
 body.about-page.webstudio-page .drub-founder-hero{
@@ -59,22 +54,82 @@ body.about-page.webstudio-page .drub-about-contact .web-button:is(:hover,:focus-
  .drub-about-contact.drub-contact-reveal-ready:focus-within>:is(.web-kicker,h2,.web-button){opacity:1;transform:translate3d(0,0,0)}
 }
 </style><style id="drub-founder-animation-style">
-body.about-page.webstudio-page .drub-founder-hero .drub-founder-visual{
- margin:0;min-width:0;display:grid;justify-items:center;align-content:center;
- color:#19251f;background:transparent;
+/* The founder, rather than a text column, is the focal point of this page. */
+body.about-page.webstudio-page .drub-personal-hero{
+ position:relative;isolation:isolate;overflow:hidden;color:#19251f;
+ background:radial-gradient(ellipse at 50% 58%,#e0e7dc 0%,#f4f4f1 57%);
+ padding:clamp(110px,10.5vw,160px) 6vw clamp(28px,4vw,70px);
+ text-align:center;
 }
-.drub-founder-picture{display:block;width:min(100%,440px);aspect-ratio:1;max-width:100%}
+.drub-personal-intro{max-width:1250px;margin:0 auto 8px;position:relative;z-index:2}
+.drub-personal-intro .web-kicker{color:#607569!important;margin:0 0 16px;font:600 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+body.about-page.webstudio-page .drub-personal-intro h1{
+ margin:0;color:#19251f;font:500 clamp(54px,8.7vw,132px)/.91 Inter,Arial,sans-serif;letter-spacing:-.088em;text-wrap:balance
+}
+.drub-personal-intro h1 em{font:400 1em/.91 Inter,Arial,sans-serif;color:#708579;letter-spacing:inherit}
+.drub-meet-stage{max-width:1390px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,510px) minmax(0,1fr);grid-template-areas:"identity portrait story";align-items:center;gap:clamp(12px,2.4vw,38px);margin:0 auto;text-align:left;position:relative}
+.drub-founder-visual{grid-area:portrait;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;min-width:0;margin:0!important;padding:0 0 8px}
+.drub-portrait-halo{position:absolute;z-index:-1;top:50%;left:50%;width:89%;aspect-ratio:1;transform:translate(-50%,-52%);border:1px solid #718a7329;border-radius:49% 51% 47% 53% / 51% 49% 51% 49%;background:radial-gradient(circle at 50% 48%,#c7d7c8 0%,#dce7dc 52%,#e7ece3 76%);pointer-events:none}
+.drub-portrait-halo::after{content:"";position:absolute;inset:-6%;border:1px solid #91a28e22;border-radius:50%}
+.drub-founder-picture{display:block;width:min(100%,510px);aspect-ratio:1;position:relative;max-width:100%;margin:0}
 .drub-founder-picture img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.drub-founder-caption{width:min(100%,440px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 0 0;border-top:1px solid #19251f24}
-.drub-founder-caption>div{display:grid;gap:7px;min-width:0}
-.drub-founder-caption span,.drub-founder-caption small{font:500 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.11em}
-.drub-founder-caption strong{font:500 clamp(20px,2.4vw,36px)/1.05 Inter,Arial,sans-serif;letter-spacing:-.06em}
-.drub-founder-caption strong em{font-style:normal;color:#81968a}
-.drub-founder-motion{font:500 11px/1 Inter,Arial,sans-serif;padding:9px 12px;border:1px solid #19251f38;border-radius:99px;background:transparent;color:inherit;white-space:nowrap;cursor:pointer;margin-bottom:1px}
+.drub-founder-caption{display:flex;justify-content:center;align-items:center;width:100%;margin:0;position:relative;z-index:1}
+.drub-founder-motion{font:500 11px/1.2 Inter,Arial,sans-serif;padding:9px 14px;border:1px solid #19251f38;border-radius:99px;background:#f4f4f1c9;color:#34473b;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 .drub-founder-motion:hover,.drub-founder-motion:focus-visible{background:#19251f;color:#f4f4f1}
 .drub-founder-motion[hidden]{display:none}
-@media(max-width:800px){.drub-founder-picture{width:min(100%,360px)}.drub-founder-caption{width:min(100%,360px)}}
-@media(max-width:420px){.drub-founder-caption{gap:8px}.drub-founder-caption strong{font-size:21px}}
+.drub-founder-identity{grid-area:identity;align-self:end;margin:0 0 clamp(58px,8vw,115px);padding:0 0 0 clamp(0px,1vw,12px);color:#354b3c;max-width:275px;min-width:0}
+.drub-founder-identity::before{content:"";display:block;width:40px;height:1px;background:#8ba08e;margin-bottom:19px}
+.drub-founder-identity strong{display:block;font:600 clamp(21px,2.4vw,34px)/1.04 Inter,Arial,sans-serif;letter-spacing:-.06em;color:#19251f}
+.drub-founder-identity p{font:400 clamp(12px,1.25vw,15px)/1.55 Inter,Arial,sans-serif;margin:8px 0 0;color:#52675a}
+.drub-founder-location{display:flex;align-items:center;gap:7px;margin-top:18px;font:500 12px/1.4 Inter,Arial,sans-serif;color:#52675a}
+.drub-founder-location svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.55;flex:none}
+.drub-founder-story{grid-area:story;align-self:center;position:relative;min-width:0;width:100%;max-width:345px;margin:0;z-index:2}
+.drub-speech-card{position:relative;isolation:isolate;background:#fbfcf8;border:1px solid #d5ded2;box-shadow:0 18px 55px #25392c0e;border-radius:30px 34px 32px 10px;padding:clamp(20px,2.5vw,34px);color:#19251f}
+.drub-speech-card::before{content:"";position:absolute;z-index:-1;left:-13px;top:45%;width:22px;height:22px;background:#fbfcf8;border-left:1px solid #d5ded2;border-bottom:1px solid #d5ded2;transform:rotate(45deg);border-radius:0 0 0 4px;pointer-events:none}
+.drub-speech-card h2{color:#23372b;font:600 clamp(21px,2.3vw,34px)/1.08 Inter,Arial,sans-serif;letter-spacing:-.06em;margin:0 0 12px;text-wrap:balance}
+.drub-speech-card p{color:#4b5e51;font:400 clamp(14px,1.18vw,16px)/1.6 Inter,Arial,sans-serif;margin:0}
+.drub-speech-card article+article{margin-top:22px}
+.drub-story-ready .drub-speech-card{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.drub-story-ready .drub-speech-card article{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transform:translate3d(0,7px,0);transition:opacity .32s ease,transform .4s ease,visibility .32s}
+.drub-story-ready .drub-speech-card article.is-active{visibility:visible;opacity:1;transform:translate3d(0,0,0)}
+.drub-story-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding:0 4px}
+.drub-story-nav[hidden]{display:none}
+.drub-story-indicator{font:500 11px/1 Inter,Arial,sans-serif;color:#607566;font-variant-numeric:tabular-nums}
+.drub-story-controls{display:flex;gap:7px;align-items:center}
+.drub-story-control{width:40px;height:40px;border-radius:50%;border:1px solid #84988a65;display:grid;place-items:center;background:transparent;color:#25382b;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.drub-story-control svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drub-story-control:hover,.drub-story-control:focus-visible{color:#f4f4f1;background:#25382b;border-color:#25382b}
+.drub-story-control:active{transform:scale(.92)}
+.drub-story-control:focus-visible,.drub-founder-motion:focus-visible{outline:2px solid #25382b;outline-offset:4px}
+@media(min-width:951px) and (max-width:1190px){.drub-meet-stage{grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1.2fr);gap:15px}}
+@media(max-width:950px){
+ body.about-page.webstudio-page .drub-personal-hero{padding:105px 6vw 45px}
+ .drub-personal-intro{margin-bottom:10px}
+ .drub-meet-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "story" "identity";gap:20px;max-width:560px;justify-items:center;text-align:center}
+ .drub-founder-visual{width:min(100%,470px);padding:0}
+ .drub-founder-story{width:min(100%,400px);max-width:400px;text-align:left;margin-top:4px}
+ .drub-speech-card{border-radius:23px 26px 26px 12px;padding:22px 24px}
+ .drub-speech-card::before{left:50%;top:-10px;width:18px;height:18px;transform:translateX(-50%) rotate(135deg)}
+ .drub-founder-identity{margin:0;padding:0;text-align:center;max-width:none;align-self:auto}
+ .drub-founder-identity::before{margin:0 auto 12px}
+ .drub-founder-identity p{margin:5px 0 0}
+ .drub-founder-location{justify-content:center;margin-top:9px}
+}
+@media(max-width:480px){
+ body.about-page.webstudio-page .drub-personal-hero{padding:102px 6vw 38px}
+ body.about-page.webstudio-page .drub-personal-intro h1{font-size:clamp(48px,12.5vw,68px)}
+ .drub-personal-intro .web-kicker{font-size:9px;margin-bottom:12px}
+ .drub-meet-stage{gap:16px}
+ .drub-founder-visual{width:min(100%,350px)}
+ .drub-founder-picture{width:100%}
+ .drub-founder-motion{padding:8px 13px;font-size:10px}
+ .drub-speech-card{padding:20px}
+ .drub-speech-card h2{font-size:25px;margin-bottom:8px}
+ .drub-speech-card p{font-size:14px}
+ .drub-story-nav{margin-top:10px}
+ .drub-story-control{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){.drub-story-ready .drub-speech-card article,.drub-story-control,.drub-founder-motion{transition:none!important;transform:none!important}}
 </style></head><body class="about-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -111,10 +166,33 @@ body.about-page.webstudio-page .drub-founder-hero .drub-founder-visual{
         <button class="drub-intake-submit" type="button" disabled>Terugbelverzoek versturen · binnenkort</button>
       </form>
     </section>
-  </div><main class="web-about"><section class="web-about-hero drub-founder-hero"><div><p class="web-kicker">Over DRUB · De persoon achter de studio</p><h1>Hoi, ik ben<br><em>Bjorn Drube.</em></h1><p>Ik ben de oprichter en maker achter DRUB, een onafhankelijke webstudio uit Katwijk aan Zee. Ik help ondernemers en bedrijven om online sterker voor de dag te komen, met websites die niet alleen mooi zijn, maar ook prettig werken.</p><p>Bij DRUB vind ik persoonlijk contact, korte lijnen en aandacht voor ieder detail belangrijk. Je schakelt rechtstreeks met mij, van het eerste idee tot de livegang van je website.</p></div><figure class="drub-founder-visual">
-<picture class="drub-founder-picture"><source id="drub-founder-animation" media="(prefers-reduced-motion: no-preference)" srcset="assets/bjorn-wandelt.gif"><img src="assets/bjorn-wandelt.png" alt="Bjorn Drube loopt naar voren" width="440" height="440" decoding="async" fetchpriority="high"></picture>
-<figcaption class="drub-founder-caption"><div><span>DRUB® / KATWIJK AAN ZEE</span><strong>Aan zee. <em>Online overal.</em></strong><small>WEBDESIGN · WEBSITEBOUW</small></div><button hidden class="drub-founder-motion" type="button" aria-label="Pauzeer de wandelanimatie">Pauzeren</button></figcaption>
-</figure></section>
+  </div><main class="web-about"><section class="drub-personal-hero" aria-labelledby="drub-meet-title">
+ <header class="drub-personal-intro">
+  <p class="web-kicker">De persoon achter DRUB®</p>
+  <h1 id="drub-meet-title">Hoi, ik ben <em>Bjorn.</em></h1>
+ </header>
+ <div class="drub-meet-stage">
+  <figure class="drub-founder-visual">
+   <div class="drub-portrait-halo" aria-hidden="true"></div>
+   <picture class="drub-founder-picture"><source id="drub-founder-animation" media="(prefers-reduced-motion: no-preference)" srcset="assets/bjorn-wandelt.gif"><img src="assets/bjorn-wandelt.png" alt="Bjorn Drube loopt naar voren" width="440" height="440" decoding="async" fetchpriority="high"></picture>
+   <figcaption class="drub-founder-caption"><button hidden class="drub-founder-motion" type="button" aria-label="Pauzeer de kennismaking">Pauzeren</button></figcaption>
+  </figure>
+  <div class="drub-founder-story" aria-label="Een persoonlijke kennismaking">
+   <div class="drub-speech-card" id="drub-story-slides">
+    <article class="is-active"><h2>Leuk dat je er bent!</h2><p>Ik ben de maker achter DRUB. Vanuit Katwijk aan Zee help ik ondernemers om online een sterkere eerste indruk te maken.</p></article>
+    <article><h2>Je schakelt direct met mij.</h2><p>Geen tussenpersonen. Ik denk met je mee, ontwerp en bouw je website en begeleid je tot de livegang. Van begin tot eind.</p></article>
+    <article><h2>Vertel me over jouw bedrijf.</h2><p>Of je nu net begint of al jaren onderneemt: ik wil weten wat jou uniek maakt. Daar bouwen we samen iets moois omheen.</p></article>
+   </div>
+   <div class="drub-story-nav" hidden>
+    <span class="drub-story-indicator" aria-hidden="true">1 / 3</span>
+    <span class="drub-story-controls"><button class="drub-story-control" type="button" data-story-step="-1" aria-controls="drub-story-slides" aria-label="Vorige introductie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><button class="drub-story-control" type="button" data-story-step="1" aria-controls="drub-story-slides" aria-label="Volgende introductie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></span>
+   </div>
+  </div>
+  <div class="drub-founder-identity">
+   <strong>Bjorn Drube</strong><p>Oprichter &amp; webdesigner</p><div class="drub-founder-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Katwijk aan Zee</div>
+  </div>
+ </div>
+</section>
 
 
 <div class="drub-about-divider" aria-hidden="true"></div>
@@ -130,13 +208,32 @@ body.about-page.webstudio-page .drub-founder-hero .drub-founder-visual{
 })();
 </script><script id="drub-founder-animation-script">
 (()=>{
- const source=document.getElementById("drub-founder-animation"),button=document.querySelector(".drub-founder-motion");
- if(!source||!button)return;
- const preference=matchMedia("(prefers-reduced-motion: reduce)");
- let playing=!preference.matches;
- const render=()=>{source.media=playing?"all":"not all";button.textContent=playing?"Pauzeren":"Afspelen";button.setAttribute("aria-label",playing?"Pauzeer de wandelanimatie":"Speel de wandelanimatie af")};
- button.hidden=false;render();
- button.addEventListener("click",()=>{playing=!playing;render()});
+ const source=document.getElementById("drub-founder-animation"),button=document.querySelector(".drub-founder-motion"),story=document.querySelector(".drub-founder-story"),hero=document.querySelector(".drub-personal-hero");
+ if(!source||!button||!story||!hero)return;
+ const slides=[...story.querySelectorAll(".drub-speech-card article")],nav=story.querySelector(".drub-story-nav"),indicator=story.querySelector(".drub-story-indicator"),preference=matchMedia("(prefers-reduced-motion: reduce)");
+ let playing=!preference.matches,visible=true,index=0,timer=0,manual=false;
+ const show=i=>{
+  index=(i+slides.length)%slides.length;
+  slides.forEach((slide,n)=>{slide.classList.toggle("is-active",n===index);slide.setAttribute("aria-hidden",n===index?"false":"true")});
+  indicator.textContent=(index+1)+" / "+slides.length;
+ };
+ const schedule=()=>{
+  clearTimeout(timer);
+  if(playing&&visible&&!document.hidden&&!manual&&index<slides.length-1)timer=setTimeout(()=>{show(index+1);schedule()},7500);
+ };
+ const render=()=>{
+  source.media=playing?"all":"not all";
+  button.textContent=playing?"Pauzeren":"Afspelen";
+  button.setAttribute("aria-label",playing?"Pauzeer de kennismaking":"Speel de kennismaking af");
+  schedule();
+ };
+ story.classList.add("drub-story-ready");nav.hidden=false;button.hidden=false;show(0);render();
+ nav.querySelectorAll("[data-story-step]").forEach(control=>control.addEventListener("click",()=>{manual=true;show(index+Number(control.dataset.storyStep));schedule()}));
+ button.addEventListener("click",()=>{playing=!playing;if(playing){manual=false;if(index===slides.length-1)show(0)}render()});
  preference.addEventListener?.("change",e=>{playing=!e.matches;render()});
+ document.addEventListener("visibilitychange",schedule);
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.2});observer.observe(story);
+ }
 })();
 </script></body></html>
