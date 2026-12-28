@@ -3,7 +3,7 @@
 <meta charset="utf-8"><script>(()=>{const root=document.documentElement;let played=false;try{played=!!sessionStorage.getItem("drubIntroPlayed");sessionStorage.setItem("drubIntroPlayed","1")}catch(e){}if(played||matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("drub-intro-done");return}root.classList.add("drub-intro-active");setTimeout(()=>{if(root.classList.contains("drub-intro-active")){root.classList.add("drub-intro-done");root.classList.remove("drub-intro-active");setTimeout(()=>document.getElementById("drub-intro")?.remove(),700)}},3600)})();</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171816">
 <meta name="description" content="DRUB bouwt onderscheidende websites voor ondernemers en bedrijven. Van strategie en webdesign tot realisatie en livegang."><title>DRUB — Websites met karakter</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css"><link rel="stylesheet" href="css/dirt-inspired.css?v=4"><link rel="stylesheet" href="css/iphone-showcase.css?v=1"><link rel="stylesheet" href="css/drub-core.css?v=1"><link rel="stylesheet" href="css/planet-layout-fix.css?v=1">
 <script src="js/script.js?v=3" defer></script><script src="js/snow.js?v=2" defer></script><script src="js/webstudio.js" defer></script><script src="js/drub-core.js?v=1" defer></script><link rel="stylesheet" href="css/drub-intro.css?v=3"><script src="js/drub-intro.js?v=3" defer></script><script src="js/idea-orb.js" defer></script><style>.webstudio-page .web-hero-actions .web-discover-button{background:transparent!important;color:inherit!important;border:1px solid currentColor!important;backdrop-filter:none!important}.webstudio-page .web-hero-actions .web-discover-button:hover,.webstudio-page .web-hero-actions .web-discover-button:focus-visible{background:rgba(127,127,127,.15)!important;color:inherit!important}</style><style id="hero-contrast">.webstudio-page .web-hero{background:#20251f!important;color:#fff;isolation:isolate}.webstudio-page .web-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,17,14,.64) 0%,rgba(12,17,14,.53) 55%,rgba(12,17,14,.22) 100%);display:block!important}.webstudio-page .web-hero-grid{z-index:2;color:#fff}.webstudio-page .web-hero-grid h1{color:#fff!important;text-shadow:0 2px 16px #0005}.webstudio-page .web-hero-grid h1 em{color:#e1e9ed!important;text-shadow:0 2px 16px #0005}.webstudio-page .web-hero-grid .web-kicker,.webstudio-page .web-hero-actions .web-text-link{color:#fff!important}.webstudio-page .web-hero-grid .web-kicker span{background:#fff!important}.webstudio-page .web-hero-actions .web-discover-button{color:#fff!important;border-color:#fff!important;background:transparent!important}.webstudio-page .web-hero-actions .web-discover-button:hover,.webstudio-page .web-hero-actions .web-discover-button:focus-visible{background:#ffffff20!important;color:#fff!important}@media(max-width:800px){.webstudio-page .web-hero:before{background:linear-gradient(180deg,rgba(12,17,14,.46),rgba(12,17,14,.63) 42%,rgba(12,17,14,.59) 75%,rgba(12,17,14,.43))}}</style><style id="mobile-fullscreen-hero">@media(max-width:800px){body.webstudio-page .web-hero{width:100%;min-height:100vh!important;min-height:100dvh!important;margin:0;box-sizing:border-box;padding-bottom:max(85px,calc(env(safe-area-inset-bottom) + 70px));overflow:hidden}body.webstudio-page .web-hero-ocean{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:cover!important;object-position:center center}body.webstudio-page .web-hero .hero-scroll-link{bottom:max(25px,calc(env(safe-area-inset-bottom) + 12px))}} </style><style id="drub-hero-smiley">
 .webstudio-page .web-hero h1 .drub-hero-smiley{display:inline-grid;vertical-align:baseline;white-space:nowrap;font:inherit;letter-spacing:inherit;color:inherit}
@@ -17,53 +17,74 @@
 @keyframes drub-smiley-open{0%,100%{opacity:1}55%{opacity:0}98%{opacity:1}}
 @keyframes drub-smiley-wink{0%,100%{opacity:0}55%{opacity:1}98%{opacity:0}}
 </style><style id="drub-editorial-title">
-/* Editorial typography, with two independently revealed title lines. */
-body.webstudio-page .web-hero h1.drub-editorial-title{
- display:grid;gap:.07em;
- max-width:100%;
- font:500 clamp(54px,9.3vw,148px)/.98 Inter,Arial,sans-serif!important;
- letter-spacing:-.085em!important;
- margin:30px 0 42px;
- text-shadow:0 3px 28px #0005;
- text-align:left;
- text-wrap:initial;
+/* Typography as a wordmark: quiet confidence above, expressive character below. */
+body.showreel-page.webstudio-page .web-hero .web-hero-grid{max-width:1280px;min-width:0}
+body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title{
+ display:grid;gap:.065em;max-width:100%;
+ font:500 clamp(65px,11vw,155px)/1.01 "Inter Tight",Inter,Arial,sans-serif!important;
+ letter-spacing:-.08em!important;color:#fafbf4!important;
+ margin:22px 0 42px;text-align:left;text-wrap:initial;
+ text-shadow:0 3px 20px #11180f65;
 }
 .drub-editorial-title .drub-title-first{
- display:block;
- text-wrap:balance;
+ display:block;width:max-content;max-width:100%;
+ font-size:.78em;line-height:1.04;font-weight:500;letter-spacing:-.065em;white-space:nowrap;
 }
-body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
- display:block;
- position:relative;
+body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
+ display:flex;align-items:baseline;gap:.085em;width:max-content;max-width:100%;
  margin:0;padding:0;
- font:400 1.035em/.98 Inter,Arial,sans-serif!important;
- letter-spacing:inherit;
- color:#e1e9ed!important;
- text-wrap:balance;
+ font:500 1em/1.03 "Inter Tight",Inter,Arial,sans-serif!important;
+ letter-spacing:inherit;white-space:nowrap;text-wrap:nowrap;color:#e3eebb!important;
 }
-@media (prefers-reduced-motion:no-preference){
- html:not(.drub-intro-active) .drub-title-first{
-  animation:drubEditorialReveal .95s cubic-bezier(.16,1,.3,1) .18s both;
+.drub-editorial-title .drub-title-online{
+ display:inline-block;font:600 italic 1.12em/.87 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:-.06em;color:#f4f4e9;
+}
+.drub-editorial-title .drub-title-smoel{
+ display:inline-block;position:relative;font-weight:800;letter-spacing:-.085em;
+ color:#d5e6bf;
+}
+body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title .drub-hero-smiley{
+ font:500 1em/1 "Inter Tight",Inter,Arial,sans-serif!important;
+ letter-spacing:-.055em;color:#d5e6bf;align-self:baseline;margin-left:.015em;
+}
+@supports((background-clip:text) or (-webkit-background-clip:text)){
+ .drub-editorial-title .drub-title-smoel{
+  background-image:linear-gradient(112deg,#c7dcb1 0%,#e5efce 35%,#f1f5dd 48%,#c4d6ab 65%,#dce8c5 100%);
+  background-size:210% 100%;background-position:0 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;text-shadow:none;
  }
- html:not(.drub-intro-active) .drub-title-second{
-  animation:drubEditorialReveal 1.05s cubic-bezier(.16,1,.3,1) .38s both;
- }
 }
-@keyframes drubEditorialReveal{
- from{opacity:0;transform:translateY(.28em);filter:blur(7px)}
- to{opacity:1;transform:translateY(0);filter:blur(0)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.drub-intro-active) .drub-title-first{animation:drubTypeArrive .85s cubic-bezier(.16,1,.3,1) .13s both}
+ html:not(.drub-intro-active) .drub-title-online{animation:drubTypeArrive 1.05s cubic-bezier(.16,1,.3,1) .26s both}
+ html:not(.drub-intro-active) .drub-title-smoel{animation:drubTypeArrive 1.08s cubic-bezier(.16,1,.3,1) .40s both}
+ html:not(.drub-intro-active) .drub-editorial-title .drub-hero-smiley{animation:drubTypeArrive .9s cubic-bezier(.16,1,.3,1) .57s both}
 }
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-width:701px){
+ html:not(.drub-intro-active) .drub-title-smoel{animation:drubTypeArrive 1.08s cubic-bezier(.16,1,.3,1) .40s both,drubTypeDaylight 5.5s ease-in-out 1.45s both}
+ .drub-editorial-title:hover .drub-title-smoel{background-position:100% 50%}
+}
+@keyframes drubTypeArrive{
+ from{opacity:0;transform:translate3d(0,.27em,0) scaleY(.88);transform-origin:bottom}
+ to{opacity:1;transform:translate3d(0,0,0) scaleY(1);transform-origin:bottom}
+}
+@keyframes drubTypeDaylight{0%{background-position:0 50%}100%{background-position:100% 50%}}
 @media(max-width:700px){
- body.webstudio-page .web-hero h1.drub-editorial-title{
-  font-size:clamp(39px,12vw,76px)!important;
-  line-height:1.04!important;
-  letter-spacing:-.075em!important;
-  gap:.09em;
-  margin:24px 0 32px;
+ body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title{
+  font-size:clamp(36px,12vw,80px)!important;
+  line-height:1.05!important;gap:.105em;margin:20px 0 29px;
  }
- body.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{
-  font-size:1.02em!important;line-height:1.04!important;
- }
+ .drub-editorial-title .drub-title-first{font-size:.84em;letter-spacing:-.07em}
+ body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title .drub-title-second{gap:.07em;font-size:1em!important;line-height:1.03!important}
+ .drub-editorial-title .drub-title-online{font-size:1.105em}
+}
+@media(max-width:350px){
+ body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title{font-size:clamp(31px,11.8vw,42px)!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.showreel-page.webstudio-page .web-hero h1.drub-editorial-title{font-size:clamp(44px,9vw,100px)!important;margin:10px 0 16px}
 }
 </style><style id="drub-living-buttons">
 /* Soft, asymmetrical contours inspired by the moving dune grass.
@@ -958,7 +979,7 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
 <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
 <div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
 <h1 class="drub-editorial-title"><span class="drub-title-first">Geef je bedrijf</span>
-<em class="drub-title-second">online smoel <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+<em class="drub-title-second"><span class="drub-title-online">online</span> <span class="drub-title-smoel">smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
 
 <div class="web-hero-actions">
  <a class="web-button drub-hero-action" href="projecten.html"><span class="drub-hero-action-label">Bekijk projecten</span><span class="drub-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
