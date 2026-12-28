@@ -774,6 +774,105 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button>span{wi
  body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button:is(:hover,:focus-visible,:active),
  body.showreel-page.webstudio-page .web-hero .web-hero-actions>.drub-hero-primary.web-button:is(:hover,:focus-visible,:active){transform:none;scale:1}
 }
+</style><style id="drub-plumber-comparison">
+/* A natural, curved transition out of the dark cinematic stage. */
+body.showreel-page.webstudio-page .drub-compare{
+ position:relative;isolation:isolate;overflow:hidden;padding:clamp(115px,12vw,180px) 6vw clamp(70px,8vw,125px);
+ background:radial-gradient(ellipse at 70% 65%,#d1ddce 0,transparent 58%),#e9eee6;color:#202e24;
+}
+.drub-compare::before{content:"";position:absolute;z-index:-1;top:0;left:-4%;width:108%;height:clamp(60px,8vw,120px);background:#101613;border-radius:0 0 49% 62% / 0 0 94% 75%}
+.drub-compare::after{content:"";position:absolute;z-index:-2;top:0;left:-4%;width:108%;height:clamp(77px,9vw,140px);background:#a5bba8;border-radius:0 0 58% 47% / 0 0 88% 100%}
+.drub-compare-inner{max-width:1320px;margin:auto}
+.drub-compare-header{text-align:center;margin:0 auto 15px}
+body.showreel-page.webstudio-page .drub-compare-header h2{color:#203129!important;font:500 clamp(42px,6.6vw,94px)/.93 Inter,Arial,sans-serif;letter-spacing:-.08em;margin:0;text-wrap:balance}
+body.showreel-page.webstudio-page .drub-compare-header h2 em{font-weight:400;font-style:normal;color:#58745f!important}
+body.showreel-page.webstudio-page .drub-compare-header p{margin:18px auto 0;color:#465b49;font:400 clamp(14px,1.3vw,16px)/1.6 Inter,Arial,sans-serif;max-width:510px}
+.drub-compare-stage{
+ --before-focus:0;--after-focus:0;--before-opacity:1;--after-opacity:1;--compare-zoom:.43;
+ position:relative;isolation:isolate;width:100%;aspect-ratio:1.93;min-height:320px;overflow:visible;
+}
+.drub-compare-card{position:absolute;top:50%;width:48.5%;margin:0;transform-origin:center center;will-change:transform,opacity;pointer-events:none}
+.drub-compare-before{left:0;opacity:var(--before-opacity);transform:translate3d(calc(var(--before-focus)*53.1%),-50%,0) scale(calc(1 + var(--before-focus)*var(--compare-zoom)))}
+.drub-compare-after{right:0;opacity:var(--after-opacity);transform:translate3d(calc(var(--after-focus)*-53.1%),-50%,0) scale(calc(1 + var(--after-focus)*var(--compare-zoom)))}
+.drub-compare-card-caption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 1px 9px;color:#243629}
+.drub-compare-card-caption>span{font:600 clamp(11px,1.3vw,17px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.drub-compare-card-caption small{font:400 clamp(8px,.85vw,12px)/1.2 Inter,Arial,sans-serif;color:#576d5d;text-align:right}
+.drub-compare-window{border:1px solid #29382c35;border-radius:clamp(6px,1.2vw,15px);overflow:hidden;background:#d6dbd3;box-shadow:0 18px 48px #24372b30;container-type:inline-size}
+.drub-compare-after .drub-compare-window{border-color:#516e54a0;box-shadow:0 22px 50px #203b2c37}
+.drub-compare-browserbar{height:clamp(18px,5.6cqw,35px);display:grid;grid-template-columns:1fr 2.1fr 1fr;align-items:center;padding:0 3%;background:#dce1db;border-bottom:1px solid #26382c24;color:#68756b}
+.drub-compare-browserdots{display:flex;gap:clamp(2px,.85cqw,5px);align-items:center}
+.drub-compare-browserdots i{width:clamp(3px,1.25cqw,7px);height:clamp(3px,1.25cqw,7px);border-radius:50%;background:#819086}
+.drub-compare-url{display:block;font:500 clamp(5px,1.9cqw,11px)/1 Inter,Arial,sans-serif;text-align:center;white-space:nowrap;border-radius:4px;padding:.7cqw;background:#edf0eb}
+.drub-plumber-site{aspect-ratio:16/10;overflow:hidden;position:relative;font-size:2cqw;line-height:1.3;text-align:left}
+.drub-plumber-old{background:#e8e5d7;color:#292b2c;font-family:"Times New Roman",serif}
+.drub-old-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.6cqw 2cqw 2cqw;background:#d1d1c9;border-bottom:1px solid #777}
+.drub-old-head>strong{font:bold 4.7cqw/1 "Times New Roman",serif;color:#273d5c;text-decoration:underline}
+.drub-old-head>span{font:bold 2.15cqw/1.3 Arial,sans-serif;letter-spacing:.06em;margin-top:.7cqw}
+.drub-old-head>small{font:400 1.9cqw/1.1 "Times New Roman",serif;margin-top:.6cqw}
+.drub-old-nav{display:flex;justify-content:center;gap:3.3cqw;padding:1.3cqw;background:#c3c4b8;border-bottom:1px solid #999;font:400 1.85cqw/1.2 "Times New Roman",serif;color:#1b36a4;text-decoration:underline;white-space:nowrap}
+.drub-old-content{display:grid;grid-template-columns:24% 76%;min-height:70%;padding:2cqw 2.3cqw;gap:1cqw}
+.drub-old-content aside{border:1px solid #8e928a;background:#dedfd6;padding:1cqw;display:flex;flex-direction:column;gap:1.2cqw;align-self:start;font-size:1.75cqw;line-height:1.2}
+.drub-old-content aside b{font:700 2cqw/1.1 "Times New Roman",serif;background:#b9bcb0;padding:.6cqw}
+.drub-old-content aside span{color:#1940a7;text-decoration:underline}
+.drub-old-text{padding:0 1.3cqw}
+.drub-old-text>strong{display:block;font:bold 2.65cqw/1.1 "Times New Roman",serif;margin-bottom:1.2cqw;text-decoration:underline}
+.drub-old-text p{font:400 2.05cqw/1.08 "Times New Roman",serif!important;letter-spacing:0!important;color:#292b2c!important;margin:0 0 1.1cqw!important;max-width:none!important}
+.drub-old-link{color:#1739a7;text-decoration:underline;font-size:1.95cqw}
+.drub-old-text hr{margin:.8cqw 0;border:0;border-top:1px solid #96978e}
+.drub-old-text>small{font-size:1.4cqw;color:#60605b}
+.drub-plumber-new{background:#f5f2e9;color:#142d34;font-family:Inter,Arial,sans-serif}
+.drub-new-nav{display:flex;align-items:center;justify-content:space-between;padding:2.1cqw 3.7cqw;gap:1.2cqw;height:11cqw;box-sizing:border-box}
+.drub-new-brand{display:flex;align-items:center;gap:1cqw}
+.drub-new-brand-icon{display:grid;place-items:center;position:relative;width:5.6cqw;height:5.6cqw;border-radius:1.1cqw;background:#14343c;color:#fff;font:800 2.1cqw/1 Inter,Arial,sans-serif;letter-spacing:-.11em;white-space:nowrap;display:flex;justify-content:center}
+.drub-new-brand-icon span{color:#f9ad55;font-size:1.6cqw;margin:0 .16cqw}
+.drub-new-brand>strong{font:800 2.55cqw/.98 Inter,Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
+.drub-new-brand strong small{display:block;font:500 1.45cqw/1.1 Inter,Arial,sans-serif;margin-top:.5cqw;color:#4f6769;letter-spacing:0}
+.drub-new-menu{font:500 1.8cqw/1.1 Inter,Arial,sans-serif;color:#4b6061;white-space:nowrap}
+.drub-new-nav-cta,.drub-new-main-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6cqw;background:#f9b46b;color:#172e32;border-radius:1.1cqw;padding:1.45cqw 1.8cqw;font:700 1.8cqw/1 Inter,Arial,sans-serif;white-space:nowrap}
+.drub-new-nav-cta b,.drub-new-main-cta b{font-weight:400;font-size:2.2cqw}
+.drub-new-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:2.2cqw;padding:2cqw 3.7cqw 2.7cqw;min-height:35cqw}
+.drub-new-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.drub-new-kicker{font:600 1.45cqw/1.2 Inter,Arial,sans-serif;letter-spacing:.075em;color:#567677}
+.drub-new-hero-copy>strong{display:block;font:700 8.8cqw/.92 Inter,Arial,sans-serif;letter-spacing:-.09em;margin:1.65cqw 0 1.5cqw;color:#18383f}
+.drub-new-hero-copy>strong em{font-style:normal;color:#567c7d;font-weight:600}
+.drub-new-hero-copy p{font:400 2.15cqw/1.35 Inter,Arial,sans-serif!important;color:#425b5f!important;margin:0 0 1.7cqw!important;max-width:34cqw}
+.drub-new-main-cta{padding:1.55cqw 1.9cqw;font-size:2cqw}
+.drub-new-hero-copy>small{font:500 1.45cqw/1.1 Inter,Arial,sans-serif;color:#536c6d;margin-top:1.2cqw;white-space:nowrap}
+.drub-new-photo{position:relative;min-width:0;overflow:hidden;border-radius:1.7cqw;background:linear-gradient(145deg,#608487,#183b42)}
+.drub-new-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 42%;display:block}
+.drub-new-photo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#112b34ae);pointer-events:none}
+.drub-new-photo>span{position:absolute;z-index:1;bottom:2cqw;left:2cqw;color:#fff;font:600 1.3cqw/1.1 Inter,Arial,sans-serif;letter-spacing:.08em}
+.drub-new-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3cqw;padding:0 3.7cqw 2cqw}
+.drub-new-services>div{background:#e8ece5;border:1px solid #d5ded3;border-radius:1.2cqw;padding:1.35cqw;min-width:0}
+.drub-new-services i{display:block;font:700 1.3cqw/1.1 Inter,Arial,sans-serif;color:#698586;font-style:normal}
+.drub-new-services strong{display:block;font:700 2.15cqw/1.1 Inter,Arial,sans-serif;letter-spacing:-.05em;margin:.6cqw 0 .4cqw}
+.drub-new-services small{display:block;font:400 1.45cqw/1.1 Inter,Arial,sans-serif;color:#5a7070;white-space:nowrap}
+.drub-compare-controls{width:min(100%,520px);margin:7px auto 0;text-align:center}
+.drub-compare-controls label{display:block;color:#22382a;font:600 14px/1.4 Inter,Arial,sans-serif;margin-bottom:9px}
+.drub-compare-range-row{display:flex;align-items:center;gap:14px}
+.drub-compare-range-row>span{font:600 11px/1 Inter,Arial,sans-serif;color:#405b47}
+.drub-compare-range-row input{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:44px;background:transparent;cursor:ew-resize;margin:0;accent-color:#263e2e;touch-action:pan-y}
+.drub-compare-range-row input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#849a86,#253e2e)}
+.drub-compare-range-row input::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#849a86,#253e2e)}
+.drub-compare-range-row input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#eaf1e6;border:6px solid #263e2e;margin-top:-12.5px;box-shadow:0 2px 6px #24382b40}
+.drub-compare-range-row input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#eaf1e6;border:6px solid #263e2e;box-shadow:0 2px 6px #24382b40}
+.drub-compare-range-row input:focus-visible{outline:2px solid #284733;outline-offset:3px;border-radius:16px}
+.drub-compare-controls output{display:block;color:#4a6651;font:400 12px/1.5 Inter,Arial,sans-serif;margin-top:2px}
+body.showreel-page.webstudio-page .drub-compare-note{color:#526a56;font:400 11px/1.4 Inter,Arial,sans-serif;text-align:center;margin:21px auto 0}
+.drub-compare-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){
+ body.showreel-page.webstudio-page .drub-compare{padding:105px 5vw 62px}
+ body.showreel-page.webstudio-page .drub-compare-header h2{font-size:clamp(39px,10.2vw,67px)}
+ body.showreel-page.webstudio-page .drub-compare-header p{font-size:13px;margin-top:14px}
+ .drub-compare-stage{--compare-zoom:.78;aspect-ratio:1.22;min-height:0;margin-top:10px}
+ .drub-compare-card{width:48.5%}
+ .drub-compare-card-caption{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:6px}
+ .drub-compare-card-caption small{font-size:8px;text-align:left}
+ .drub-compare-window{box-shadow:0 9px 24px #24372b30}
+ .drub-compare-after .drub-compare-window{box-shadow:0 10px 24px #203b2c37}
+ .drub-compare-controls{margin-top:0;width:min(100%,360px)}
+}
+@media(prefers-reduced-motion:reduce){.drub-compare-card{will-change:auto}}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -938,6 +1037,50 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button>span{wi
 </section>
 <div class="drub-cinema-sources" aria-label="Bronnen bij de cijfers">Bronnen: <a href="https://gs.statcounter.com/platform-market-share/website/netherlands" target="_blank" rel="noopener noreferrer">Statcounter (nov. 2026)</a><a href="https://www.cbs.nl/nl-nl/cijfers/detail/84888NED" target="_blank" rel="noopener noreferrer">CBS (2026)</a></div>
 
+<section class="drub-compare" id="website-vergelijking" aria-labelledby="drub-compare-title">
+ <div class="drub-compare-inner">
+  <header class="drub-compare-header">
+   <h2 id="drub-compare-title">Zelfde vakmanschap.<br><em>Andere eerste indruk.</em></h2>
+   <p>Zie wat een doordacht webdesign doet voor hetzelfde bedrijf.</p>
+  </header>
+  <div class="drub-compare-stage" id="drub-compare-stage">
+   <figure class="drub-compare-card drub-compare-before">
+    <figcaption class="drub-compare-card-caption"><span>Oude website</span><small>Veel tekst, weinig richting</small></figcaption>
+    <div class="drub-compare-window" aria-hidden="true">
+     <div class="drub-compare-browserbar"><span class="drub-compare-browserdots"><i></i><i></i><i></i></span><span class="drub-compare-url">punt-en-pijp · voorbeeld</span><span class="drub-compare-browserend"></span></div>
+     <div class="drub-plumber-site drub-plumber-old">
+      <div class="drub-old-head"><strong>Punt &amp; Pijp</strong><span>LOODGIETERSBEDRIJF</span><small>Welkom op onze website</small></div>
+      <div class="drub-old-nav"><span>Home</span><span>Over ons</span><span>Diensten</span><span>Werkzaamheden</span><span>Contact</span></div>
+      <div class="drub-old-content">
+       <aside><b>Navigatie</b><span>Home</span><span>Wie zijn wij?</span><span>Onze diensten</span><span>Sanitair</span><span>Waterleidingen</span><span>Afvoer</span><span>Contact</span></aside>
+       <div class="drub-old-text"><strong>Welkom bij Punt &amp; Pijp Loodgietersbedrijf</strong><p>Wij zijn een loodgietersbedrijf dat veel verschillende werkzaamheden verricht voor particulieren en bedrijven. Op deze website vindt u allerlei informatie over onze werkzaamheden en het bedrijf.</p><p>U kunt bij ons terecht voor het aanleggen, aanpassen en repareren van leidingen, het verhelpen van verstoppingen en voor verschillende werkzaamheden op het gebied van sanitair en installaties. Wij denken graag met u mee over de mogelijkheden.</p><p>Voor meer informatie over onze diensten kunt u de verschillende pagina's in het menu bekijken. Heeft u vragen, dan kunt u eventueel via de contactpagina contact met ons opnemen.</p><span class="drub-old-link">Klik hier voor meer informatie</span><hr><small>© Punt &amp; Pijp · Alle rechten voorbehouden</small></div>
+      </div>
+     </div>
+    </div>
+   </figure>
+   <figure class="drub-compare-card drub-compare-after">
+    <figcaption class="drub-compare-card-caption"><span>Nieuw ontwerp</span><small>Helder, professioneel, actiegericht</small></figcaption>
+    <div class="drub-compare-window" aria-hidden="true">
+     <div class="drub-compare-browserbar"><span class="drub-compare-browserdots"><i></i><i></i><i></i></span><span class="drub-compare-url">punt-en-pijp · voorbeeld</span><span class="drub-compare-browserend"></span></div>
+     <div class="drub-plumber-site drub-plumber-new">
+      <div class="drub-new-nav"><span class="drub-new-brand"><span class="drub-new-brand-icon">P<span>&amp;</span>P</span><strong>Punt &amp; Pijp<small>Loodgieters</small></strong></span><span class="drub-new-menu">Diensten &nbsp; Over ons</span><span class="drub-new-nav-cta">Plan afspraak <b>↗</b></span></div>
+      <div class="drub-new-hero">
+       <div class="drub-new-hero-copy"><span class="drub-new-kicker">LOODGIETERSWERK ZONDER GEDOE</span><strong>Lekkage?<br><em>Wij helpen.</em></strong><p>Van lekkages tot installaties. Vakkundig opgelost.</p><span class="drub-new-main-cta">Plan een afspraak <b>↗</b></span><small>Direct contact · Heldere afspraken</small></div>
+       <div class="drub-new-photo"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/32588548/pexels-photo-32588548/free-photo-of-plumber-repairing-pipe-with-wrench-indoors.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt=""><span>VAKMANSCHAP IN ACTIE</span></div>
+      </div>
+      <div class="drub-new-services"><div><i>01</i><strong>Lekkages</strong><small>Opsporen &amp; oplossen</small></div><div><i>02</i><strong>Verstoppingen</strong><small>Afvoer weer vrij</small></div><div><i>03</i><strong>Installaties</strong><small>Netjes gemonteerd</small></div></div>
+     </div>
+    </div>
+   </figure>
+  </div>
+  <div class="drub-compare-controls">
+   <label for="drub-compare-slider">Sleep om te vergelijken</label>
+   <div class="drub-compare-range-row"><span>Oud</span><input id="drub-compare-slider" type="range" min="0" max="100" step="1" value="50" aria-controls="drub-compare-stage" aria-valuetext="Beide ontwerpen naast elkaar"><span>Nieuw</span></div>
+   <output id="drub-compare-state" for="drub-compare-slider">Beide ontwerpen naast elkaar</output>
+  </div>
+  <p class="drub-compare-note">Fictief voorbeeld, geen klantproject. <a href="https://www.pexels.com/photo/plumber-repairing-pipe-with-wrench-indoors-32588548/" target="_blank" rel="noopener noreferrer">Stockfoto: Pexels</a></p>
+ </div>
+</section>
 </main><footer class="web-footer"><a class="footer-drub-logo" href="index.html" aria-label="DRUB">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer><script id="drub-video-start">
 (()=>{
  const video=document.querySelector(".web-hero-ocean");
@@ -1152,5 +1295,23 @@ body.showreel-page.webstudio-page .drub-cinema-contact-button.web-button>span{wi
  }
  document.fonts?.ready.then(resize);
  mode();
+})();
+</script><script id="drub-comparison-script">
+(()=>{
+ const stage=document.getElementById("drub-compare-stage"),range=document.getElementById("drub-compare-slider"),state=document.getElementById("drub-compare-state");
+ if(!stage||!range||!state)return;
+ const before=stage.querySelector(".drub-compare-before"),after=stage.querySelector(".drub-compare-after");
+ if(!before||!after)return;
+ const draw=()=>{
+  const value=Number(range.value)/100;
+  const left=Math.max(0,1-value*2),right=Math.max(0,value*2-1);
+  stage.style.setProperty("--before-focus",left.toFixed(3));stage.style.setProperty("--after-focus",right.toFixed(3));
+  stage.style.setProperty("--before-opacity",(1-right).toFixed(3));stage.style.setProperty("--after-opacity",(1-left).toFixed(3));
+  before.style.zIndex=value<.5?"2":"1";after.style.zIndex=value>.5?"2":"1";
+  const label=value===.5?"Beide ontwerpen naast elkaar":value<.5?"Oud ontwerp in beeld":"Nieuw ontwerp in beeld";
+  if(state.value!==label)state.value=label;
+  range.setAttribute("aria-valuetext",label);
+ };
+ range.addEventListener("input",draw);range.addEventListener("change",draw);draw();
 })();
 </script></body></html>
