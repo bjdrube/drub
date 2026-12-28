@@ -58,6 +58,23 @@ body.about-page.webstudio-page .drub-about-contact .web-button:is(:hover,:focus-
  .drub-about-contact.drub-contact-reveal-ready.is-in-view>:is(.web-kicker,h2,.web-button),
  .drub-about-contact.drub-contact-reveal-ready:focus-within>:is(.web-kicker,h2,.web-button){opacity:1;transform:translate3d(0,0,0)}
 }
+</style><style id="drub-founder-animation-style">
+body.about-page.webstudio-page .drub-founder-hero .drub-founder-visual{
+ margin:0;min-width:0;display:grid;justify-items:center;align-content:center;
+ color:#19251f;background:transparent;
+}
+.drub-founder-picture{display:block;width:min(100%,440px);aspect-ratio:1;max-width:100%}
+.drub-founder-picture img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.drub-founder-caption{width:min(100%,440px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 0 0;border-top:1px solid #19251f24}
+.drub-founder-caption>div{display:grid;gap:7px;min-width:0}
+.drub-founder-caption span,.drub-founder-caption small{font:500 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.11em}
+.drub-founder-caption strong{font:500 clamp(20px,2.4vw,36px)/1.05 Inter,Arial,sans-serif;letter-spacing:-.06em}
+.drub-founder-caption strong em{font-style:normal;color:#81968a}
+.drub-founder-motion{font:500 11px/1 Inter,Arial,sans-serif;padding:9px 12px;border:1px solid #19251f38;border-radius:99px;background:transparent;color:inherit;white-space:nowrap;cursor:pointer;margin-bottom:1px}
+.drub-founder-motion:hover,.drub-founder-motion:focus-visible{background:#19251f;color:#f4f4f1}
+.drub-founder-motion[hidden]{display:none}
+@media(max-width:800px){.drub-founder-picture{width:min(100%,360px)}.drub-founder-caption{width:min(100%,360px)}}
+@media(max-width:420px){.drub-founder-caption{gap:8px}.drub-founder-caption strong{font-size:21px}}
 </style></head><body class="about-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -94,7 +111,10 @@ body.about-page.webstudio-page .drub-about-contact .web-button:is(:hover,:focus-
         <button class="drub-intake-submit" type="button" disabled>Terugbelverzoek versturen · binnenkort</button>
       </form>
     </section>
-  </div><main class="web-about"><section class="web-about-hero drub-founder-hero"><div><p class="web-kicker">Over DRUB · De persoon achter de studio</p><h1>Hoi, ik ben<br><em>Bjorn Drube.</em></h1><p>Ik ben de oprichter en maker achter DRUB, een onafhankelijke webstudio uit Katwijk aan Zee. Ik help ondernemers en bedrijven om online sterker voor de dag te komen, met websites die niet alleen mooi zijn, maar ook prettig werken.</p><p>Bij DRUB vind ik persoonlijk contact, korte lijnen en aandacht voor ieder detail belangrijk. Je schakelt rechtstreeks met mij, van het eerste idee tot de livegang van je website.</p></div><div class="about-visual"><div class="about-visual-window"><span>DRUB® / KATWIJK AAN ZEE</span><strong>Aan zee.<br><em>Online overal.</em></strong><small>WEBDESIGN · WEBSITEBOUW</small></div></div></section>
+  </div><main class="web-about"><section class="web-about-hero drub-founder-hero"><div><p class="web-kicker">Over DRUB · De persoon achter de studio</p><h1>Hoi, ik ben<br><em>Bjorn Drube.</em></h1><p>Ik ben de oprichter en maker achter DRUB, een onafhankelijke webstudio uit Katwijk aan Zee. Ik help ondernemers en bedrijven om online sterker voor de dag te komen, met websites die niet alleen mooi zijn, maar ook prettig werken.</p><p>Bij DRUB vind ik persoonlijk contact, korte lijnen en aandacht voor ieder detail belangrijk. Je schakelt rechtstreeks met mij, van het eerste idee tot de livegang van je website.</p></div><figure class="drub-founder-visual">
+<picture class="drub-founder-picture"><source id="drub-founder-animation" media="(prefers-reduced-motion: no-preference)" srcset="assets/bjorn-wandelt.gif"><img src="assets/bjorn-wandelt.png" alt="Bjorn Drube loopt naar voren" width="440" height="440" decoding="async" fetchpriority="high"></picture>
+<figcaption class="drub-founder-caption"><div><span>DRUB® / KATWIJK AAN ZEE</span><strong>Aan zee. <em>Online overal.</em></strong><small>WEBDESIGN · WEBSITEBOUW</small></div><button hidden class="drub-founder-motion" type="button" aria-label="Pauzeer de wandelanimatie">Pauzeren</button></figcaption>
+</figure></section>
 
 
 <div class="drub-about-divider" aria-hidden="true"></div>
@@ -107,5 +127,16 @@ body.about-page.webstudio-page .drub-about-contact .web-button:is(:hover,:focus-
  },{threshold:.12});
  cta.classList.add("drub-contact-reveal-ready");
  observer.observe(cta);
+})();
+</script><script id="drub-founder-animation-script">
+(()=>{
+ const source=document.getElementById("drub-founder-animation"),button=document.querySelector(".drub-founder-motion");
+ if(!source||!button)return;
+ const preference=matchMedia("(prefers-reduced-motion: reduce)");
+ let playing=!preference.matches;
+ const render=()=>{source.media=playing?"all":"not all";button.textContent=playing?"Pauzeren":"Afspelen";button.setAttribute("aria-label",playing?"Pauzeer de wandelanimatie":"Speel de wandelanimatie af")};
+ button.hidden=false;render();
+ button.addEventListener("click",()=>{playing=!playing;render()});
+ preference.addEventListener?.("change",e=>{playing=!e.matches;render()});
 })();
 </script></body></html>
