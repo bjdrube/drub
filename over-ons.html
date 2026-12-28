@@ -131,10 +131,10 @@ body.about-page.webstudio-page .drub-personal-intro h1{
 }
 @media(prefers-reduced-motion:reduce){.drub-story-ready .drub-speech-card article,.drub-story-control,.drub-founder-motion{transition:none!important;transform:none!important}}
 </style><style id="drub-about-contact-shake">
-/* A brief nudge after five seconds, with a quiet interval between repeats. */
+/* An immediate nudge, with a quiet interval between repeats. */
 @media(prefers-reduced-motion:no-preference){
  body.about-page.webstudio-page:not(.contact-modal-open) .drub-top-contact:not(:hover):not(:focus-visible):not(:active){
-  animation:drubSharedLivingContour 9s ease-in-out infinite,drubAboutContactShake 8s ease-in-out 5s infinite;
+  animation:drubSharedLivingContour 9s ease-in-out infinite,drubAboutContactShake 8s ease-in-out 0s infinite;
  }
  @keyframes drubAboutContactShake{
   0%,8%,100%{translate:0 0;rotate:0deg}
