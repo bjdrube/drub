@@ -5,7 +5,41 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css"><link rel="stylesheet" href="css/dirt-inspired.css?v=4"><link rel="stylesheet" href="css/iphone-showcase.css?v=1"><link rel="stylesheet" href="css/drub-core.css?v=1"><link rel="stylesheet" href="css/planet-layout-fix.css?v=1">
-<script src="js/script.js?v=3" defer></script><script src="js/snow.js?v=2" defer></script><script src="js/webstudio.js" defer></script><script src="js/drub-core.js?v=1" defer></script><link rel="stylesheet" href="css/drub-intro.css?v=3"><script src="js/drub-intro.js?v=3" defer></script><script src="js/idea-orb.js" defer></script><style>.webstudio-page .web-hero-actions .web-discover-button{background:transparent!important;color:inherit!important;border:1px solid currentColor!important;backdrop-filter:none!important}.webstudio-page .web-hero-actions .web-discover-button:hover,.webstudio-page .web-hero-actions .web-discover-button:focus-visible{background:rgba(127,127,127,.15)!important;color:inherit!important}</style><style id="drub-living-buttons">
+<script src="js/script.js?v=3" defer></script><script src="js/snow.js?v=2" defer></script><script src="js/webstudio.js" defer></script><script src="js/drub-core.js?v=1" defer></script><style id="drub-coastal-intro">
+/* A quiet coastal signature: a single brand mark and two shifting dune contours. */
+html.drub-intro-active,html.drub-intro-active body{overflow:hidden!important}
+html.drub-intro-active body>*:not(#drub-intro){visibility:hidden!important}
+#drub-intro{display:none;position:fixed;inset:0;z-index:99999;overflow:hidden;isolation:isolate;place-items:center;
+ background:#e9e9df;color:#1b3025;opacity:1;visibility:visible;pointer-events:none;user-select:none;
+ transform:translate3d(0,0,0);transition:transform .65s cubic-bezier(.76,0,.24,1),opacity .2s .45s,visibility 0s .66s}
+html.drub-intro-active #drub-intro,html.drub-intro-done #drub-intro{display:grid}
+html.drub-intro-done #drub-intro{transform:translate3d(0,-101%,0);opacity:0;visibility:hidden}
+#drub-intro::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 38% 18%,#f6f5eb 0,transparent 65%),linear-gradient(180deg,#efeee5,#dce1d1);pointer-events:none}
+.drub-coast-dune{position:absolute;pointer-events:none;z-index:-2;width:160%;height:64%;border-radius:50% 50% 0 0/24% 24% 0 0;border-top:1px solid #6b826b55;transform-origin:50% 0}
+.drub-coast-dune--far{left:-36%;bottom:-36%;background:#c9d4c32b;transform:rotate(-8deg) translateY(36px);opacity:0;animation:drubDuneFar 1.5s cubic-bezier(.16,1,.3,1) .06s both}
+.drub-coast-dune--near{left:-12%;bottom:-45%;background:linear-gradient(170deg,#becdb84a,#cbd6c52b);border-top-color:#6b826b76;transform:rotate(7deg) translateY(30px);opacity:0;animation:drubDuneNear 1.5s cubic-bezier(.16,1,.3,1) .18s both}
+.drub-coast-mark{display:flex;align-items:flex-start;justify-content:center;position:relative;padding:.12em .14em .14em .04em;
+ font:800 clamp(66px,15vw,202px)/.88 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.105em;
+ color:#1b3025;white-space:nowrap;clip-path:inset(0 0 100% 0);
+ animation:drubCoastMark 1.05s cubic-bezier(.2,.8,.2,1) .12s both}
+.drub-coast-mark sup{font:700 .23em/1 Inter,Arial,sans-serif;letter-spacing:0;margin:.08em 0 0 .11em}
+@keyframes drubCoastMark{from{clip-path:inset(0 0 100% 0);transform:translateY(.16em);opacity:0}to{clip-path:inset(0 0 0 0);transform:translateY(0);opacity:1}}
+@keyframes drubDuneFar{from{transform:rotate(-8deg) translateY(36px);opacity:0}to{transform:rotate(-8deg) translateY(0);opacity:1}}
+@keyframes drubDuneNear{from{transform:rotate(7deg) translateY(30px);opacity:0}to{transform:rotate(7deg) translateY(0);opacity:1}}
+@media(max-width:700px){
+ .drub-coast-mark{font-size:clamp(62px,18vw,126px)}
+ .drub-coast-dune{width:205%;height:59%;border-radius:50% 50% 0 0/19% 19% 0 0}
+ .drub-coast-dune--far{left:-63%;bottom:-29%}
+ .drub-coast-dune--near{left:-33%;bottom:-39%}
+}
+@media(max-height:500px){.drub-coast-mark{font-size:clamp(56px,22svh,148px)}}
+@media(prefers-reduced-motion:reduce){
+ html.drub-intro-active #drub-intro{display:none!important}
+ html.drub-intro-active,html.drub-intro-active body{overflow:visible!important}
+ html.drub-intro-active body>*:not(#drub-intro){visibility:visible!important}
+ #drub-intro,#drub-intro *{animation:none!important;transition:none!important}
+}
+</style><script src="js/drub-intro.js?v=3" defer></script><script src="js/idea-orb.js" defer></script><style>.webstudio-page .web-hero-actions .web-discover-button{background:transparent!important;color:inherit!important;border:1px solid currentColor!important;backdrop-filter:none!important}.webstudio-page .web-hero-actions .web-discover-button:hover,.webstudio-page .web-hero-actions .web-discover-button:focus-visible{background:rgba(127,127,127,.15)!important;color:inherit!important}</style><style id="drub-living-buttons">
 /* Soft, asymmetrical contours inspired by the moving dune grass.
    Only the outline moves; labels and hit areas stay in place. */
 body.showreel-page.webstudio-page :is(.drub-top-contact,.drub-menu summary,.web-hero-actions .web-button,.web-hero-actions .web-text-link,.web-cta .web-button,.web-footer-social .web-social-button){
@@ -829,7 +863,7 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 </style>
 
 </head><body class="showreel-page webstudio-page" id="top">
-<div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
+<div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true">DRUB<sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
     <details class="drub-menu">
     <summary>Menu <span aria-hidden="true">＋</span></summary>
