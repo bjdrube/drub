@@ -295,7 +295,7 @@ const enhanceContactPanel = () => {
   phone.classList.add("drub-contact-phone");
   const whatsappHint = whatsapp.querySelector("small");
   const phoneHint = phone.querySelector("small");
-  if (whatsappHint) whatsappHint.textContent = "Stuur Bjorn een bericht";
+  if (whatsappHint) whatsappHint.textContent = "Stuur een bericht";
   if (phoneHint) phoneHint.textContent = "Bel rechtstreeks";
   primary.append(whatsapp, phone);
   other.append(...[intakeToggle, ...rest.filter(el => el !== intakeToggle && el !== pigeonToggle), pigeonToggle].filter(Boolean));
