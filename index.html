@@ -786,6 +786,16 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  color:#f8f8f1!important;text-shadow:0 2px 20px #111b1540;text-wrap:initial;
 }
 #drub-home-title>span{color:#dcebcf}
+.drub-quiet-wink{display:inline-grid;vertical-align:.12em;font-size:.52em;letter-spacing:-.03em;white-space:nowrap;margin-left:.06em}
+.drub-quiet-wink>span{grid-area:1/1}
+.drub-wink-open{opacity:0}
+.drub-wink-closed{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .drub-wink-open{animation:drubQuietWinkOpen 3.6s steps(1,end) infinite}
+ .drub-wink-closed{animation:drubQuietWinkClosed 3.6s steps(1,end) infinite}
+}
+@keyframes drubQuietWinkOpen{0%,100%{opacity:1}55%{opacity:0}98%{opacity:1}}
+@keyframes drubQuietWinkClosed{0%,100%{opacity:0}55%{opacity:1}98%{opacity:0}}
 .drub-quiet-projects{
  display:inline-flex;align-items:center;gap:33px;min-height:52px;padding:0 19px;box-sizing:border-box;
  border:1px solid #f8f8f1b3;border-radius:99px;background:transparent;color:#f8f8f1!important;
@@ -794,7 +804,7 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 }
 .drub-quiet-projects svg,.drub-quiet-scroll svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .drub-quiet-projects:hover{background:#f8f8f1;border-color:#f8f8f1;color:#1c3023!important}
-.drub-quiet-scroll{position:absolute;z-index:2;right:7vw;bottom:clamp(28px,5vh,55px);display:grid;place-items:center;width:52px;height:52px;border:1px solid #f8f8f170;border-radius:50%;color:#f8f8f1!important;background:transparent;text-decoration:none;transition:background .25s,border-color .25s}
+.drub-quiet-scroll{position:absolute;z-index:2;left:0;right:0;margin-inline:auto;bottom:clamp(28px,5vh,55px);display:grid;place-items:center;width:52px;height:52px;border:1px solid #f8f8f170;border-radius:50%;color:#f8f8f1!important;background:transparent;text-decoration:none;transition:background .25s,border-color .25s}
 .drub-quiet-scroll:hover{background:#f8f8f126;border-color:#f8f8f1}
 .drub-quiet-projects:focus-visible,.drub-quiet-scroll:focus-visible{outline:2px solid #f8f8f1;outline-offset:5px}
 @media(max-width:800px){
@@ -805,7 +815,7 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  .drub-quiet-kicker{font-size:10px;letter-spacing:.10em;gap:9px}
  .drub-quiet-kicker:before{width:18px}
  .drub-quiet-projects{min-height:48px;gap:25px;padding:0 17px;font-size:12px}
- .drub-quiet-scroll{right:7vw;bottom:max(25px,calc(env(safe-area-inset-bottom) + 12px));width:48px;height:48px}
+ .drub-quiet-scroll{bottom:max(25px,calc(env(safe-area-inset-bottom) + 12px));width:48px;height:48px}
 }
 @media(max-height:500px) and (orientation:landscape){
  body.showreel-page.webstudio-page .web-hero.drub-quiet-hero{padding:85px 7vw 70px!important}
@@ -861,7 +871,7 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
  <div class="drub-quiet-content">
   <p class="drub-quiet-kicker">Webdesign &amp; websitebouw</p>
-  <h1 id="drub-home-title">Geef je bedrijf<br><span>online smoel.</span></h1>
+  <h1 id="drub-home-title">Geef je bedrijf<br><span>online smoel <span class="drub-quiet-wink" aria-hidden="true"><span class="drub-wink-open">:)</span><span class="drub-wink-closed">;)</span></span></span></h1>
   <a class="drub-quiet-projects" href="projecten.html">Bekijk projecten <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
  </div>
  <a class="drub-quiet-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
