@@ -934,6 +934,44 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
  .drub-cinema-ready .drub-compare-range-row input{height:36px}
  body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-top:4px;font-size:9px}
 }
+</style><style id="drub-coastal-hero-redesign">
+/* A coastal editorial cover: the actual moving landscape stays the artwork. */
+body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{--frame-inset:clamp(20px,4vw,70px);--hero-x:50%;--hero-y:42%;min-height:100vh!important;min-height:100svh!important;display:grid;grid-template-columns:1fr;grid-template-rows:1fr;align-items:center;gap:0;box-sizing:border-box;padding:clamp(104px,13vh,145px) max(7vw,calc((100vw - 1510px)/2)) clamp(92px,12vh,132px);isolation:isolate;overflow:hidden;color:#f6f7ed}
+body.showreel-page.webstudio-page .drub-coastal-hero::before{display:block!important;z-index:0;background:linear-gradient(180deg,#0b1611a6 0%,#101b1455 25%,#101a126e 59%,#0b1611cb 100%),linear-gradient(90deg,#0d18125c 0%,#111b1425 66%,#16221930 100%)}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-ocean{z-index:-1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;pointer-events:none}
+.drub-coastal-light{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at var(--hero-x) var(--hero-y),#d4e5ac14 0%,transparent 42%);opacity:.85}
+.drub-coastal-frame{position:absolute;z-index:1;inset:clamp(78px,11vh,106px) var(--frame-inset) clamp(27px,4vh,46px);border:1px solid #e8eee52b;border-radius:4px;pointer-events:none}
+.drub-coastal-frame i{position:absolute;width:18px;height:18px;border:0 solid #dfe9d7a8}
+.drub-coastal-frame i:nth-child(1){left:-1px;top:-1px;border-top-width:1px;border-left-width:1px}
+.drub-coastal-frame i:nth-child(2){right:-1px;top:-1px;border-top-width:1px;border-right-width:1px}
+.drub-coastal-frame i:nth-child(3){left:-1px;bottom:-1px;border-bottom-width:1px;border-left-width:1px}
+.drub-coastal-frame i:nth-child(4){right:-1px;bottom:-1px;border-bottom-width:1px;border-right-width:1px}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{max-width:1510px;width:100%;min-width:0;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;gap:clamp(24px,5vh,54px);color:#f6f7ed}
+.drub-coastal-composition{width:100%;min-width:0}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{display:flex;align-items:center;gap:10px;font:650 10px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f0f3e7!important;margin:0 0 clamp(16px,3vh,32px);text-shadow:0 1px 5px #0e1710}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker span{width:7px;height:7px;flex:none;border-radius:50%;background:#c9e6a7!important;box-shadow:0 0 0 4px #dcebcf30}
+body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{display:flex;flex-direction:column;gap:clamp(7px,1vw,17px);width:100%;max-width:none;margin:0;color:#f6f7ed!important;font:600 clamp(75px,11.3vw,182px)/.93 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.08em!important;text-align:left;text-shadow:none}
+body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{display:block;width:auto;max-width:none;font:500 .47em/1.04 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.065em;white-space:normal;color:#f6f7ed;text-shadow:0 3px 22px #1421154a}
+body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{display:flex;align-items:baseline;justify-content:flex-start;gap:.07em;margin:0;width:100%;max-width:100%;padding:0;font:inherit!important;letter-spacing:inherit!important;line-height:.98!important;white-space:nowrap;position:relative;color:#f0f3e3!important;text-shadow:none}
+body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-online{font:600 italic 1.03em/.85 "Cormorant Garamond",Georgia,serif;letter-spacing:-.075em;color:#e3efcd;text-shadow:0 2px 20px #121e1655}
+body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-smoel{font:800 1.04em/.91 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.095em;color:#f4f4e7;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 3px 24px #111c1450;position:relative}
+body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-hero-smiley{align-self:flex-start;margin:.06em 0 0 .025em;color:#e0eec7;font:550 .36em/1.1 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.09em!important;text-shadow:0 2px 12px #142215}
+.drub-coastal-rail{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #eff4dc80;padding-top:clamp(15px,2.4vh,25px);position:relative}
+.drub-coastal-rail::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:linear-gradient(90deg,#eaf5d4,transparent 58%);transform-origin:left center;pointer-events:none}
+.drub-coastal-rail>p{font:400 14px/1.48 Inter,Arial,sans-serif;color:#f0f3e9;margin:0;text-shadow:0 1px 8px #111b12}
+.drub-coastal-rail>p strong{font-weight:550;color:#f0f3e9}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions{width:min(36%,254px);margin:0;flex:none}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button{min-height:55px;animation:none;border-radius:12px!important;background:#f5f6ec!important;color:#1f3829!important;border:1px solid #f5f6ec!important;box-shadow:0 6px 28px #10201525;text-transform:none;font-size:13px;font-weight:650;letter-spacing:-.015em}
+body.showreel-page.webstudio-page .drub-coastal-hero .drub-hero-action .drub-hero-action-icon{background:#263b2d;color:#eef6e6;border-color:#263b2d}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button:is(:hover,:focus-visible){background:#dcebcf!important;border-color:#dcebcf!important;transform:translateY(-3px)}
+body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button:active{transform:scale(.97)}
+body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{z-index:3;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));width:45px;height:45px;min-width:45px;box-shadow:0 0 0 6px #101b1630!important}
+@media(prefers-reduced-motion:no-preference){html:not(.drub-intro-active) .drub-coastal-hero .drub-title-first{animation:drubCoastalType .85s cubic-bezier(.16,1,.3,1) .18s both}html:not(.drub-intro-active) .drub-coastal-hero .drub-title-online{animation:drubCoastalType .95s cubic-bezier(.16,1,.3,1) .31s both}html:not(.drub-intro-active) .drub-coastal-hero .drub-title-smoel{animation:drubCoastalType 1.15s cubic-bezier(.16,1,.3,1) .42s both}html:not(.drub-intro-active) .drub-coastal-rail::before{animation:drubCoastalRule 1.15s cubic-bezier(.15,.7,.2,1) .57s both}@keyframes drubCoastalType{from{opacity:0;transform:translate3d(0,.19em,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes drubCoastalRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+@media(max-width:850px){body.showreel-page.webstudio-page .drub-coastal-hero{padding:105px 7vw 100px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(70px,12vw,115px)!important}.drub-coastal-frame{inset:75px 4vw 28px}}
+@media(max-width:640px){body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{min-height:100svh!important;padding:100px 8vw max(85px,calc(env(safe-area-inset-bottom) + 62px));align-items:center}.drub-coastal-frame{inset:73px 4vw 24px}.drub-coastal-frame i{width:13px;height:13px}body.showreel-page.webstudio-page .drub-coastal-hero::before{background:linear-gradient(180deg,#10191096 0%,#1019105f 28%,#10191079 64%,#101910bb 100%)}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{gap:26px}body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{font-size:9px!important;letter-spacing:.1em;margin-bottom:19px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(66px,18.3vw,112px)!important;gap:10px}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{font-size:.46em;line-height:1.04}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{display:grid;grid-template-columns:max-content auto;justify-content:start;align-items:baseline;column-gap:.07em;row-gap:.015em}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-online{grid-column:1/-1;font-size:1.04em;line-height:.88}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-smoel{grid-column:1;line-height:.9}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-hero-smiley{grid-column:2;font-size:.29em!important;margin-top:.03em}.drub-coastal-rail{gap:12px;align-items:flex-start;flex-direction:column;padding-top:15px}.drub-coastal-rail>p{font-size:12px;line-height:1.4}.drub-coastal-rail>p br{display:none}.drub-coastal-rail>p strong{font-weight:400}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions{width:min(100%,222px)}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button{min-height:47px;font-size:12px}body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{width:40px;height:40px;min-width:40px;bottom:25px}}
+@media(max-width:350px){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(59px,18vw,65px)!important}}
+@media(max-height:540px) and (orientation:landscape){body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{padding:78px 7vw 67px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(48px,9vw,95px)!important}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{gap:17px}body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{margin-bottom:10px}.drub-coastal-rail{padding-top:10px}.drub-coastal-frame{inset:65px 4vw 16px}body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{bottom:18px;width:36px;height:36px;min-width:36px}}
+@media(prefers-reduced-motion:reduce){.drub-coastal-light{display:none}.drub-coastal-hero *, .drub-coastal-hero *::before,.drub-coastal-hero *::after{animation:none!important;transition:none!important}}
 </style></head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -973,18 +1011,20 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
     </section>
   </div>
 <main id="home">
-<section class="web-hero">
+<section class="web-hero drub-coastal-hero" aria-labelledby="drub-coastal-title">
 <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
-<div class="web-hero-grid"><p class="web-kicker"><span></span> DRUB® · Webdesign & websitebouw</p>
-<h1 class="drub-editorial-title"><span class="drub-title-first">Geef je bedrijf</span>
-<em class="drub-title-second"><span class="drub-title-online">online</span> <span class="drub-title-smoel">smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
-
-<div class="web-hero-actions">
+<div class="drub-coastal-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="drub-coastal-light" aria-hidden="true"></div>
+<div class="web-hero-grid">
+ <div class="drub-coastal-composition">
+  <p class="web-kicker"><span></span> DRUB® · Webdesign &amp; websitebouw</p>
+  <h1 class="drub-editorial-title" id="drub-coastal-title"><span class="drub-title-first">Geef je bedrijf</span><em class="drub-title-second"><span class="drub-title-online">online</span> <span class="drub-title-smoel">smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+ </div>
+ <div class="drub-coastal-rail"><p>Onafhankelijke webstudio<br><strong>uit Katwijk aan Zee.</strong></p><div class="web-hero-actions">
  <a class="web-button drub-hero-action" href="projecten.html"><span class="drub-hero-action-label">Bekijk projecten</span><span class="drub-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-</div>
+</div></div>
 </div>
 <a class="hero-scroll-link drub-arrow-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-
 </section>
 
 <section class="drub-iphone-cinema" id="volgende-sectie" aria-labelledby="drub-iphone-cinema-title">
@@ -1391,4 +1431,6 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
  };
  range.addEventListener("input",draw);range.addEventListener("change",draw);draw();
 })();
+</script><script id="drub-coastal-pointer">
+(()=>{const hero=document.querySelector(".drub-coastal-hero");if(!hero||!matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)return;let frame=0,x=50,y=42;function paint(){frame=0;hero.style.setProperty("--hero-x",x+"%");hero.style.setProperty("--hero-y",y+"%")}function queue(){if(!frame)frame=requestAnimationFrame(paint)}hero.addEventListener("pointermove",e=>{const box=hero.getBoundingClientRect();x=Math.max(0,Math.min(100,(e.clientX-box.left)/box.width*100));y=Math.max(0,Math.min(100,(e.clientY-box.top)/box.height*100));queue()},{passive:true});hero.addEventListener("pointerleave",()=>{x=50;y=42;queue()})})();
 </script></body></html>
