@@ -934,73 +934,77 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
  .drub-cinema-ready .drub-compare-range-row input{height:36px}
  body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-top:4px;font-size:9px}
 }
-</style><style id="drub-coastal-hero-redesign">
-/* A coastal editorial cover: the actual moving landscape stays the artwork. */
-body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{--frame-inset:clamp(20px,4vw,70px);--hero-x:50%;--hero-y:42%;min-height:100vh!important;min-height:100svh!important;display:grid;grid-template-columns:1fr;grid-template-rows:1fr;align-items:center;gap:0;box-sizing:border-box;padding:clamp(104px,13vh,145px) max(7vw,calc((100vw - 1510px)/2)) clamp(92px,12vh,132px);isolation:isolate;overflow:hidden;color:#f6f7ed}
-body.showreel-page.webstudio-page .drub-coastal-hero::before{display:block!important;z-index:0;background:linear-gradient(180deg,#0b1611a6 0%,#101b1455 25%,#101a126e 59%,#0b1611cb 100%),linear-gradient(90deg,#0d18125c 0%,#111b1425 66%,#16221930 100%)}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-ocean{z-index:-1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;pointer-events:none}
-.drub-coastal-light{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at var(--hero-x) var(--hero-y),#d4e5ac14 0%,transparent 42%);opacity:.85}
-.drub-coastal-frame{position:absolute;z-index:1;inset:clamp(78px,11vh,106px) var(--frame-inset) clamp(27px,4vh,46px);border:1px solid #e8eee52b;border-radius:4px;pointer-events:none}
-.drub-coastal-frame i{position:absolute;width:18px;height:18px;border:0 solid #dfe9d7a8}
-.drub-coastal-frame i:nth-child(1){left:-1px;top:-1px;border-top-width:1px;border-left-width:1px}
-.drub-coastal-frame i:nth-child(2){right:-1px;top:-1px;border-top-width:1px;border-right-width:1px}
-.drub-coastal-frame i:nth-child(3){left:-1px;bottom:-1px;border-bottom-width:1px;border-left-width:1px}
-.drub-coastal-frame i:nth-child(4){right:-1px;bottom:-1px;border-bottom-width:1px;border-right-width:1px}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{max-width:1510px;width:100%;min-width:0;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;gap:clamp(24px,5vh,54px);color:#f6f7ed}
-.drub-coastal-composition{width:100%;min-width:0}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{display:flex;align-items:center;gap:10px;font:650 10px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f0f3e7!important;margin:0 0 clamp(16px,3vh,32px);text-shadow:0 1px 5px #0e1710}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker span{width:7px;height:7px;flex:none;border-radius:50%;background:#c9e6a7!important;box-shadow:0 0 0 4px #dcebcf30}
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{display:flex;flex-direction:column;gap:clamp(7px,1vw,17px);width:100%;max-width:none;margin:0;color:#f6f7ed!important;font:600 clamp(75px,11.3vw,182px)/.93 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.08em!important;text-align:left;text-shadow:none}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{display:block;width:auto;max-width:none;font:500 .47em/1.04 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.065em;white-space:normal;color:#f6f7ed;text-shadow:0 3px 22px #1421154a}
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{display:flex;align-items:baseline;justify-content:flex-start;gap:.07em;margin:0;width:100%;max-width:100%;padding:0;font:inherit!important;letter-spacing:inherit!important;line-height:.98!important;white-space:nowrap;position:relative;color:#f0f3e3!important;text-shadow:none}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-online{font:600 italic 1.03em/.85 "Cormorant Garamond",Georgia,serif;letter-spacing:-.075em;color:#e3efcd;text-shadow:0 2px 20px #121e1655}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-smoel{font:800 1.04em/.91 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.095em;color:#f4f4e7;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 3px 24px #111c1450;position:relative}
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-hero-smiley{align-self:flex-start;margin:.06em 0 0 .025em;color:#e0eec7;font:550 .36em/1.1 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.09em!important;text-shadow:0 2px 12px #142215}
-.drub-coastal-rail{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #eff4dc80;padding-top:clamp(15px,2.4vh,25px);position:relative}
-.drub-coastal-rail::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:linear-gradient(90deg,#eaf5d4,transparent 58%);transform-origin:left center;pointer-events:none}
-.drub-coastal-rail>p{font:400 14px/1.48 Inter,Arial,sans-serif;color:#f0f3e9;margin:0;text-shadow:0 1px 8px #111b12}
-.drub-coastal-rail>p strong{font-weight:550;color:#f0f3e9}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions{width:min(36%,254px);margin:0;flex:none}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button{min-height:55px;animation:none;border-radius:12px!important;background:#f5f6ec!important;color:#1f3829!important;border:1px solid #f5f6ec!important;box-shadow:0 6px 28px #10201525;text-transform:none;font-size:13px;font-weight:650;letter-spacing:-.015em}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-hero-action .drub-hero-action-icon{background:#263b2d;color:#eef6e6;border-color:#263b2d}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button:is(:hover,:focus-visible){background:#dcebcf!important;border-color:#dcebcf!important;transform:translateY(-3px)}
-body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button:active{transform:scale(.97)}
-body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{z-index:3;bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px));width:45px;height:45px;min-width:45px;box-shadow:0 0 0 6px #101b1630!important}
-@media(prefers-reduced-motion:no-preference){html:not(.drub-intro-active) .drub-coastal-hero .drub-title-first{animation:drubCoastalType .85s cubic-bezier(.16,1,.3,1) .18s both}html:not(.drub-intro-active) .drub-coastal-hero .drub-title-online{animation:drubCoastalType .95s cubic-bezier(.16,1,.3,1) .31s both}html:not(.drub-intro-active) .drub-coastal-hero .drub-title-smoel{animation:drubCoastalType 1.15s cubic-bezier(.16,1,.3,1) .42s both}html:not(.drub-intro-active) .drub-coastal-rail::before{animation:drubCoastalRule 1.15s cubic-bezier(.15,.7,.2,1) .57s both}@keyframes drubCoastalType{from{opacity:0;transform:translate3d(0,.19em,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes drubCoastalRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
-@media(max-width:850px){body.showreel-page.webstudio-page .drub-coastal-hero{padding:105px 7vw 100px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(70px,12vw,115px)!important}.drub-coastal-frame{inset:75px 4vw 28px}}
-@media(max-width:640px){body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{min-height:100svh!important;padding:100px 8vw max(85px,calc(env(safe-area-inset-bottom) + 62px));align-items:center}.drub-coastal-frame{inset:73px 4vw 24px}.drub-coastal-frame i{width:13px;height:13px}body.showreel-page.webstudio-page .drub-coastal-hero::before{background:linear-gradient(180deg,#10191096 0%,#1019105f 28%,#10191079 64%,#101910bb 100%)}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{gap:26px}body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{font-size:9px!important;letter-spacing:.1em;margin-bottom:19px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(66px,18.3vw,112px)!important;gap:10px}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{font-size:.46em;line-height:1.04}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{display:grid;grid-template-columns:max-content auto;justify-content:start;align-items:baseline;column-gap:.07em;row-gap:.015em}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-online{grid-column:1/-1;font-size:1.04em;line-height:.88}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-smoel{grid-column:1;line-height:.9}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-hero-smiley{grid-column:2;font-size:.29em!important;margin-top:.03em}.drub-coastal-rail{gap:12px;align-items:flex-start;flex-direction:column;padding-top:15px}.drub-coastal-rail>p{font-size:12px;line-height:1.4}.drub-coastal-rail>p br{display:none}.drub-coastal-rail>p strong{font-weight:400}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions{width:min(100%,222px)}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-actions>.drub-hero-action.web-button{min-height:47px;font-size:12px}body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{width:40px;height:40px;min-width:40px;bottom:25px}}
-@media(max-width:350px){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(59px,18vw,65px)!important}}
-@media(max-height:540px) and (orientation:landscape){body.showreel-page.webstudio-page .web-hero.drub-coastal-hero{padding:78px 7vw 67px}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(48px,9vw,95px)!important}body.showreel-page.webstudio-page .drub-coastal-hero .web-hero-grid{gap:17px}body.showreel-page.webstudio-page .drub-coastal-hero .web-kicker{margin-bottom:10px}.drub-coastal-rail{padding-top:10px}.drub-coastal-frame{inset:65px 4vw 16px}body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{bottom:18px;width:36px;height:36px;min-width:36px}}
-@media(prefers-reduced-motion:reduce){.drub-coastal-light{display:none}.drub-coastal-hero *, .drub-coastal-hero *::before,.drub-coastal-hero *::after{animation:none!important;transition:none!important}}
-
-/* Quieter typography: one clean family, restrained weight and spacing. */
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-family:"Inter Tight",Inter,Arial,sans-serif!important;font-weight:500!important;font-size:clamp(72px,10.2vw,164px)!important;letter-spacing:-.06em!important;line-height:1!important;gap:12px}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{font:500 .49em/1.1 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.045em;text-shadow:0 2px 12px #111c1445}
-body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-online,body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-smoel{font:500 1em/1 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.065em;color:#e3efcd;text-shadow:0 2px 16px #111c1445}
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{font-style:normal!important;gap:.12em;line-height:1!important}
-body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-hero-smiley{font-weight:400!important;font-size:.29em!important;letter-spacing:-.04em!important;align-self:baseline;margin:0}
-@media(max-width:850px){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(64px,11.5vw,104px)!important}}
-@media(max-width:640px){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(58px,16.3vw,97px)!important;gap:8px}body.showreel-page.webstudio-page .drub-coastal-hero .drub-title-first{font-size:.52em}body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title .drub-title-second{row-gap:0;column-gap:.07em}}
-@media(max-width:350px){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(50px,16vw,58px)!important}}
-@media(max-height:540px) and (orientation:landscape){body.showreel-page.webstudio-page .drub-coastal-hero h1.drub-editorial-title{font-size:clamp(45px,8.5vw,90px)!important}}
 </style>
-<style id="drub-coastal-wave-design">
-/* An original, layered graphic inspired by the undulating Katwijk dunes and sea. */
-.drub-coastal-hero .drub-coastal-wave{position:absolute;inset:auto 0 0;height:clamp(150px,33svh,310px);pointer-events:none;z-index:1;overflow:hidden;isolation:isolate}
-.drub-coastal-wave .drub-wave-layer,.drub-coastal-wave .drub-wave-contour{position:absolute;inset:0;pointer-events:none}
-.drub-coastal-wave .drub-wave-layer:nth-child(1){background:linear-gradient(112deg,#768777 0%,#8d9f86 32%,#b4c39d 68%,#d1d6b3 85%,#7d937b 100%);clip-path:polygon(0% 63%,1.5% 62.21%,3% 61.2%,4.5% 60.09%,6% 59.03%,7.5% 58.16%,9% 57.6%,10.5% 57.5%,12% 58%,13.63% 59.32%,15.25% 61.34%,16.88% 63.85%,18.5% 66.67%,20.13% 69.59%,21.75% 72.41%,23.38% 74.95%,25% 77%,26.88% 79.06%,28.75% 81.14%,30.63% 83.14%,32.5% 84.95%,34.38% 86.44%,36.25% 87.53%,38.13% 88.08%,40% 88%,41.88% 87.28%,43.75% 86.02%,45.63% 84.28%,47.5% 82.1%,49.38% 79.54%,51.25% 76.63%,53.13% 73.44%,55% 70%,56.5% 66.86%,58% 63.17%,59.5% 59.08%,61% 54.71%,62.5% 50.19%,64% 45.64%,65.5% 41.2%,67% 37%,68.38% 33.05%,69.75% 28.77%,71.13% 24.36%,72.5% 20.04%,73.88% 16.03%,75.25% 12.54%,76.63% 9.79%,78% 8%,79.25% 7.34%,80.5% 7.52%,81.75% 8.4%,83% 9.82%,84.25% 11.64%,85.5% 13.71%,86.75% 15.88%,88% 18%,89.5% 20.64%,91% 23.61%,92.5% 26.82%,94% 30.2%,95.5% 33.69%,97% 37.2%,98.5% 40.66%,100% 44%,100% 100%,0 100%)}
-.drub-coastal-wave .drub-wave-layer:nth-child(2){background:linear-gradient(115deg,#344d40 0%,#5f7865 49%,#78917b 79%,#465f50 100%);clip-path:polygon(0% 77%,1.5% 75.84%,3% 74.44%,4.5% 72.96%,6% 71.52%,7.5% 70.27%,9% 69.33%,10.5% 68.87%,12% 69%,13.63% 69.93%,15.25% 71.56%,16.88% 73.69%,18.5% 76.13%,20.13% 78.67%,21.75% 81.13%,23.38% 83.3%,25% 85%,26.88% 86.64%,28.75% 88.27%,30.63% 89.81%,32.5% 91.17%,34.38% 92.26%,36.25% 92.99%,38.13% 93.26%,40% 93%,41.88% 92.2%,43.75% 90.96%,45.63% 89.31%,47.5% 87.27%,49.38% 84.89%,51.25% 82.2%,53.13% 79.22%,55% 76%,56.5% 73.03%,58% 69.55%,59.5% 65.68%,61% 61.55%,62.5% 57.29%,64% 53.03%,65.5% 48.89%,67% 45%,68.38% 41.37%,69.75% 37.42%,71.13% 33.38%,72.5% 29.44%,73.88% 25.83%,75.25% 22.74%,76.63% 20.4%,78% 19%,79.25% 18.74%,80.5% 19.39%,81.75% 20.77%,83% 22.68%,84.25% 24.95%,85.5% 27.38%,86.75% 29.79%,88% 32%,89.5% 34.55%,91% 37.28%,92.5% 40.13%,94% 43.08%,95.5% 46.08%,97% 49.09%,98.5% 52.08%,100% 55%,100% 100%,0 100%)}
-.drub-coastal-wave .drub-wave-layer:nth-child(3){background:linear-gradient(118deg,#263a30 2%,#395547 61%,#516b57 80%,#293f34 100%);clip-path:polygon(0% 86%,1.5% 84.72%,3% 83.22%,4.5% 81.62%,6% 80.08%,7.5% 78.71%,9% 77.65%,10.5% 77.03%,12% 77%,13.63% 77.72%,15.25% 79.12%,16.88% 80.99%,18.5% 83.16%,20.13% 85.44%,21.75% 87.63%,23.38% 89.55%,25% 91%,26.88% 92.34%,28.75% 93.66%,30.63% 94.86%,32.5% 95.9%,34.38% 96.7%,36.25% 97.2%,38.13% 97.32%,40% 97%,41.88% 96.23%,43.75% 95.07%,45.63% 93.55%,47.5% 91.72%,49.38% 89.61%,51.25% 87.26%,53.13% 84.71%,55% 82%,56.5% 79.54%,58% 76.67%,59.5% 73.5%,61% 70.15%,62.5% 66.71%,64% 63.3%,65.5% 60.03%,67% 57%,68.38% 54.24%,69.75% 51.32%,71.13% 48.37%,72.5% 45.52%,73.88% 42.93%,75.25% 40.72%,76.63% 39.03%,78% 38%,79.25% 37.78%,80.5% 38.2%,81.75% 39.15%,83% 40.48%,84.25% 42.07%,85.5% 43.77%,86.75% 45.46%,88% 47%,89.5% 48.77%,91% 50.67%,92.5% 52.65%,94% 54.7%,95.5% 56.79%,97% 58.89%,98.5% 60.97%,100% 63%,100% 100%,0 100%)}
-.drub-coastal-wave .drub-wave-layer:nth-child(4){background:linear-gradient(110deg,#17241e 4%,#23382d 60%,#344b3b 80%,#1b2b23 100%);clip-path:polygon(0% 93%,1.5% 92.01%,3% 90.85%,4.5% 89.63%,6% 88.44%,7.5% 87.39%,9% 86.56%,10.5% 86.07%,12% 86%,13.63% 86.5%,15.25% 87.52%,16.88% 88.9%,18.5% 90.5%,20.13% 92.16%,21.75% 93.73%,23.38% 95.06%,25% 96%,26.88% 96.74%,28.75% 97.36%,30.63% 97.84%,32.5% 98.18%,34.38% 98.37%,36.25% 98.41%,38.13% 98.29%,40% 98%,41.88% 97.56%,43.75% 96.98%,45.63% 96.25%,47.5% 95.36%,49.38% 94.3%,51.25% 93.06%,53.13% 91.63%,55% 90%,56.5% 88.47%,58% 86.69%,59.5% 84.69%,61% 82.52%,62.5% 80.23%,64% 77.85%,65.5% 75.43%,67% 73%,68.38% 70.54%,69.75% 67.71%,71.13% 64.68%,72.5% 61.64%,73.88% 58.77%,75.25% 56.25%,76.63% 54.27%,78% 53%,79.25% 52.55%,80.5% 52.69%,81.75% 53.31%,83% 54.31%,84.25% 55.58%,85.5% 57.02%,86.75% 58.53%,88% 60%,89.5% 61.83%,91% 63.89%,92.5% 66.11%,94% 68.45%,95.5% 70.87%,97% 73.3%,98.5% 75.69%,100% 78%,100% 100%,0 100%)}
-.drub-coastal-wave .drub-wave-layer:nth-child(5){background:linear-gradient(180deg,#24382d,#101613 100%);clip-path:polygon(0% 97%,1.5% 96.72%,3% 96.38%,4.5% 96.03%,6% 95.69%,7.5% 95.39%,9% 95.15%,10.5% 95.01%,12% 95%,13.63% 95.15%,15.25% 95.45%,16.88% 95.86%,18.5% 96.33%,20.13% 96.82%,21.75% 97.29%,23.38% 97.7%,25% 98%,26.88% 98.25%,28.75% 98.48%,30.63% 98.67%,32.5% 98.83%,34.38% 98.95%,36.25% 99.01%,38.13% 99.03%,40% 99%,41.88% 98.95%,43.75% 98.9%,45.63% 98.83%,47.5% 98.7%,49.38% 98.48%,51.25% 98.15%,53.13% 97.66%,55% 97%,56.5% 96.31%,58% 95.47%,59.5% 94.49%,61% 93.39%,62.5% 92.18%,64% 90.86%,65.5% 89.47%,67% 88%,68.38% 86.42%,69.75% 84.51%,71.13% 82.42%,72.5% 80.28%,73.88% 78.23%,75.25% 76.41%,76.63% 74.95%,78% 74%,79.25% 73.61%,80.5% 73.59%,81.75% 73.89%,83% 74.44%,84.25% 75.18%,85.5% 76.07%,86.75% 77.02%,88% 78%,89.5% 79.27%,91% 80.73%,92.5% 82.33%,94% 84.03%,95.5% 85.8%,97% 87.58%,98.5% 89.32%,100% 91%,100% 100%,0 100%)}
-.drub-coastal-wave .drub-wave-contour:nth-child(6){background:linear-gradient(100deg,#dce4c333,#e2e8c996 44%,#f1efd0d9 77%,#d4e5bb55);clip-path:polygon(0% 63.7%,1.5% 62.91%,3% 61.9%,4.5% 60.79%,6% 59.73%,7.5% 58.86%,9% 58.3%,10.5% 58.2%,12% 58.7%,13.63% 60.02%,15.25% 62.04%,16.88% 64.55%,18.5% 67.37%,20.13% 70.29%,21.75% 73.11%,23.38% 75.65%,25% 77.7%,26.88% 79.76%,28.75% 81.84%,30.63% 83.84%,32.5% 85.65%,34.38% 87.14%,36.25% 88.23%,38.13% 88.78%,40% 88.7%,41.88% 87.98%,43.75% 86.72%,45.63% 84.98%,47.5% 82.8%,49.38% 80.24%,51.25% 77.33%,53.13% 74.14%,55% 70.7%,56.5% 67.56%,58% 63.87%,59.5% 59.78%,61% 55.41%,62.5% 50.89%,64% 46.34%,65.5% 41.9%,67% 37.7%,68.38% 33.75%,69.75% 29.47%,71.13% 25.06%,72.5% 20.74%,73.88% 16.73%,75.25% 13.24%,76.63% 10.49%,78% 8.7%,79.25% 8.04%,80.5% 8.22%,81.75% 9.1%,83% 10.52%,84.25% 12.34%,85.5% 14.41%,86.75% 16.58%,88% 18.7%,89.5% 21.34%,91% 24.31%,92.5% 27.52%,94% 30.9%,95.5% 34.39%,97% 37.9%,98.5% 41.36%,100% 44.7%,100% 45.35%,98.5% 42.01%,97% 38.55%,95.5% 35.04%,94% 31.55%,92.5% 28.17%,91% 24.96%,89.5% 21.99%,88% 19.35%,86.75% 17.23%,85.5% 15.06%,84.25% 12.99%,83% 11.17%,81.75% 9.75%,80.5% 8.87%,79.25% 8.69%,78% 9.35%,76.63% 11.14%,75.25% 13.89%,73.88% 17.38%,72.5% 21.39%,71.13% 25.71%,69.75% 30.12%,68.38% 34.4%,67% 38.35%,65.5% 42.55%,64% 46.99%,62.5% 51.54%,61% 56.06%,59.5% 60.43%,58% 64.52%,56.5% 68.21%,55% 71.35%,53.13% 74.79%,51.25% 77.98%,49.38% 80.89%,47.5% 83.45%,45.63% 85.63%,43.75% 87.37%,41.88% 88.63%,40% 89.35%,38.13% 89.43%,36.25% 88.88%,34.38% 87.79%,32.5% 86.3%,30.63% 84.49%,28.75% 82.49%,26.88% 80.41%,25% 78.35%,23.38% 76.3%,21.75% 73.76%,20.13% 70.94%,18.5% 68.02%,16.88% 65.2%,15.25% 62.69%,13.63% 60.67%,12% 59.35%,10.5% 58.85%,9% 58.95%,7.5% 59.51%,6% 60.38%,4.5% 61.44%,3% 62.55%,1.5% 63.56%,0% 64.35%)}
-.drub-coastal-wave .drub-wave-contour:nth-child(7){background:linear-gradient(100deg,#b2c7af22,#d0dfb83a 48%,#e0e9cb9a 77%,#d4e5bb22);clip-path:polygon(0% 78.3%,1.5% 77.14%,3% 75.74%,4.5% 74.26%,6% 72.82%,7.5% 71.57%,9% 70.63%,10.5% 70.17%,12% 70.3%,13.63% 71.23%,15.25% 72.86%,16.88% 74.99%,18.5% 77.43%,20.13% 79.97%,21.75% 82.43%,23.38% 84.6%,25% 86.3%,26.88% 87.94%,28.75% 89.57%,30.63% 91.11%,32.5% 92.47%,34.38% 93.56%,36.25% 94.29%,38.13% 94.56%,40% 94.3%,41.88% 93.5%,43.75% 92.26%,45.63% 90.61%,47.5% 88.57%,49.38% 86.19%,51.25% 83.5%,53.13% 80.52%,55% 77.3%,56.5% 74.33%,58% 70.85%,59.5% 66.98%,61% 62.85%,62.5% 58.59%,64% 54.33%,65.5% 50.19%,67% 46.3%,68.38% 42.67%,69.75% 38.72%,71.13% 34.68%,72.5% 30.74%,73.88% 27.13%,75.25% 24.04%,76.63% 21.7%,78% 20.3%,79.25% 20.04%,80.5% 20.69%,81.75% 22.07%,83% 23.98%,84.25% 26.25%,85.5% 28.68%,86.75% 31.09%,88% 33.3%,89.5% 35.85%,91% 38.58%,92.5% 41.43%,94% 44.38%,95.5% 47.38%,97% 50.39%,98.5% 53.38%,100% 56.3%,100% 56.72%,98.5% 53.8%,97% 50.81%,95.5% 47.8%,94% 44.8%,92.5% 41.85%,91% 39%,89.5% 36.27%,88% 33.72%,86.75% 31.51%,85.5% 29.1%,84.25% 26.67%,83% 24.4%,81.75% 22.49%,80.5% 21.11%,79.25% 20.46%,78% 20.72%,76.63% 22.12%,75.25% 24.46%,73.88% 27.55%,72.5% 31.16%,71.13% 35.1%,69.75% 39.14%,68.38% 43.09%,67% 46.72%,65.5% 50.61%,64% 54.75%,62.5% 59.01%,61% 63.27%,59.5% 67.4%,58% 71.27%,56.5% 74.75%,55% 77.72%,53.13% 80.94%,51.25% 83.92%,49.38% 86.61%,47.5% 88.99%,45.63% 91.03%,43.75% 92.68%,41.88% 93.92%,40% 94.72%,38.13% 94.98%,36.25% 94.71%,34.38% 93.98%,32.5% 92.89%,30.63% 91.53%,28.75% 89.99%,26.88% 88.36%,25% 86.72%,23.38% 85.02%,21.75% 82.85%,20.13% 80.39%,18.5% 77.85%,16.88% 75.41%,15.25% 73.28%,13.63% 71.65%,12% 70.72%,10.5% 70.59%,9% 71.05%,7.5% 71.99%,6% 73.24%,4.5% 74.68%,3% 76.16%,1.5% 77.56%,0% 78.72%)}
-.drub-coastal-wave .drub-wave-contour:nth-child(8){background:linear-gradient(100deg,transparent,#a8be9f60 64%,#c2d2b37a 80%,transparent);clip-path:polygon(0% 87.6%,1.5% 86.32%,3% 84.82%,4.5% 83.22%,6% 81.67%,7.5% 80.31%,9% 79.25%,10.5% 78.63%,12% 78.6%,13.63% 79.32%,15.25% 80.72%,16.88% 82.59%,18.5% 84.76%,20.13% 87.04%,21.75% 89.23%,23.38% 91.15%,25% 92.6%,26.88% 93.94%,28.75% 95.26%,30.63% 96.46%,32.5% 97.5%,34.38% 98.3%,36.25% 98.8%,38.13% 98.92%,40% 98.6%,41.88% 97.83%,43.75% 96.67%,45.63% 95.15%,47.5% 93.32%,49.38% 91.21%,51.25% 88.86%,53.13% 86.31%,55% 83.6%,56.5% 81.14%,58% 78.27%,59.5% 75.1%,61% 71.75%,62.5% 68.31%,64% 64.9%,65.5% 61.63%,67% 58.6%,68.38% 55.84%,69.75% 52.92%,71.13% 49.97%,72.5% 47.12%,73.88% 44.53%,75.25% 42.32%,76.63% 40.63%,78% 39.6%,79.25% 39.38%,80.5% 39.8%,81.75% 40.75%,83% 42.08%,84.25% 43.67%,85.5% 45.37%,86.75% 47.06%,88% 48.6%,89.5% 50.37%,91% 52.27%,92.5% 54.25%,94% 56.3%,95.5% 58.39%,97% 60.49%,98.5% 62.57%,100% 64.6%,100% 65%,98.5% 62.97%,97% 60.89%,95.5% 58.79%,94% 56.7%,92.5% 54.65%,91% 52.67%,89.5% 50.77%,88% 49%,86.75% 47.46%,85.5% 45.77%,84.25% 44.07%,83% 42.48%,81.75% 41.15%,80.5% 40.2%,79.25% 39.78%,78% 40%,76.63% 41.03%,75.25% 42.72%,73.88% 44.93%,72.5% 47.52%,71.13% 50.37%,69.75% 53.32%,68.38% 56.24%,67% 59%,65.5% 62.03%,64% 65.3%,62.5% 68.71%,61% 72.15%,59.5% 75.5%,58% 78.67%,56.5% 81.54%,55% 84%,53.13% 86.71%,51.25% 89.26%,49.38% 91.61%,47.5% 93.72%,45.63% 95.55%,43.75% 97.07%,41.88% 98.23%,40% 99%,38.13% 99.32%,36.25% 99.2%,34.38% 98.7%,32.5% 97.9%,30.63% 96.86%,28.75% 95.66%,26.88% 94.34%,25% 93%,23.38% 91.55%,21.75% 89.63%,20.13% 87.44%,18.5% 85.16%,16.88% 82.99%,15.25% 81.12%,13.63% 79.72%,12% 79%,10.5% 79.03%,9% 79.65%,7.5% 80.71%,6% 82.08%,4.5% 83.62%,3% 85.22%,1.5% 86.72%,0% 88%)}
-.drub-coastal-wave .drub-wave-contour:nth-child(9){background:linear-gradient(100deg,transparent,#a4b99e44 56%,#d5e0bb68 80%,transparent);clip-path:polygon(0% 94.45%,1.5% 93.46%,3% 92.3%,4.5% 91.08%,6% 89.89%,7.5% 88.84%,9% 88.01%,10.5% 87.52%,12% 87.45%,13.63% 87.95%,15.25% 88.97%,16.88% 90.35%,18.5% 91.95%,20.13% 93.61%,21.75% 95.18%,23.38% 96.51%,25% 97.45%,26.88% 98.19%,28.75% 98.81%,30.63% 99.29%,32.5% 99.63%,34.38% 99.82%,36.25% 99.86%,38.13% 99.74%,40% 99.45%,41.88% 99.01%,43.75% 98.43%,45.63% 97.7%,47.5% 96.81%,49.38% 95.75%,51.25% 94.51%,53.13% 93.08%,55% 91.45%,56.5% 89.92%,58% 88.14%,59.5% 86.14%,61% 83.97%,62.5% 81.68%,64% 79.3%,65.5% 76.88%,67% 74.45%,68.38% 71.99%,69.75% 69.16%,71.13% 66.13%,72.5% 63.09%,73.88% 60.22%,75.25% 57.7%,76.63% 55.72%,78% 54.45%,79.25% 54%,80.5% 54.14%,81.75% 54.76%,83% 55.76%,84.25% 57.03%,85.5% 58.47%,86.75% 59.98%,88% 61.45%,89.5% 63.28%,91% 65.34%,92.5% 67.56%,94% 69.9%,95.5% 72.32%,97% 74.75%,98.5% 77.14%,100% 79.45%,100% 79.85%,98.5% 77.54%,97% 75.15%,95.5% 72.72%,94% 70.3%,92.5% 67.96%,91% 65.74%,89.5% 63.68%,88% 61.85%,86.75% 60.38%,85.5% 58.87%,84.25% 57.43%,83% 56.16%,81.75% 55.16%,80.5% 54.54%,79.25% 54.4%,78% 54.85%,76.63% 56.12%,75.25% 58.1%,73.88% 60.62%,72.5% 63.49%,71.13% 66.53%,69.75% 69.56%,68.38% 72.39%,67% 74.85%,65.5% 77.28%,64% 79.7%,62.5% 82.08%,61% 84.37%,59.5% 86.54%,58% 88.54%,56.5% 90.32%,55% 91.85%,53.13% 93.48%,51.25% 94.91%,49.38% 96.15%,47.5% 97.21%,45.63% 98.1%,43.75% 98.83%,41.88% 99.41%,40% 99.85%,38.13% 100%,36.25% 100%,34.38% 100%,32.5% 100%,30.63% 99.69%,28.75% 99.21%,26.88% 98.59%,25% 97.85%,23.38% 96.91%,21.75% 95.58%,20.13% 94.01%,18.5% 92.35%,16.88% 90.75%,15.25% 89.37%,13.63% 88.35%,12% 87.85%,10.5% 87.92%,9% 88.41%,7.5% 89.24%,6% 90.3%,4.5% 91.48%,3% 92.7%,1.5% 93.86%,0% 94.85%)}
-.drub-coastal-wave::after{content:"";position:absolute;inset:auto 0 0;height:9%;background:linear-gradient(180deg,transparent,#101613);pointer-events:none}
-body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arrow-scroll{background:#101b16c9!important;backdrop-filter:blur(8px);border-color:#dbe7cf66!important;color:#f5f6ef!important}
-@media(max-width:640px){.drub-coastal-hero .drub-coastal-wave{height:clamp(105px,21svh,175px)}}
-@media(max-height:540px) and (orientation:landscape){.drub-coastal-hero .drub-coastal-wave{height:clamp(65px,18svh,105px)}}
+
+
+<style id="drub-exploded-hero-design">
+/* The first viewport is a fully independent, three-dimensional website composition. */
+body.showreel-page.webstudio-page .web-hero.drub-exploded-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;align-items:center;isolation:isolate;min-height:100vh!important;min-height:100svh!important;width:100%;margin:0;padding:clamp(98px,12vh,142px) clamp(24px,5.5vw,110px) clamp(78px,11vh,120px);box-sizing:border-box;overflow:hidden;background:radial-gradient(ellipse at 68% 42%,#344b38 0%,#202e25 35%,#141e18 71%,#101613 100%)!important;color:#eff3e8}
+body.showreel-page.webstudio-page .drub-exploded-hero::before,body.showreel-page.webstudio-page .drub-exploded-hero::after{display:none!important;content:none!important}
+.drub-exploded-layout{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(18px,2.4vw,48px);align-items:center;max-width:1640px;width:100%;margin:auto;min-width:0}
+.drub-exploded-copy{position:relative;z-index:2;min-width:0;padding-bottom:24px}
+.dx-kicker{display:flex;align-items:center;gap:9px;color:#cad9c5;font:600 10px/1.35 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin:0 0 24px}
+.dx-kicker>span{display:block;width:7px;height:7px;border-radius:50%;background:#c9e6a7;box-shadow:0 0 0 4px #c9e6a71c}
+body.showreel-page.webstudio-page .web-hero.drub-exploded-hero h1#drub-exploded-title{font:500 clamp(48px,5.7vw,100px)/1.01 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.071em!important;max-width:none;margin:0 0 24px;color:#f5f6ef!important;text-shadow:none;text-wrap:initial}
+body.showreel-page.webstudio-page .web-hero.drub-exploded-hero h1#drub-exploded-title em{font:inherit!important;letter-spacing:inherit!important;color:#cfe4b9!important;text-shadow:none;white-space:nowrap}
+.dx-copy{color:#bac7b8;font:400 clamp(14px,1.17vw,17px)/1.6 Inter,Arial,sans-serif;margin:0 0 27px;max-width:330px}
+.dx-projects{display:inline-flex;align-items:center;gap:24px;min-height:54px;padding:8px 10px 8px 20px;box-sizing:border-box;background:#e8eddf;color:#1b2c20!important;border:1px solid #e8eddf;border-radius:12px;font:650 13px/1 Inter,Arial,sans-serif;text-decoration:none!important;transition:background .22s,transform .25s cubic-bezier(.2,.8,.2,1.3)}
+.dx-projects span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#233b2b;color:#e8eddf}
+.dx-projects svg,.dx-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.dx-projects:hover{background:#d0e6b9;transform:translateY(-3px)}.dx-projects:active{transform:scale(.97)}
+.dx-figure{width:100%;min-width:0;position:relative;align-self:center}
+.dx-scene{position:relative;width:100%;aspect-ratio:1.17;container-type:inline-size;isolation:isolate;perspective:1000px;display:grid;place-items:center}
+.dx-grid,.dx-halo{position:absolute;inset:0;pointer-events:none}
+.dx-grid{background-image:linear-gradient(#c9e6b50c 1px,transparent 1px),linear-gradient(90deg,#c9e6b50c 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000 17%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,#000 17%,transparent 73%)}
+.dx-halo{inset:9% 0 5%;border-radius:50%;background:radial-gradient(ellipse,#b6d59a13 0%,#93b8970a 40%,transparent 66%);box-shadow:none}
+.dx-world{--u:1cqw;position:relative;width:76%;aspect-ratio:1.45;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-7deg);transition:transform 1.8s cubic-bezier(.22,.75,.22,1);font:500 calc(var(--u)*1.65)/1.22 Inter,Arial,sans-serif;color:#203326}
+.dx-scene[data-view="exploded"] .dx-world{transform:translateY(2%) rotateX(23deg) rotateY(-18deg) rotateZ(-6deg)}
+.dx-under,.dx-browser{position:absolute;inset:0;border-radius:calc(var(--u)*1.35);box-sizing:border-box;transition:transform 1.8s cubic-bezier(.22,.75,.22,1),opacity 1.8s}
+.dx-under-back{background:#7a9a6c38;border:1px solid #b5ce9d55;transform:translate3d(0,0,-12px);opacity:0}
+.dx-under-front{background:#718b6d56;border:1px solid #c5d5b66e;transform:translate3d(0,0,-6px);opacity:0}
+.dx-scene[data-view="exploded"] .dx-under-back{transform:translate3d(calc(var(--u)*2),calc(var(--u)*7),-55px);opacity:.85}
+.dx-scene[data-view="exploded"] .dx-under-front{transform:translate3d(calc(var(--u)*1.1),calc(var(--u)*3.7),-28px);opacity:.85}
+.dx-browser{background:#e8e8db;border:1px solid #e5efd3;box-shadow:0 20px 46px #0a110e99,0 1px 0 #f7faec inset}
+.dx-browser-toolbar{position:absolute;left:0;right:0;top:0;height:8.6%;display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:#d3d9cd;border-radius:calc(var(--u)*1.22) calc(var(--u)*1.22) 0 0;border-bottom:1px solid #c0c9bc;font-size:calc(var(--u)*1.35);color:#51664f}
+.dx-dots{display:flex;gap:calc(var(--u)*.5)}.dx-dots i{width:calc(var(--u)*.7);aspect-ratio:1;border-radius:50%;background:#7e937a}.dx-dots i:nth-child(2){opacity:.65}.dx-dots i:nth-child(3){opacity:.4}
+.dx-address{background:#e8ebdf;width:43%;border-radius:4px;padding:calc(var(--u)*.38);text-align:center;white-space:nowrap;overflow:hidden}.dx-address span{font-size:.8em;margin-right:.25em}.dx-tools{font-weight:800;letter-spacing:.12em}
+.dx-guide{position:absolute;border:1px dashed #82917c90;border-radius:calc(var(--u)*.55);box-sizing:border-box;opacity:0;transition:opacity 1.4s}
+.dx-scene[data-view="exploded"] .dx-guide{opacity:1}
+.dx-guide-nav,.dx-nav{left:4%;top:12%;width:92%;height:13%}
+.dx-guide-heading,.dx-headline{left:4%;top:28%;width:41%;height:43%}
+.dx-guide-photo,.dx-photo{left:48%;top:28%;width:48%;height:53%}
+.dx-guide-button,.dx-mock-cta{left:4%;top:73%;width:40%;height:8%}
+.dx-guide-bottom,.dx-bottom{left:4%;top:86%;width:92%;height:10%}
+.dx-piece{position:absolute;box-sizing:border-box;border-radius:calc(var(--u)*.63);transform:translate3d(0,0,1px);transition:transform 1.8s cubic-bezier(.22,.75,.22,1),box-shadow 1.5s,background-color 1.5s;backface-visibility:hidden}
+.dx-scene[data-view="exploded"] .dx-piece{box-shadow:0 14px 28px #15251c58,0 1px 0 #f1f3e9a6 inset}
+.dx-nav{display:flex;align-items:center;justify-content:space-between;background:#eff0e5;padding:0 3.3%;font-size:calc(var(--u)*1.18);white-space:nowrap}
+.dx-nav b{font:600 calc(var(--u)*2.8)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.075em}.dx-nav b i{font-weight:400;font-style:normal;color:#758b65}.dx-nav b span{font-size:.56em;vertical-align:top;margin-left:.1em}.dx-nav small{font-size:inherit;color:#55614d}.dx-mini-menu{display:grid;gap:3px;width:calc(var(--u)*2.6)}.dx-mini-menu i{height:1px;background:#344934}
+.dx-headline{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.1);background:#e8e8db;padding:0 0 0 2.5%}
+.dx-headline small{font-size:calc(var(--u)*1.05);font-weight:650;letter-spacing:.14em;color:#63745b;white-space:nowrap}
+.dx-headline strong{font:550 calc(var(--u)*5.35)/.92 "Inter Tight",Inter,sans-serif;letter-spacing:-.09em}
+.dx-headline strong em{font:400 italic 1em/.95 "Cormorant Garamond",Georgia,serif;color:#5a794e;letter-spacing:-.06em}.dx-headline>span{font-size:calc(var(--u)*1.45);color:#67735d;white-space:nowrap}
+.dx-photo{overflow:hidden;background:#6c8c59;display:flex;align-items:flex-end;box-shadow:inset 0 0 0 1px #dce5ca}
+.dx-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;filter:saturate(.88)}
+.dx-photo-caption{position:relative;color:#fff;background:linear-gradient(transparent,#172c1bb5);padding:11% 6% 5%;width:100%;font-size:calc(var(--u)*1.38);font-weight:500;letter-spacing:.015em}
+.dx-mock-cta{display:flex;align-items:center;justify-content:space-between;background:#36543c;color:#f0f3e6;padding:0 2.8%;font-size:calc(var(--u)*1.4);white-space:nowrap;font-weight:600}.dx-mock-cta span{font-size:1.3em}
+.dx-bottom{display:flex;align-items:center;gap:3%;padding:0 3%;background:#d1dac4;font-size:calc(var(--u)*1.5)}.dx-bottom span{font-size:.8em;color:#67815e}.dx-bottom b{font-weight:550;letter-spacing:-.035em}.dx-bottom div{margin-left:auto;display:flex;gap:4px}.dx-bottom div i{width:calc(var(--u)*1.2);aspect-ratio:1;background:#7d9a72;border-radius:50%}.dx-bottom div i+ i{background:#b4c3a7}
+.dx-scene[data-view="exploded"] .dx-nav{transform:translate3d(calc(var(--u)*-1),calc(var(--u)*-8.6),58px)}
+.dx-scene[data-view="exploded"] .dx-headline{transform:translate3d(calc(var(--u)*-6.1),calc(var(--u)*-2),64px);background:#f1f0e5}
+.dx-scene[data-view="exploded"] .dx-photo{transform:translate3d(calc(var(--u)*7.4),calc(var(--u)*-5.3),88px)}
+.dx-scene[data-view="exploded"] .dx-mock-cta{transform:translate3d(calc(var(--u)*-6.2),calc(var(--u)*.9),73px)}
+.dx-scene[data-view="exploded"] .dx-bottom{transform:translate3d(calc(var(--u)*2.4),calc(var(--u)*6),42px)}
+.dx-figure-controls{display:flex;align-items:center;justify-content:space-between;width:82%;margin:-2% auto 0;gap:8px;position:relative;z-index:2;padding-top:13px;border-top:1px solid #c4d5b82b}
+.dx-status{display:flex;align-items:center;gap:8px;font:500 11px/1.3 Inter,Arial,sans-serif;color:#a6b8a2}
+.dx-status-dot{width:7px;height:7px;border-radius:50%;background:#a9d68e;box-shadow:0 0 0 4px #a9d68e19;flex:none}
+.dx-switch{display:flex;align-items:center;gap:8px;border:1px solid #d5e6ca55;background:#1a2c20;color:#dce9d5;border-radius:8px;min-height:39px;padding:7px 12px;font:550 11px/1.2 Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s}
+.dx-switch svg{width:16px;height:16px}.dx-switch:hover{background:#314b37}.dx-switch:active{background:#3a5841}
+.dx-projects:focus-visible,.dx-switch:focus-visible,.dx-scroll:focus-visible{outline:2px solid #e1efc9;outline-offset:4px}
+body.showreel-page.webstudio-page .web-hero.drub-exploded-hero .dx-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(20px,4vh,40px);width:45px;height:45px;min-width:45px;z-index:4}
+@media(min-width:861px) and (max-height:680px){body.showreel-page.webstudio-page .web-hero.drub-exploded-hero{padding-top:88px;padding-bottom:72px}.dx-figure{max-width:min(100%,75vh);justify-self:center}}
+@media(max-width:860px){body.showreel-page.webstudio-page .web-hero.drub-exploded-hero{padding:100px 6vw 82px;align-items:center}.drub-exploded-layout{grid-template-columns:minmax(0,1fr);gap:5px;max-width:590px}.drub-exploded-copy{padding:0}.dx-kicker{margin-bottom:13px}.dx-copy{margin-bottom:17px;font-size:14px}.dx-projects{min-height:44px;padding:5px 7px 5px 15px;gap:18px;font-size:12px}.dx-projects span{width:30px;height:30px}.dx-projects svg{width:15px;height:15px}body.showreel-page.webstudio-page .web-hero.drub-exploded-hero h1#drub-exploded-title{font-size:clamp(44px,9vw,66px)!important;margin:0 0 13px}.dx-scene{aspect-ratio:1.28;perspective:720px}.dx-world{width:75%}.dx-scene[data-view="exploded"] .dx-world{transform:translateY(3%) rotateX(18deg) rotateY(-11deg) rotateZ(-5deg)}.dx-figure-controls{width:100%;margin:0;min-height:37px;padding-top:9px}.dx-status{font-size:10px}.dx-switch{font-size:10px;min-height:34px;padding:6px 9px}.dx-scene[data-view="exploded"] .dx-nav{transform:translate3d(calc(var(--u)*-1),calc(var(--u)*-8),26px)}.dx-scene[data-view="exploded"] .dx-headline{transform:translate3d(calc(var(--u)*-5.5),calc(var(--u)*-2),35px)}.dx-scene[data-view="exploded"] .dx-photo{transform:translate3d(calc(var(--u)*6.5),calc(var(--u)*-5),44px)}.dx-scene[data-view="exploded"] .dx-mock-cta{transform:translate3d(calc(var(--u)*-5.5),calc(var(--u)*1.5),35px)}.dx-scene[data-view="exploded"] .dx-bottom{transform:translate3d(calc(var(--u)*2),calc(var(--u)*6),20px)}.dx-scene[data-view="exploded"] .dx-under-back{transform:translate3d(calc(var(--u)*2),calc(var(--u)*6),-27px)}.dx-scene[data-view="exploded"] .dx-under-front{transform:translate3d(calc(var(--u)*1),calc(var(--u)*3),-14px)}body.showreel-page.webstudio-page .web-hero.drub-exploded-hero .dx-scroll{width:38px;height:38px;min-width:38px;bottom:22px}}
+@media(min-width:550px) and (max-width:860px){.dx-figure{max-width:440px;margin:auto}}
+@media(max-width:390px){body.showreel-page.webstudio-page .web-hero.drub-exploded-hero{padding-top:86px;padding-bottom:69px}.dx-kicker{font-size:9px}.dx-copy{font-size:13px}.dx-scene{aspect-ratio:1.35}.dx-figure-controls{padding-top:6px}.dx-status{gap:5px}body.showreel-page.webstudio-page .web-hero.drub-exploded-hero h1#drub-exploded-title{font-size:clamp(39px,10.9vw,50px)!important}}
+@media(prefers-reduced-motion:reduce){.drub-exploded-hero *, .drub-exploded-hero *::before,.drub-exploded-hero *::after{transition:none!important;animation:none!important}}
 </style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
@@ -1041,21 +1045,37 @@ body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arro
     </section>
   </div>
 <main id="home">
-<section class="web-hero drub-coastal-hero" aria-labelledby="drub-coastal-title">
-<video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
-<div class="drub-coastal-wave" aria-hidden="true"><span class="drub-wave-layer"></span><span class="drub-wave-layer"></span><span class="drub-wave-layer"></span><span class="drub-wave-layer"></span><span class="drub-wave-layer"></span><span class="drub-wave-contour"></span><span class="drub-wave-contour"></span><span class="drub-wave-contour"></span><span class="drub-wave-contour"></span></div>
-<div class="drub-coastal-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="drub-coastal-light" aria-hidden="true"></div>
-<div class="web-hero-grid">
- <div class="drub-coastal-composition">
-  <p class="web-kicker"><span></span> DRUB® · Webdesign &amp; websitebouw</p>
-  <h1 class="drub-editorial-title" id="drub-coastal-title"><span class="drub-title-first">Geef je bedrijf</span><em class="drub-title-second"><span class="drub-title-online">online</span> <span class="drub-title-smoel">smoel</span> <span class="drub-hero-smiley" aria-hidden="true"><span class="drub-smiley-open">:)</span><span class="drub-smiley-wink">;)</span></span></em></h1>
+<section class="web-hero drub-exploded-hero" aria-labelledby="drub-exploded-title">
+ <div class="drub-exploded-layout">
+  <div class="drub-exploded-copy">
+   <p class="dx-kicker"><span></span> DRUB® · Webdesign &amp; websitebouw</p>
+   <h1 id="drub-exploded-title">Geef je bedrijf<br><em>online smoel.</em></h1>
+   <p class="dx-copy">Van het eerste idee tot een website die echt bij je past.</p>
+   <a class="dx-projects" href="projecten.html">Bekijk projecten <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+  </div>
+  <div class="dx-figure">
+   <div class="dx-scene" data-view="exploded" aria-hidden="true">
+    <div class="dx-grid"></div><div class="dx-halo"></div>
+    <div class="dx-world">
+     <div class="dx-under dx-under-back"></div><div class="dx-under dx-under-front"></div>
+     <div class="dx-browser">
+      <div class="dx-browser-toolbar"><span class="dx-dots"><i></i><i></i><i></i></span><span class="dx-address"><span>◈</span> veld &amp; vorm · concept</span><span class="dx-tools">···</span></div>
+      <div class="dx-guide dx-guide-nav"></div><div class="dx-guide dx-guide-heading"></div><div class="dx-guide dx-guide-photo"></div><div class="dx-guide dx-guide-button"></div><div class="dx-guide dx-guide-bottom"></div>
+     </div>
+     <div class="dx-piece dx-nav"><b>veld <i>&amp;</i> vorm<span>°</span></b><small>Onze tuinen &nbsp;&nbsp; Over ons</small><span class="dx-mini-menu"><i></i><i></i></span></div>
+     <div class="dx-piece dx-headline"><small>TUINARCHITECTUUR</small><strong>Ruimte<br>om te<br><em>groeien.</em></strong><span>Een tuin die leeft.</span></div>
+     <div class="dx-piece dx-photo"><img src="assets/veld-vorm-giethoorn.webp" alt="" decoding="async" fetchpriority="high"><div class="dx-photo-caption">Buiten begint hier.</div></div>
+     <div class="dx-piece dx-mock-cta">Ontdek onze tuinen <span>↗</span></div>
+     <div class="dx-piece dx-bottom"><span>01</span><b>Een tuin met karakter.</b><div><i></i><i></i></div></div>
+    </div>
+   </div>
+   <div class="dx-figure-controls">
+    <div class="dx-status"><span class="dx-status-dot"></span><span id="dx-state-text">Alle onderdelen in beeld</span></div>
+    <button class="dx-switch" type="button" aria-pressed="false" aria-label="Voeg de websiteonderdelen samen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg><span>Voeg samen</span></button>
+   </div>
+  </div>
  </div>
- <div class="drub-coastal-rail"><p>Onafhankelijke webstudio<br><strong>uit Katwijk aan Zee.</strong></p><div class="web-hero-actions">
- <a class="web-button drub-hero-action" href="projecten.html"><span class="drub-hero-action-label">Bekijk projecten</span><span class="drub-hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-</div></div>
-</div>
-<a class="hero-scroll-link drub-arrow-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+ <a class="hero-scroll-link drub-arrow-scroll dx-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 </section>
 
 <section class="drub-iphone-cinema" id="volgende-sectie" aria-labelledby="drub-iphone-cinema-title">
@@ -1214,63 +1234,7 @@ body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arro
 </section>
 <div class="drub-cinema-sources" aria-label="Bronnen bij de cijfers">Bronnen: <a href="https://gs.statcounter.com/platform-market-share/website/netherlands" target="_blank" rel="noopener noreferrer">Statcounter (nov. 2026)</a><a href="https://www.cbs.nl/nl-nl/cijfers/detail/84888NED" target="_blank" rel="noopener noreferrer">CBS (2026)</a></div>
 
-</main><footer class="web-footer"><a class="footer-drub-logo" href="index.html" aria-label="DRUB">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer><script id="drub-video-start">
-(()=>{
- const video=document.querySelector(".web-hero-ocean");
- if(!video)return;
- const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
- const show=()=>{if(heroVisible&&!document.hidden&&!reduce.matches&&!video.paused)video.classList.add("is-playing")};
- const hide=()=>video.classList.remove("is-playing");
- let pending=false;
- const hero=video.closest(".web-hero");
- const bounds=hero?.getBoundingClientRect();
- let heroVisible=!bounds||(bounds.bottom>0&&bounds.top<window.innerHeight);
- const play=()=>{
-  if(reduce.matches||document.hidden||!heroVisible){hide();return}
-  if(!video.paused&&!video.ended){if(video.readyState>=2)show();return}
-  if(pending)return;
-  video.defaultMuted=true;video.muted=true;video.playsInline=true;video.controls=false;
-  try{
-   const result=video.play();
-   if(result&&typeof result.then==="function"){
-    pending=true;
-    result.then(()=>{pending=false;if(!heroVisible||document.hidden||reduce.matches){video.pause();hide()}else show()}).catch(()=>{pending=false;hide()});
-   }
-  }catch(error){pending=false;hide()}
- };
- video.addEventListener("playing",show);
- video.addEventListener("pause",hide);
- video.addEventListener("error",hide);
- video.addEventListener("canplay",play);
- window.addEventListener("pageshow",play);
- document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){video.pause();hide()}else play();
- });
- // Safari may not start inline autoplay while the DRUB intro hides the main page.
- const observer=new MutationObserver(()=>{
-  if(!document.documentElement.classList.contains("drub-intro-active")){
-   play();observer.disconnect();
-  }
- });
- if(document.documentElement.classList.contains("drub-intro-active")){
-  observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
- }
- // Retry on a user's real interaction without interfering with navigation.
- ["pointerdown","touchend","click","keydown"].forEach(event=>{
-  document.addEventListener(event,play,{capture:true,passive:true});
- });
- if(hero&&"IntersectionObserver" in window){
-  new IntersectionObserver(entries=>{
-   heroVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>.015;
-   if(heroVisible)play();else{video.pause();hide()}
-  },{threshold:[0,.015]}).observe(hero);
- }
- const motionChanged=()=>{if(reduce.matches){video.pause();hide()}else play()};
- if(reduce.addEventListener)reduce.addEventListener("change",motionChanged);
- else if(reduce.addListener)reduce.addListener(motionChanged);
- if(reduce.matches){video.pause();hide()}else play();
-})();
-</script><script id="drub-iphone-cinema-script">
+</main><footer class="web-footer"><a class="footer-drub-logo" href="index.html" aria-label="DRUB">DRUB<span>®</span></a><div class="web-footer-social" aria-label="Volg DRUB op social media"><span>VOLG DRUB</span><a class="web-social-button" href="https://www.instagram.com/drub.nl/" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="web-social-button" href="https://www.tiktok.com/@drub.nl" target="_blank" rel="noopener noreferrer" aria-label="Volg DRUB op TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/></svg><span>TikTok</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div><div class="web-footer-line"><span>Onafhankelijke webstudio · Nederland</span><a href="#top">Terug naar boven <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:middle"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><span>© 2026 DRUB</span></div></footer><script id="drub-iphone-cinema-script">
 (()=>{
  const scene=document.querySelector(".drub-iphone-cinema");
  if(!scene)return;
@@ -1462,6 +1426,31 @@ body.showreel-page.webstudio-page .drub-coastal-hero .hero-scroll-link.drub-arro
  };
  range.addEventListener("input",draw);range.addEventListener("change",draw);draw();
 })();
-</script><script id="drub-coastal-pointer">
-(()=>{const hero=document.querySelector(".drub-coastal-hero");if(!hero||!matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)return;let frame=0,x=50,y=42;function paint(){frame=0;hero.style.setProperty("--hero-x",x+"%");hero.style.setProperty("--hero-y",y+"%")}function queue(){if(!frame)frame=requestAnimationFrame(paint)}hero.addEventListener("pointermove",e=>{const box=hero.getBoundingClientRect();x=Math.max(0,Math.min(100,(e.clientX-box.left)/box.width*100));y=Math.max(0,Math.min(100,(e.clientY-box.top)/box.height*100));queue()},{passive:true});hero.addEventListener("pointerleave",()=>{x=50;y=42;queue()})})();
-</script></body></html>
+</script>
+<script id="drub-exploded-hero-script">
+(()=>{
+ const hero=document.querySelector(".drub-exploded-hero");
+ if(!hero)return;
+ const scene=hero.querySelector(".dx-scene"),button=hero.querySelector(".dx-switch"),status=hero.querySelector("#dx-state-text"),label=button.querySelector("span");
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ let assembled=false,visible=false,manual=false,timer=0,ready=!document.documentElement.classList.contains("drub-intro-active");
+ const setView=(value)=>{
+  assembled=value;scene.dataset.view=assembled?"assembled":"exploded";
+  button.setAttribute("aria-pressed",String(assembled));
+  button.setAttribute("aria-label",assembled?"Toon de losse websiteonderdelen":"Voeg de websiteonderdelen samen");
+  label.textContent=assembled?"Bekijk de lagen":"Voeg samen";
+  status.textContent=assembled?"Eén sterk geheel":"Alle onderdelen in beeld";
+ };
+ const stop=()=>{clearTimeout(timer);timer=0};
+ const schedule=()=>{stop();if(!visible||!ready||manual||motion.matches||document.hidden)return;timer=setTimeout(()=>{setView(!assembled);schedule()},assembled?5200:3900)};
+ button.addEventListener("click",()=>{manual=true;stop();setView(!assembled)});
+ const resetMotion=()=>{stop();if(motion.matches)setView(true);else if(!manual)setView(false);schedule()};
+ motion.addEventListener?.("change",resetMotion);
+ if(motion.matches)setView(true);
+ if("IntersectionObserver" in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.25}).observe(hero)}else{visible=true}
+ document.addEventListener("visibilitychange",schedule);
+ if(!ready){const introObserver=new MutationObserver(()=>{if(!document.documentElement.classList.contains("drub-intro-active")){ready=true;introObserver.disconnect();schedule()}});introObserver.observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}
+ schedule();
+})();
+</script>
+</body></html>
