@@ -270,6 +270,14 @@ body.pricing-page .drub-pricing .price-card .price-button>.price-button-arrow{wi
 .drub-pricing .price-terms-options input:focus-visible+span{outline:2px solid #477451;outline-offset:3px}
 .drub-pricing .price-terms-options label:active span{transform:scale(.97)}
 @media(max-width:520px){.drub-pricing .price-terms-switch{width:100%}.drub-pricing .price-terms-options label span{min-height:42px}}
+
+/* Seamless close: the call to action flows into the footer without a colour seam. */
+body.pricing-page.webstudio-page .drub-pricing .price-end{background:linear-gradient(180deg,#19251f 0%,#19251f 40%,#171816 100%);padding-bottom:clamp(34px,5vw,68px);margin-bottom:0}
+body.pricing-page.webstudio-page .web-footer{background:#171816!important;color:#f8f7f3!important;margin-top:0!important;border-top:0;padding:24px max(7vw,calc((100vw - 1360px)/2)) 30px}
+body.pricing-page.webstudio-page .web-footer .wordmark{color:#f8f7f3!important}
+body.pricing-page.webstudio-page .web-footer-line{border-top-color:#e6eadb2a;color:#a8b4a7}
+body.pricing-page.webstudio-page .web-footer-social>span{color:#a8b4a7}
+@media(max-width:850px){body.pricing-page.webstudio-page .web-footer{padding:20px max(5vw,calc((100vw - 640px)/2)) 25px}}
 </style></head><body class="pricing-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
