@@ -555,3 +555,43 @@ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:
  body:is(.webstudio-page,.services-page) .drub-top-contact:is(:hover,:focus-visible,:active),
  body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:is(:hover,:focus-visible,:active){transform:none;scale:1}
 }
+
+/* DRUB / liquid wordmark — the B flows into a custom droplet, using the
+   current wordmark colour so the fixed navigation keeps its blend effect. */
+.drub-melt-letter{position:relative;display:inline-block;font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;isolation:auto}
+.drub-melt-letter::before,.drub-melt-letter::after{content:"";position:absolute;display:block;pointer-events:none;background:currentColor;z-index:0;transform-origin:50% 0}
+.drub-melt-letter::before{
+ left:.045em;top:.68em;width:.35em;height:.49em;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 60'%3E%3Cpath d='M0 0H42V4C39 6 36 8 34 12C32 17 34 22 30 25C27 28 24 24 24 19C24 13 19 13 17 20C14 29 20 34 19 42C18 51 9 55 5 47C1 40 7 32 8 25C10 17 8 9 0 5Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 60'%3E%3Cpath d='M0 0H42V4C39 6 36 8 34 12C32 17 34 22 30 25C27 28 24 24 24 19C24 13 19 13 17 20C14 29 20 34 19 42C18 51 9 55 5 47C1 40 7 32 8 25C10 17 8 9 0 5Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ transform:scaleY(.7)
+}
+.drub-melt-letter::after{
+ left:.095em;top:1.06em;width:.125em;height:.17em;opacity:0;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath d='M10 0C11 7 20 14 20 19A10 9 0 0 1 0 19C0 14 9 7 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 28'%3E%3Cpath d='M10 0C11 7 20 14 20 19A10 9 0 0 1 0 19C0 14 9 7 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+ transform:translate3d(0,0,0) scale(.8)
+}
+@keyframes drubWordmarkMelt{
+ 0%,12%,100%{transform:scaleY(.7)}
+ 32%{transform:scaleY(.98)}
+ 46%{transform:scaleY(1.22)}
+ 55%{transform:scaleY(.67)}
+ 68%{transform:scaleY(.81)}
+}
+@keyframes drubWordmarkDrop{
+ 0%,42%{opacity:0;transform:translate3d(0,-.08em,0) scale(.8)}
+ 49%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ 59%{opacity:.9;transform:translate3d(0,.22em,0) scale(.9,1.08)}
+ 70%,100%{opacity:0;transform:translate3d(0,.46em,0) scale(.68,1.13)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .showreel-logo .drub-melt-letter::before,.web-footer .drub-melt-letter::before{animation:drubWordmarkMelt 6.8s cubic-bezier(.45,.0,.35,1) infinite}
+ .showreel-logo .drub-melt-letter::after,.web-footer .drub-melt-letter::after{animation:drubWordmarkDrop 6.8s linear infinite}
+ #drub-intro .drub-melt-letter::before{animation:drubWordmarkMelt 2.2s cubic-bezier(.45,.0,.35,1) .48s both}
+ #drub-intro .drub-melt-letter::after{animation:drubWordmarkDrop 2.2s linear .48s both}
+}
+#drub-intro .drub-intro-wordmark{overflow:visible}
+#drub-intro .drub-coast-mark>.drub-melt-word{font:inherit;letter-spacing:inherit;display:inline-block;white-space:nowrap}
+.web-footer :is(.wordmark,.footer-drub-logo){overflow:visible}
+@media(prefers-reduced-motion:reduce){.drub-melt-letter::before{animation:none;transform:scaleY(.7)}.drub-melt-letter::after{display:none;animation:none}}
