@@ -892,21 +892,16 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 </style>
 
 <style id="drub-hero-grass-foreground">
-/* Reuse the original video's darker grass detail, over the title only.
-   White highlights disappear in the multiply blend; no second video is loaded. */
+/* Opaque, projected grass geometry, in front of the wordmark and behind
+   the interactive controls. The original film stays in the background. */
+.drub-quiet-hero .drub-quiet-content{z-index:auto!important}
+.drub-quiet-hero .drub-quiet-kicker,.drub-quiet-hero #drub-home-title{position:relative;z-index:2}
+.drub-quiet-hero .drub-quiet-projects,.drub-quiet-hero .drub-quiet-scroll{position:relative;z-index:4}
+.drub-quiet-hero .drub-quiet-scroll{position:absolute}
 .drub-quiet-hero .drub-grass-foreground{
- position:absolute;z-index:3;top:0;left:0;width:0;height:0;
- display:block;pointer-events:none;user-select:none;opacity:0;
- mix-blend-mode:multiply;filter:grayscale(1) brightness(1.48) contrast(2.25);
- -webkit-mask-image:radial-gradient(ellipse at 42% 69%,#000 9%,#000c 42%,#0004 65%,transparent 81%);
- mask-image:radial-gradient(ellipse at 42% 69%,#000 9%,#000c 42%,#0004 65%,transparent 81%);
- transition:opacity .45s ease;
+ position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;
+ pointer-events:none;user-select:none;opacity:1;mix-blend-mode:normal;filter:none;
 }
-.drub-quiet-hero .drub-grass-foreground.is-visible{opacity:.52}
-@media(max-width:800px){
- .drub-quiet-hero .drub-grass-foreground.is-visible{opacity:.42}
-}
-@media(prefers-reduced-motion:reduce){.drub-quiet-hero .drub-grass-foreground{display:none!important}}
 </style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true"><b class="drub-melt-word"><i class="drub-melt-letter" data-drub-melt="d">D</i><i class="drub-melt-letter" data-drub-melt="r">R</i><i class="drub-melt-letter" data-drub-melt="u">U</i><i class="drub-melt-letter" data-drub-melt="b">B</i></b><sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven"><i class="drub-melt-letter" data-drub-melt="d">D</i><i class="drub-melt-letter" data-drub-melt="r">R</i><i class="drub-melt-letter" data-drub-melt="u">U</i><i class="drub-melt-letter" data-drub-melt="b">B</i><span>®</span></a>
@@ -1369,57 +1364,126 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 
 <script id="drub-grass-foreground-script">
 (()=>{
- const hero=document.querySelector(".drub-quiet-hero"),video=hero?.querySelector(".web-hero-ocean"),title=hero?.querySelector("#drub-home-title"),canvas=hero?.querySelector(".drub-grass-foreground");
- if(!video||!title||!canvas)return;
- const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)return;
+ const hero=document.querySelector(".drub-quiet-hero"),title=hero?.querySelector("#drub-home-title"),canvas=hero?.querySelector(".drub-grass-foreground");
+ if(!hero||!title||!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)"),compact=matchMedia("(max-width: 800px)");
- const supportsVideoFrame=typeof video.requestVideoFrameCallback==="function";
- let bounds=null,handle=0,visible=true,lastFrame=-Infinity,failed=false,landed=false;
  const root=document.documentElement;
- const position=(token)=>{if(token==="left"||token==="top")return 0;if(token==="right"||token==="bottom")return 1;const n=parseFloat(token);return token?.endsWith("%")&&Number.isFinite(n)?n/100:.5};
- function measure(){
-  if(!video.videoWidth||!video.videoHeight)return;
-  const h=hero.getBoundingClientRect(),v=video.getBoundingClientRect(),t=title.getBoundingClientRect();
-  if(!v.width||!v.height||!t.width||!t.height)return;
-  const pad=7,left=Math.max(h.left,t.left-pad),top=Math.max(h.top,t.top-pad),right=Math.min(h.right,t.right+pad),bottom=Math.min(h.bottom,t.bottom+pad);
-  const w=right-left,height=bottom-top;if(w<=0||height<=0)return;
-  const cap=compact.matches?560:1050,ratio=Math.min(1,cap/w);
-  canvas.style.left=(left-h.left)+"px";canvas.style.top=(top-h.top)+"px";canvas.style.width=w+"px";canvas.style.height=height+"px";
-  const bw=Math.max(1,Math.round(w*ratio)),bh=Math.max(1,Math.round(height*ratio));
-  if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
-  const scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight),rw=video.videoWidth*scale,rh=video.videoHeight*scale;
-  const pos=getComputedStyle(video).objectPosition.trim().split(/\s+/),px=position(pos[0]),py=position(pos[1]||"50%");
-  bounds={dx:(v.left+(v.width-rw)*px-left)*bw/w,dy:(v.top+(v.height-rh)*py-top)*bh/height,dw:rw*bw/w,dh:rh*bh/height};
-  if(video.readyState>=2&&!video.paused)paint(performance.now(),true);
+ const palettes=[
+  ["#263621","#516345","#78865a","#8e9663"],
+  ["#35452a","#626f42","#909065","#aaa774"],
+  ["#28372a","#495f3b","#748458","#8f9a69"],
+  ["#3d4829","#777849","#a2a475","#b1ae7c"],
+  ["#27382d","#506448","#758966","#96a181"]
+ ];
+ let width=0,height=0,scene=[],focal=1,frame=0,last=-Infinity,visible=true,startTime=null,ready=false;
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ // Fixed seeds keep the same natural arrangement through resizes and visits.
+ function random(seed){let n=seed>>>0;return ()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296}}
+ function project(x,y,z){const f=focal/Math.max(focal*.42,focal-z);return [width*.5+x*f,height*.52+y*f]}
+ function rebuild(){
+  const hr=hero.getBoundingClientRect(),tr=title.getBoundingClientRect();
+  if(hr.width<1||hr.height<1)return;
+  width=hr.width;height=hr.height;focal=height*1.65;
+  const density=compact.matches?Math.min(1,600/width):Math.min(1.25,1680/width),scale=Math.min(density,1150/height);
+  const dw=Math.max(1,Math.round(width*scale)),dh=Math.max(1,Math.round(height*scale));
+  if(canvas.width!==dw)canvas.width=dw;if(canvas.height!==dh)canvas.height=dh;
+  ctx.setTransform(dw/width,0,0,dh/height,0,0);
+  const localTop=tr.top-hr.top,localBottom=tr.bottom-hr.top,th=Math.max(40,localBottom-localTop);
+  const groups=compact.matches?[
+   {x:.26,n:7,tall:2,spread:.10},{x:.66,n:8,tall:3,spread:.14},{x:.93,n:5,tall:1,spread:.10}
+  ]:[
+   {x:.20,n:9,tall:2,spread:.10},{x:.51,n:9,tall:3,spread:.11},{x:.87,n:10,tall:2,spread:.10}
+  ];
+  const rng=random(493719);
+  scene=[];
+  for(const g of groups){
+   for(let i=0;i<g.n;i++){
+    const isTall=i<g.tall;
+    const z=(.04+rng()*.23)*height,f=focal/(focal-z);
+    const sx=(g.x+(rng()-.5)*g.spread)*width;
+    const sy=height*(1.025+rng()*.036);
+    const tip=isTall?clamp(localBottom-th*(.12+rng()*.55),height*.22,height*.76):height*(.73+rng()*.19);
+    const length=(sy-tip)/f*(1.03+rng()*.07);
+    const lean=(rng()-.38)*height*(isTall?.24:.19);
+    const spreadWidth=(isTall?.0032:.0038)+rng()*(isTall?.0025:.0036);
+    scene.push({x:(sx-width*.5)/f,y:(sy-height*.52)/f,z,l:length,lean,
+     zLean:(rng()-.5)*height*.18,w:Math.max(1.2,height*spreadWidth),phase:rng()*Math.PI*2,
+     twist:(rng()-.5)*1.6,wind:(.029+rng()*.037)*height,rate:.76+rng()*.65,
+     color:palettes[Math.floor(rng()*palettes.length)],ridge:rng()>.3,seed:isTall&&i===0&&rng()>.25});
+   }
+  }
+  scene.sort((a,b)=>a.z-b.z);
+  draw(startTime===null?0:Math.max(0,(performance.now()-startTime)/1000));
  }
- function canRun(){return !failed&&!reduced.matches&&visible&&!document.hidden&&!video.paused&&!video.ended&&video.readyState>=2&&!root.classList.contains("drub-intro-active")}
- function hide(){canvas.classList.remove("is-visible")}
- function paint(now,force=false){
-  if(!bounds||!canRun())return;
-  const rate=compact.matches?18:24;
-  if(!force&&now-lastFrame<1000/rate-1)return;
-  lastFrame=now;
-  try{ctx.drawImage(video,bounds.dx,bounds.dy,bounds.dw,bounds.dh);if(landed&&video.classList.contains("is-playing"))canvas.classList.add("is-visible")}
-  catch(error){failed=true;hide();stop()}
+ function center(blade,t,time){
+  // Each blade is a curved three-dimensional strip with its own bend,
+  // torsion and depth. Its root remains anchored as the wind travels up it.
+  const ease=t*t*(1.12-.12*t);
+  const gust=Math.sin(time*.72+.8)*.46+Math.sin(time*1.47+blade.phase*.55)*.34+Math.sin(time*blade.rate*1.8+blade.phase-t*.85)*.2;
+  const xx=blade.x+blade.lean*t*t+blade.wind*gust*ease;
+  const yy=blade.y-blade.l*t*(1-.075*t*t)+Math.abs(blade.lean)*.10*t*t*t;
+  const zz=blade.z+blade.zLean*t*t+blade.wind*.24*Math.sin(time*.94+blade.phase-t)*ease;
+  return [xx,yy,zz];
  }
- function queue(){if(handle||!canRun())return;handle=supportsVideoFrame?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick)}
- function tick(now){handle=0;if(!canRun()){hide();return}paint(now);queue()}
- function stop(){if(handle){if(supportsVideoFrame)video.cancelVideoFrameCallback?.(handle);else cancelAnimationFrame(handle);handle=0}hide()}
- function start(){if(!canRun())return;if(!bounds)measure();paint(performance.now(),true);queue()}
- function reveal(){landed=true;start()}
- const second=title.querySelector(".drub-landing-second");
- if(second){second.addEventListener("animationend",e=>{if(e.animationName==="drubCinematicTitleLanding")reveal()},{once:true})}
- function afterIntro(){if(root.classList.contains("drub-intro-active"))return;setTimeout(reveal,1850)}
+ function drawBlade(b,time){
+  const n=15,left=[],right=[],mid=[];
+  for(let i=0;i<=n;i++){
+   const t=i/n,[x,y,z]=center(b,t,time);
+   // A narrow tapered leaf, twisting in depth instead of scaling a sprite.
+   const breadth=b.w*(.38+.62*Math.sin(Math.PI*t))*(1-t)**.62;
+   const twist=b.twist+.33*Math.sin(time*.9+b.phase+t*2)+t*.65;
+   const vx=Math.cos(twist)*breadth,vz=Math.sin(twist)*breadth;
+   left.push(project(x-vx,y,z-vz));right.push(project(x+vx,y,z+vz));mid.push(project(x,y,z));
+  }
+  const base=mid[0],tip=mid[n];
+  const gradient=ctx.createLinearGradient(base[0],base[1],tip[0],tip[1]);
+  gradient.addColorStop(0,b.color[0]);gradient.addColorStop(.34,b.color[1]);gradient.addColorStop(.78,b.color[2]);gradient.addColorStop(1,b.color[3]);
+  ctx.beginPath();ctx.moveTo(left[0][0],left[0][1]);
+  for(let i=1;i<=n;i++)ctx.lineTo(left[i][0],left[i][1]);
+  for(let i=n;i>=0;i--)ctx.lineTo(right[i][0],right[i][1]);
+  ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
+  if(b.ridge){
+   ctx.beginPath();ctx.moveTo(mid[1][0],mid[1][1]);
+   for(let i=2;i<n;i++)ctx.lineTo(mid[i][0],mid[i][1]);
+   ctx.strokeStyle=b.color[2];ctx.lineWidth=Math.max(.35,b.w*.11);ctx.lineCap="round";ctx.stroke();
+  }
+  if(b.seed){
+   // Slim straw-coloured seed spike on a few mature marram stems.
+   const a=mid[n-3],end=mid[n],dx=end[0]-a[0],dy=end[1]-a[1],len=Math.hypot(dx,dy);
+   if(len>1){const ux=dx/len,uy=dy/len,nx=-uy,ny=ux,L=clamp(height*.034,12,34),r=clamp(b.w*.59,1.4,3.8);
+    const x=end[0],y=end[1];
+    ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+ux*L*.27+nx*r,y+uy*L*.27+ny*r,x+ux*L*.73+nx*r*.52,y+uy*L*.73+ny*r*.52);ctx.lineTo(x+ux*L,y+uy*L);ctx.quadraticCurveTo(x+ux*L*.53-nx*r,y+uy*L*.53-ny*r,x,y);ctx.closePath();
+    const g=ctx.createLinearGradient(x,y,x+ux*L,y+uy*L);g.addColorStop(0,"#77764a");g.addColorStop(1,"#b5aa73");ctx.fillStyle=g;ctx.fill();
+   }
+  }
+ }
+ function draw(time){
+  if(!width||!height)return;
+  ctx.clearRect(0,0,width,height);
+  for(const blade of scene)drawBlade(blade,time);
+ }
+ function canAnimate(){return ready&&visible&&!document.hidden&&!reduced.matches&&!root.classList.contains("drub-intro-active")}
+ function tick(now){
+  frame=0;if(!canAnimate())return;
+  if(startTime===null)startTime=now;
+  const interval=1000/(compact.matches?24:30);
+  if(now-last>=interval-1){last=now;draw((now-startTime)/1000)}
+  queue();
+ }
+ function queue(){if(!frame&&canAnimate())frame=requestAnimationFrame(tick)}
+ function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
+ function activate(){ready=true;rebuild();queue()}
  if(root.classList.contains("drub-intro-active")){
-  const obs=new MutationObserver(()=>{if(!root.classList.contains("drub-intro-active")){obs.disconnect();afterIntro();start()}});obs.observe(root,{attributes:true,attributeFilter:["class"]});
- }else afterIntro();
- video.addEventListener("loadedmetadata",measure);video.addEventListener("playing",()=>{measure();start()});video.addEventListener("pause",stop);video.addEventListener("error",stop);
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
- reduced.addEventListener?.("change",()=>{if(reduced.matches)stop();else{measure();start()}});
- window.addEventListener("resize",measure,{passive:true});window.addEventListener("pageshow",()=>{measure();start()});
- if("ResizeObserver" in window){const ro=new ResizeObserver(measure);ro.observe(hero);ro.observe(title)}
- if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){measure();start()}else stop()},{threshold:.03}).observe(hero);
- document.fonts?.ready.then(measure);measure();start();
+  const obs=new MutationObserver(()=>{if(!root.classList.contains("drub-intro-active")){obs.disconnect();activate()}});obs.observe(root,{attributes:true,attributeFilter:["class"]});
+ }else activate();
+ window.addEventListener("resize",()=>{if(ready)rebuild()},{passive:true});
+ window.addEventListener("pageshow",()=>{if(ready){rebuild();queue()}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else queue()});
+ reduced.addEventListener?.("change",()=>{stop();if(reduced.matches)draw(0);else queue()});
+ if("ResizeObserver" in window){const ro=new ResizeObserver(()=>{if(ready)rebuild()});ro.observe(hero);ro.observe(title)}
+ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)queue();else stop()},{threshold:.03}).observe(hero);
+ document.fonts?.ready.then(()=>{if(ready)rebuild()});
 })();
 </script>
 </body></html>
