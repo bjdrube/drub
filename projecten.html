@@ -315,6 +315,17 @@ body.projects-page .pc-site-mobile .nd-log-title>p{font-size:4cqw;margin-top:4cq
 @media(max-width:700px){.pc-open .pc-design-arrow{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.pc-open .pc-design-arrow{transition:none}}
 </style>
+<style id="drub-project-intro-wave">
+/* A restrained coastal contour at the one intro-to-first-project boundary. */
+body.projects-page #creator.pc-scene{background:var(--scene)!important;--previous:#344b3e}
+body.projects-page #creator.pc-scene::before,body.projects-page #creator.pc-scene::after{
+ content:"";display:block;position:absolute;top:-1px;left:0;right:0;width:100%;height:clamp(35px,4.5vw,68px);
+ border-radius:0;pointer-events:none;z-index:1;
+}
+body.projects-page #creator.pc-scene::before{background:#91a197;clip-path:polygon(0 0,100% 0,100.0% 54.1%,98.0% 50.1%,96.0% 46.3%,94.0% 42.6%,92.0% 39.1%,90.0% 36.0%,88.0% 33.2%,86.0% 30.9%,84.0% 29.0%,82.0% 27.6%,80.0% 26.8%,78.0% 26.5%,76.0% 26.7%,74.0% 27.6%,72.0% 29.0%,70.0% 30.9%,68.0% 33.2%,66.0% 36.1%,64.0% 39.3%,62.0% 42.8%,60.0% 46.6%,58.0% 50.6%,56.0% 54.7%,54.0% 58.8%,52.0% 62.9%,50.0% 66.9%,48.0% 70.7%,46.0% 74.2%,44.0% 77.4%,42.0% 80.2%,40.0% 82.5%,38.0% 84.3%,36.0% 85.6%,34.0% 86.4%,32.0% 86.6%,30.0% 86.1%,28.0% 85.2%,26.0% 83.6%,24.0% 81.6%,22.0% 79.0%,20.0% 76.0%,18.0% 72.7%,16.0% 69.0%,14.0% 65.0%,12.0% 60.9%,10.0% 56.7%,8.0% 52.5%,6.0% 48.3%,4.0% 44.3%,2.0% 40.5%,0.0% 36.9%)}
+body.projects-page #creator.pc-scene::after{background:#344b3e;clip-path:polygon(0 0,100% 0,100.0% 42.1%,98.0% 38.1%,96.0% 34.3%,94.0% 30.6%,92.0% 27.1%,90.0% 24.0%,88.0% 21.2%,86.0% 18.9%,84.0% 17.0%,82.0% 15.6%,80.0% 14.8%,78.0% 14.5%,76.0% 14.7%,74.0% 15.6%,72.0% 17.0%,70.0% 18.9%,68.0% 21.2%,66.0% 24.1%,64.0% 27.3%,62.0% 30.8%,60.0% 34.6%,58.0% 38.6%,56.0% 42.7%,54.0% 46.8%,52.0% 50.9%,50.0% 54.9%,48.0% 58.7%,46.0% 62.2%,44.0% 65.4%,42.0% 68.2%,40.0% 70.5%,38.0% 72.3%,36.0% 73.6%,34.0% 74.4%,32.0% 74.6%,30.0% 74.1%,28.0% 73.2%,26.0% 71.6%,24.0% 69.6%,22.0% 67.0%,20.0% 64.0%,18.0% 60.7%,16.0% 57.0%,14.0% 53.0%,12.0% 48.9%,10.0% 44.7%,8.0% 40.5%,6.0% 36.3%,4.0% 32.3%,2.0% 28.5%,0.0% 24.9%)}
+@media(max-width:900px){body.projects-page #creator.pc-scene::before,body.projects-page #creator.pc-scene::after{height:clamp(28px,6.8vw,42px)}}
+</style>
 </head><body class="webstudio-page projects-page exhibit-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-intro-echo" aria-hidden="true">DRUB</div><div class="drub-intro-stage" aria-hidden="true"><div class="drub-intro-orbit"></div><div class="drub-intro-wordmark"><span class="drub-letter">D</span><span class="drub-letter">R</span><span class="drub-letter">U</span><span class="drub-letter">B</span><span class="drub-registered">®</span><div class="drub-intro-light"></div></div></div><div class="drub-intro-progress" aria-hidden="true"></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
