@@ -890,6 +890,24 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 }
 @media(prefers-reduced-motion:reduce){#drub-home-title>.drub-landing-line{opacity:1;transform:none;clip-path:none;animation:none!important}}
 </style>
+
+<style id="drub-hero-grass-foreground">
+/* Reuse the original video's darker grass detail, over the title only.
+   White highlights disappear in the multiply blend; no second video is loaded. */
+.drub-quiet-hero .drub-grass-foreground{
+ position:absolute;z-index:3;top:0;left:0;width:0;height:0;
+ display:block;pointer-events:none;user-select:none;opacity:0;
+ mix-blend-mode:multiply;filter:grayscale(1) brightness(1.48) contrast(2.25);
+ -webkit-mask-image:radial-gradient(ellipse at 42% 69%,#000 9%,#000c 42%,#0004 65%,transparent 81%);
+ mask-image:radial-gradient(ellipse at 42% 69%,#000 9%,#000c 42%,#0004 65%,transparent 81%);
+ transition:opacity .45s ease;
+}
+.drub-quiet-hero .drub-grass-foreground.is-visible{opacity:.52}
+@media(max-width:800px){
+ .drub-quiet-hero .drub-grass-foreground.is-visible{opacity:.42}
+}
+@media(prefers-reduced-motion:reduce){.drub-quiet-hero .drub-grass-foreground{display:none!important}}
+</style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true"><b class="drub-melt-word"><i class="drub-melt-letter" data-drub-melt="d">D</i><i class="drub-melt-letter" data-drub-melt="r">R</i><i class="drub-melt-letter" data-drub-melt="u">U</i><i class="drub-melt-letter" data-drub-melt="b">B</i></b><sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB — naar boven"><i class="drub-melt-letter" data-drub-melt="d">D</i><i class="drub-melt-letter" data-drub-melt="r">R</i><i class="drub-melt-letter" data-drub-melt="u">U</i><i class="drub-melt-letter" data-drub-melt="b">B</i><span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -936,6 +954,7 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
   <h1 id="drub-home-title"><span class="drub-landing-line drub-landing-first">Geef je bedrijf</span><span class="drub-landing-line drub-landing-second">online smoel <span class="drub-quiet-wink" aria-hidden="true"><span class="drub-wink-open">:)</span><span class="drub-wink-closed">;)</span></span></span></h1>
   <a class="drub-quiet-projects" href="projecten.html">Bekijk projecten <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
  </div>
+ <canvas class="drub-grass-foreground" aria-hidden="true"></canvas>
  <a class="drub-quiet-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
 </section>
 
@@ -1347,4 +1366,60 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
 })();
 </script>
 
+
+<script id="drub-grass-foreground-script">
+(()=>{
+ const hero=document.querySelector(".drub-quiet-hero"),video=hero?.querySelector(".web-hero-ocean"),title=hero?.querySelector("#drub-home-title"),canvas=hero?.querySelector(".drub-grass-foreground");
+ if(!video||!title||!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)return;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)"),compact=matchMedia("(max-width: 800px)");
+ const supportsVideoFrame=typeof video.requestVideoFrameCallback==="function";
+ let bounds=null,handle=0,visible=true,lastFrame=-Infinity,failed=false,landed=false;
+ const root=document.documentElement;
+ const position=(token)=>{if(token==="left"||token==="top")return 0;if(token==="right"||token==="bottom")return 1;const n=parseFloat(token);return token?.endsWith("%")&&Number.isFinite(n)?n/100:.5};
+ function measure(){
+  if(!video.videoWidth||!video.videoHeight)return;
+  const h=hero.getBoundingClientRect(),v=video.getBoundingClientRect(),t=title.getBoundingClientRect();
+  if(!v.width||!v.height||!t.width||!t.height)return;
+  const pad=7,left=Math.max(h.left,t.left-pad),top=Math.max(h.top,t.top-pad),right=Math.min(h.right,t.right+pad),bottom=Math.min(h.bottom,t.bottom+pad);
+  const w=right-left,height=bottom-top;if(w<=0||height<=0)return;
+  const cap=compact.matches?560:1050,ratio=Math.min(1,cap/w);
+  canvas.style.left=(left-h.left)+"px";canvas.style.top=(top-h.top)+"px";canvas.style.width=w+"px";canvas.style.height=height+"px";
+  const bw=Math.max(1,Math.round(w*ratio)),bh=Math.max(1,Math.round(height*ratio));
+  if(canvas.width!==bw)canvas.width=bw;if(canvas.height!==bh)canvas.height=bh;
+  const scale=Math.max(v.width/video.videoWidth,v.height/video.videoHeight),rw=video.videoWidth*scale,rh=video.videoHeight*scale;
+  const pos=getComputedStyle(video).objectPosition.trim().split(/\s+/),px=position(pos[0]),py=position(pos[1]||"50%");
+  bounds={dx:(v.left+(v.width-rw)*px-left)*bw/w,dy:(v.top+(v.height-rh)*py-top)*bh/height,dw:rw*bw/w,dh:rh*bh/height};
+  if(video.readyState>=2&&!video.paused)paint(performance.now(),true);
+ }
+ function canRun(){return !failed&&!reduced.matches&&visible&&!document.hidden&&!video.paused&&!video.ended&&video.readyState>=2&&!root.classList.contains("drub-intro-active")}
+ function hide(){canvas.classList.remove("is-visible")}
+ function paint(now,force=false){
+  if(!bounds||!canRun())return;
+  const rate=compact.matches?18:24;
+  if(!force&&now-lastFrame<1000/rate-1)return;
+  lastFrame=now;
+  try{ctx.drawImage(video,bounds.dx,bounds.dy,bounds.dw,bounds.dh);if(landed&&video.classList.contains("is-playing"))canvas.classList.add("is-visible")}
+  catch(error){failed=true;hide();stop()}
+ }
+ function queue(){if(handle||!canRun())return;handle=supportsVideoFrame?video.requestVideoFrameCallback(tick):requestAnimationFrame(tick)}
+ function tick(now){handle=0;if(!canRun()){hide();return}paint(now);queue()}
+ function stop(){if(handle){if(supportsVideoFrame)video.cancelVideoFrameCallback?.(handle);else cancelAnimationFrame(handle);handle=0}hide()}
+ function start(){if(!canRun())return;if(!bounds)measure();paint(performance.now(),true);queue()}
+ function reveal(){landed=true;start()}
+ const second=title.querySelector(".drub-landing-second");
+ if(second){second.addEventListener("animationend",e=>{if(e.animationName==="drubCinematicTitleLanding")reveal()},{once:true})}
+ function afterIntro(){if(root.classList.contains("drub-intro-active"))return;setTimeout(reveal,1850)}
+ if(root.classList.contains("drub-intro-active")){
+  const obs=new MutationObserver(()=>{if(!root.classList.contains("drub-intro-active")){obs.disconnect();afterIntro();start()}});obs.observe(root,{attributes:true,attributeFilter:["class"]});
+ }else afterIntro();
+ video.addEventListener("loadedmetadata",measure);video.addEventListener("playing",()=>{measure();start()});video.addEventListener("pause",stop);video.addEventListener("error",stop);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start()});
+ reduced.addEventListener?.("change",()=>{if(reduced.matches)stop();else{measure();start()}});
+ window.addEventListener("resize",measure,{passive:true});window.addEventListener("pageshow",()=>{measure();start()});
+ if("ResizeObserver" in window){const ro=new ResizeObserver(measure);ro.observe(hero);ro.observe(title)}
+ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){measure();start()}else stop()},{threshold:.03}).observe(hero);
+ document.fonts?.ready.then(measure);measure();start();
+})();
+</script>
 </body></html>
