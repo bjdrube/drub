@@ -595,3 +595,21 @@ body:is(.webstudio-page,.services-page) .web-cta .web-button[data-open-contact]:
 #drub-intro .drub-coast-mark>.drub-melt-word{font:inherit;letter-spacing:inherit;display:inline-block;white-space:nowrap}
 .web-footer :is(.wordmark,.footer-drub-logo){overflow:visible}
 @media(prefers-reduced-motion:reduce){.drub-melt-letter::before{animation:none;transform:scaleY(.7)}.drub-melt-letter::after{display:none;animation:none}}
+
+/* Four letterforms, four individually timed liquid tails. */
+.drub-melt-letter[data-drub-melt="d"]{--drub-melt-delay:-.65s;--drub-intro-melt-delay:.35s}
+.drub-melt-letter[data-drub-melt="r"]{--drub-melt-delay:-1.6s;--drub-intro-melt-delay:.53s}
+.drub-melt-letter[data-drub-melt="u"]{--drub-melt-delay:-.15s;--drub-intro-melt-delay:.71s}
+.drub-melt-letter[data-drub-melt="b"]{--drub-melt-delay:-1.05s;--drub-intro-melt-delay:.89s}
+.drub-melt-letter[data-drub-melt="d"]::before{left:.065em;top:.68em;width:.31em;height:.56em}
+.drub-melt-letter[data-drub-melt="d"]::after{left:.109em;top:1.13em;width:.12em;height:.16em}
+.drub-melt-letter[data-drub-melt="r"]::before{left:.055em;top:.68em;width:.24em;height:.43em}
+.drub-melt-letter[data-drub-melt="r"]::after{left:.087em;top:1em;width:.10em;height:.14em}
+.drub-melt-letter[data-drub-melt="u"]::before{left:.15em;top:.68em;width:.36em;height:.55em}
+.drub-melt-letter[data-drub-melt="u"]::after{left:.198em;top:1.12em;width:.13em;height:.18em}
+.drub-melt-letter[data-drub-melt="b"]::before{left:.045em;top:.68em;width:.35em;height:.49em}
+.drub-melt-letter[data-drub-melt="b"]::after{left:.095em;top:1.06em;width:.125em;height:.17em}
+@media(prefers-reduced-motion:no-preference){
+ .showreel-logo .drub-melt-letter::before,.showreel-logo .drub-melt-letter::after,.web-footer .drub-melt-letter::before,.web-footer .drub-melt-letter::after{animation-delay:var(--drub-melt-delay,0s)}
+ #drub-intro .drub-melt-letter::before,#drub-intro .drub-melt-letter::after{animation-delay:var(--drub-intro-melt-delay,.48s)}
+}
