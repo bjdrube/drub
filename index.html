@@ -1494,12 +1494,9 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
   <div class="drub-intake-progress-track" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="drub-intake-progress-label"><span id="drub-intake-step-label" aria-live="polite">Stap 1 van 3</span><span>Velden met * zijn verplicht</span></div>
  </div>
- <form id="drub-concept-intake-form" class="drub-concept-fields" action="https://formsubmit.co/info@drub.nl" method="POST" novalidate>
-  <input type="hidden" name="_subject" value="DRUB — Nieuwe conceptaanvraag">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="https://drub.nl/?concept=ontvangen">
-  <input type="hidden" name="Aanvraag" value="">
-  <div hidden aria-hidden="true"><label>Niet invullen<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+ <form id="drub-concept-intake-form" class="drub-concept-fields" novalidate>
+  <input type="hidden" name="access_key" value="">
+  <div hidden aria-hidden="true"><label>Niet aanvinken<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
   <fieldset class="drub-intake-step" data-step="0">
    <legend tabindex="-1">Jouw onderneming</legend>
    <div class="drub-intake-grid">
@@ -1539,9 +1536,13 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
    <div class="drub-intake-finish">
     <p>Ik gebruik je gegevens om je concept te maken en contact over je aanvraag op te nemen.</p>
     <details class="drub-intake-review"><summary>Bekijk je ingevulde aanvraag</summary><pre id="drub-intake-review-text"></pre></details>
-    <p class="drub-intake-send-note">Je aanvraag wordt via FormSubmit rechtstreeks naar DRUB gemaild. FormSubmit bewaart inzendingen maximaal 30 dagen.</p>
-    <div class="drub-intake-send-buttons drub-intake-send-direct">
+    <p class="drub-intake-send-note" id="drub-intake-send-note">Verstuur je antwoorden via e-mail of WhatsApp. Je hoeft niets opnieuw in te vullen.</p>
+    <div class="drub-intake-send-buttons drub-intake-send-direct" hidden>
      <button type="submit" class="drub-intake-primary drub-intake-submit-direct">Vraag mijn gratis concept aan <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+    </div>
+    <div class="drub-intake-send-buttons drub-intake-fallback">
+     <button type="button" class="drub-intake-primary" data-channel="email">Verstuur via e-mail <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+     <button type="button" class="drub-intake-secondary" data-channel="whatsapp">Via WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
     </div>
     <button type="button" class="drub-intake-copy">Kopieer aanvraagtekst</button>
     <p class="drub-intake-status" role="status" aria-live="polite"></p>
@@ -1570,6 +1571,13 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  const status=form.querySelector(".drub-intake-status");
  let current=0,sending=false;
  const submitButton=form.querySelector(".drub-intake-submit-direct");
+ const direct=form.querySelector(".drub-intake-send-direct"),fallback=form.querySelector(".drub-intake-fallback");
+ const sendNote=form.querySelector("#drub-intake-send-note");
+ const accessKey=form.elements.namedItem("access_key").value.trim();
+ const configured=accessKey.length>0;
+ direct.hidden=!configured;fallback.hidden=configured;
+ if(configured)sendNote.textContent="Je aanvraag wordt via Web3Forms rechtstreeks naar DRUB verzonden.";
+
  const success=dialog.querySelector("#drub-intake-success");
  const progressContainer=dialog.querySelector(".drub-intake-progress");
  const heading=dialog.querySelector("#drub-concept-title");
@@ -1622,21 +1630,47 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  form.addEventListener("keydown",event=>{
   if(event.key==="Enter"&&event.target.matches("input:not([type=checkbox])")&&current<steps.length-1){event.preventDefault();advance()}
  });
- form.addEventListener("submit",event=>{
-  if(sending){event.preventDefault();return}
-  if(current<steps.length-1){event.preventDefault();advance();return}
-  for(let i=0;i<steps.length;i++)if(!validate(i)){event.preventDefault();return}
-  form.elements.namedItem("Aanvraag").value=message();
-  form.elements.namedItem("_subject").value="DRUB — Conceptaanvraag: "+value("business").replace(/[\r\n]/g," ");
-  sending=true;
-  submitButton.disabled=true;
-  form.setAttribute("aria-busy","true");
-  status.textContent="Je aanvraag wordt verzonden… Mogelijk volgt een korte spamcontrole.";
-  // The native HTTPS POST allows FormSubmit to run its anti-spam checks.
- });
- window.addEventListener("pageshow",()=>{
-  sending=false;submitButton.disabled=false;form.removeAttribute("aria-busy");
-  if(status.textContent.startsWith("Je aanvraag wordt verzonden"))status.textContent="";
+ function validateAll(){for(let i=0;i<steps.length;i++)if(!validate(i))return false;return true}
+ function manualSend(channel){
+  if(sending||!validateAll())return;
+  const text=message();
+  if(channel==="whatsapp"){
+   const link=document.createElement("a");
+   link.href="https://wa.me/31610868409?text="+encodeURIComponent(text);
+   link.target="_blank";link.rel="noopener noreferrer";document.body.append(link);link.click();link.remove();
+   status.textContent="Verstuur het ingevulde bericht in WhatsApp om je aanvraag af te ronden.";
+  }else{
+   status.textContent="Verstuur het ingevulde bericht vanuit je e-mailapp naar info@drub.nl. Je kunt je aanvraag ook kopiëren.";
+   window.location.href="mailto:info@drub.nl?subject="+encodeURIComponent("Gratis websiteconcept aanvragen — "+value("business"))+"&body="+encodeURIComponent(text);
+  }
+ }
+ fallback.querySelectorAll("[data-channel]").forEach(button=>button.addEventListener("click",()=>manualSend(button.dataset.channel)));
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(sending)return;
+  if(current<steps.length-1){advance();return}
+  if(!validateAll())return;
+  if(!configured){fallback.hidden=false;return}
+  if(form.elements.namedItem("botcheck").checked)return;
+  sending=true;submitButton.disabled=true;form.setAttribute("aria-busy","true");
+  status.textContent="Je aanvraag wordt verzonden…";
+  const requestController=new AbortController();
+  const timeout=setTimeout(()=>requestController.abort(),15000);
+  try{
+   const response=await fetch("https://api.web3forms.com/submit",{
+    method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    signal:requestController.signal,
+    body:JSON.stringify({access_key:accessKey,subject:"DRUB — Conceptaanvraag: "+value("business").replace(/[\r\n]/g," "),from_name:"DRUB conceptaanvraag",name:value("contactName"),email:value("email"),message:message()})
+   });
+   const result=await response.json();
+   if(!response.ok||result.success!==true)throw new Error("Submission not confirmed");
+   showSuccess();
+  }catch{
+   fallback.hidden=false;
+   status.textContent="De verzending kon niet worden bevestigd. Je antwoorden zijn bewaard zolang dit formulier open blijft. Probeer opnieuw of verstuur via e-mail of WhatsApp.";
+  }finally{
+   clearTimeout(timeout);sending=false;submitButton.disabled=false;form.removeAttribute("aria-busy");
+  }
  });
  form.querySelector(".drub-intake-copy").addEventListener("click",async()=>{
   for(let i=0;i<steps.length;i++)if(!validate(i))return;
@@ -1656,14 +1690,8 @@ body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
  dialog.addEventListener("close",()=>{
   if(success.hidden)return;
   success.hidden=true;form.hidden=false;progressContainer.hidden=false;heading.hidden=false;description.hidden=false;
-  form.reset();showStep(0,false);
+  form.reset();fallback.hidden=configured;showStep(0,false);
  });
  showStep(0,false);
- const url=new URL(window.location.href);
- if(url.searchParams.get("concept")==="ontvangen"){
-  url.searchParams.delete("concept");
-  history.replaceState(null,"",url);
-  showSuccess();
- }
 })();</script>
 </body></html>
