@@ -1267,7 +1267,7 @@ body.showreel-page.webstudio-page .drub-finale-layout .drub-cinema-contact-butto
 </style>
 <style id="drub-pocket-visual-design">
 /* A tangible, editorial pocket motif. The actual DRUB screen is rendered in
-   HTML and the existing scroll compositor lifts it out towards the phone trio. */
+   HTML. The device slides behind the original pocket seam before the trio arrives. */
 .drub-cinema-title.drub-pocket-scene{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,70px);align-items:center;text-align:left;width:min(100%,1420px);max-width:1420px;margin:0 auto}
 .drub-cinema-ready .drub-cinema-title.drub-pocket-scene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,70px);width:100%;max-width:none;align-items:center;justify-content:center;padding:clamp(75px,11svh,110px) 7vw clamp(60px,10svh,92px)}
 .drub-pocket-copy{min-width:0;justify-self:start}
@@ -1276,8 +1276,9 @@ body.showreel-page.webstudio-page .drub-finale-layout .drub-cinema-contact-butto
 .drub-pocket-copy .drub-journey{max-width:550px;margin:clamp(18px,4svh,35px) 0 0}
 .drub-pocket-visual{position:relative;isolation:isolate;width:min(100%,58svh,570px);aspect-ratio:1;justify-self:center;overflow:hidden;border:1px solid #dcebcf38;border-radius:clamp(18px,2.6vw,34px);background:#304237 url("assets/drub-jeans-pocket.webp") center/cover no-repeat;box-shadow:0 25px 65px #080f1460;container-type:inline-size}
 .drub-pocket-device-mask{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 35.7%,75% 35.7%,51% 35.9%,26% 35.6%,0 35.6%);overflow:hidden}
+.drub-pocket-device-mask::after{content:"";position:absolute;left:28%;right:28%;top:32.3%;height:3.7%;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#10181280 0,transparent 72%)}
 .drub-pocket-visual::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 74%,#0d1b1320 100%)}
-.drub-pocket-device{position:absolute;left:36%;top:2.5%;width:30%;aspect-ratio:.49;padding:1.35cqw;box-sizing:border-box;border-radius:5.1cqw;background:linear-gradient(140deg,#b7c5b8,#343d35 13%,#0d1410 34%,#45564a 76%,#91a293);box-shadow:0 1.8cqw 4cqw #070d09b8,inset 0 0 0 1px #e6efe58a,inset 0 0 0 3px #1b271bc2;transform:rotate(-8deg);z-index:3;will-change:transform}
+.drub-pocket-device{position:absolute;left:36.5%;top:2.5%;width:27%;aspect-ratio:.49;padding:1.35cqw;box-sizing:border-box;border-radius:5.1cqw;background:linear-gradient(140deg,#b7c5b8,#343d35 13%,#0d1410 34%,#45564a 76%,#91a293);box-shadow:0 1.8cqw 4cqw #070d09b8,inset 0 0 0 1px #e6efe58a,inset 0 0 0 3px #1b271bc2;transform:translateY(28%) rotate(-2deg);transform-origin:50% 12%;z-index:3;will-change:transform}
 .drub-pocket-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4cqw;background:#e8eee4;color:#1c3023;text-align:left}
 .drub-pocket-dynamic{position:absolute;left:35%;top:1.15cqw;width:30%;height:2.55cqw;border-radius:9cqw;background:#0a100b;z-index:2}
 .drub-pocket-status{display:flex;justify-content:space-between;align-items:center;height:8%;padding:0 7%;box-sizing:border-box;font:700 max(5px,1.6cqw)/1 Inter,Arial,sans-serif;color:#142118}
@@ -1711,7 +1712,7 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
  const phase=(n,a,b)=>smooth((n-a)/(b-a));
  const px=n=>Math.round(n*10)/10;
  const cache=new WeakMap();
- let frame=0,needsMeasure=true,height=0,width=0,start=0,travel=1,active=false,lastScroll=NaN,lastViewportWidth=0,headerQuiet=false;
+ let frame=0,needsMeasure=true,height=0,width=0,pocketWidth=0,pocketHeight=0,start=0,travel=1,active=false,lastScroll=NaN,lastViewportWidth=0,headerQuiet=false;
  const set=(el,key,value)=>{
   let previous=cache.get(el);
   if(!previous){previous={};cache.set(el,previous)}
@@ -1724,6 +1725,7 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
   const rect=scene.getBoundingClientRect();
   height=stage.offsetHeight||window.innerHeight;
   width=stage.clientWidth;
+  pocketWidth=pocketVisual.clientWidth;pocketHeight=pocketVisual.clientHeight;
   start=window.scrollY+rect.top;
   travel=Math.max(1,scene.offsetHeight-height);
   units.forEach(unit=>{unit.previewTravel=Math.max(0,Math.min(unit.content.scrollHeight-unit.screen.clientHeight,unit.screen.clientHeight*.72))});
@@ -1747,9 +1749,11 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
   const one=phase(entry,.14,.75),two=phase(entry,.34,.95);
   const mobile=compact.matches;
   const phoneProgress=clamp(p/.52);
-  const exit=phase(phoneProgress,.12,.43),arrive=phase(phoneProgress,.21,.69);
+  // Give the pocket its own scroll-driven action before the trio enters.
+  const pocketInset=phase(phoneProgress,.015,.32);
+  const exit=phase(phoneProgress,.35,.60),arrive=phase(phoneProgress,.37,.78);
   const phoneExit=phase(p,.53,.69),laptopArrive=phase(p,.61,.89);
-  const showPhone=phase(phoneProgress,.20,.42)*(1-phoneExit);
+  const showPhone=phase(phoneProgress,.38,.58)*(1-phoneExit);
   opacity(line1,one);opacity(line2,two);opacity(copy,two);
   move(line1,-width*(mobile ? .055 : .14)*(1-one),height*(mobile ? .035 : .07)*(1-one));
   move(line2,width*(mobile ? .055 : .14)*(1-two),height*(mobile ? .045 : .08)*(1-two));
@@ -1758,9 +1762,12 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
   const pocketReveal=phase(entry,.10,.82);
   opacity(pocketVisual,pocketReveal);
   move(pocketVisual,width*(mobile?.025:.045)*(1-pocketReveal),height*.025*(1-pocketReveal),.96+.04*pocketReveal);
-  move(pocketDevice,0,height*(.012*(1-pocketReveal)-.046*exit),1,-5-2*(1-pocketReveal)+2*exit);
+  // The fabric seam stays fixed. The device travels downward behind it,
+  // with a slight straightening movement as it seats in the pocket.
+  // Using the square visual\'s own dimensions keeps the lip aligned on mobile.
+  move(pocketDevice,-pocketWidth*.035*(1-pocketInset),pocketHeight*(.235*pocketInset-.008*(1-pocketReveal)),1,-9+9.5*pocketInset);
   opacity(phone,showPhone);
-  const factIn=phase(phoneProgress,.44,.72),factOut=1-phoneExit;
+  const factIn=phase(phoneProgress,.55,.80),factOut=1-phoneExit;
   opacity(mobileFact,factIn*factOut);
   const wide=width>=1250&&height>=650&&!mobile;
   set(mobileFact,"transform",wide?"translate3d(0,calc(-50% + "+px(18*(1-factIn)-24*phoneExit)+"px),0)":"translate3d(-50%,"+px(18*(1-factIn)-24*phoneExit)+"px,0)");
