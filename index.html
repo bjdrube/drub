@@ -1463,6 +1463,33 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
 #home.drub-portal-enabled .drub-portal-track>.drub-portal-inactive .drub-quiet-content,#home.drub-portal-enabled .drub-portal-track>.drub-portal-inactive .drub-quiet-scroll{visibility:hidden}
 @media(max-width:800px){#home.drub-portal-enabled{--drub-portal-travel:105svh;--drub-portal-overlap:27svh}}
 </style>
+<style id="drub-architectural-door">
+/* Architectural portal: real perspective, a hinged door leaf and light from the room beyond. */
+body.showreel-page.webstudio-page .web-hero.drub-quiet-hero{background:#242d23!important}
+body.showreel-page.webstudio-page .drub-quiet-hero .drub-door-camera{overflow:hidden;background:#283128;isolation:isolate}
+.drub-door-wall{position:absolute;inset:0 0 11%;background:radial-gradient(ellipse at 75% 51%,#77806b30 0%,transparent 42%),radial-gradient(ellipse at 20% 5%,#8d917332 0%,transparent 54%),linear-gradient(120deg,#343b2f,#242c23 62%,#111b16 100%);box-shadow:inset 0 -12px 45px #0e17134d}
+.drub-door-wall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(91deg,#ffffff06 0 1px,transparent 1px 5px),repeating-linear-gradient(2deg,#111a1508 0 1px,transparent 1px 4px);opacity:.28;pointer-events:none}
+.drub-door-wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(8px,2.1svh,22px);background:linear-gradient(#626b55,#434d3c 18%,#343d31 75%,#1b241c);border-top:1px solid #93998138;box-shadow:0 4px 12px #080e0b80}
+.drub-door-floor{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,#121a14 0%,#343d2c 55%,#414737 100%);box-shadow:inset 0 16px 30px #0d150f92}
+.drub-door-floor::after{content:"";position:absolute;inset:0;opacity:.34;background:repeating-linear-gradient(118deg,transparent 0 46px,#151b14 48px,#a2a18c33 49px,transparent 51px 110px)}
+.drub-door-frame{position:absolute;box-sizing:border-box;right:11%;bottom:10.5%;width:clamp(250px,29vw,490px);height:min(77svh,850px);padding:clamp(10px,1.15vw,19px);background:linear-gradient(110deg,#5b6452 0%,#384335 18%,#313a2d 82%,#141e16 100%);border:1px solid #84907a43;box-shadow:0 24px 80px #040b0670,6px 6px 18px #0d160ed9,inset 2px 2px 1px #b4b99a24,inset -2px -2px 2px #101a12;isolation:isolate}
+.drub-door-frame::before{content:"";position:absolute;inset:5px;border:1px solid #bdc5a51c;pointer-events:none}
+.drub-door-opening{position:absolute;inset:clamp(10px,1.15vw,19px) clamp(10px,1.15vw,19px) 2px;perspective:1050px;perspective-origin:53% 48%;overflow:hidden;background:#181f16;box-shadow:0 0 0 2px #11180f,inset 12px 5px 25px #0a110a}
+.drub-door-interior{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 62% 42%,#e0e6b9 0%,#9fa783 27%,#465445 58%,#1d2b21 99%);box-shadow:inset 14px 0 22px #122018a6,inset -11px 0 26px #162018a0}
+.drub-door-distant-wall{position:absolute;inset:4% 5% 13% 14%;background:linear-gradient(125deg,#d9dfb936,#becba025 55%,#273c2c50);border-left:1px solid #f2f8d946;box-shadow:inset 10px 0 24px #121e1826}
+.drub-door-interior-floor{position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(180deg,#aeb18d,#4b5a40 100%);clip-path:polygon(15% 0,87% 0,100% 100%,0 100%)}
+.drub-door-leaf{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(var(--drub-door-angle,19deg));transform-style:preserve-3d;will-change:transform;z-index:2}
+.drub-door-face{position:absolute;inset:0;box-sizing:border-box;overflow:hidden;background:linear-gradient(100deg,#535e4b 0%,#4a5542 3%,#384735 40%,#303d2e 80%,#465241 100%);border:1px solid #71806970;box-shadow:inset 1px 0 2px #a4af8d33,inset -4px 0 12px #0e1b14aa,8px 0 22px #101a14a6}
+.drub-door-face::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(91deg,#ced3b508 0 1px,#172a1b29 1px 2px,transparent 2px 8px);mix-blend-mode:soft-light}
+.drub-door-panel{position:absolute;left:8%;right:8%;border:1px solid #89947734;box-shadow:inset 2px 2px 8px #111e145b,0 1px 1px #89957c42;background:linear-gradient(115deg,#27392b22,#a1aa9010 65%,#0a1a0e30)}
+.drub-door-panel-top{top:7%;height:53%}.drub-door-panel-bottom{bottom:7%;height:26%}
+.drub-door-handle{position:absolute;top:56%;right:8%;width:clamp(14px,2.3vw,34px);height:clamp(37px,5.3svh,62px);border-radius:4px;background:linear-gradient(100deg,#abae99,#767d6b 48%,#3e493a 83%,#a3aa96);box-shadow:2px 4px 5px #111c14a6;border:1px solid #c5cbaf56}
+.drub-door-handle i{position:absolute;right:24%;top:29%;width:clamp(30px,5vw,81px);height:clamp(5px,.8svh,11px);border-radius:3px;background:linear-gradient(180deg,#c3c6b0,#858c78 35%,#4c5848 82%);box-shadow:1px 3px 4px #0e1910ba;transform-origin:right center;transform:rotate(-4deg)}
+.drub-door-threshold{position:absolute;bottom:-3px;left:-1%;right:-1%;height:5px;background:linear-gradient(#a0a88b,#495442 75%,#1b251a);box-shadow:0 4px 8px #070d08}
+.drub-door-light-spill{position:absolute;bottom:0;right:5%;width:50%;height:15%;background:linear-gradient(100deg,#e1e9b60c,#e1e9b62e 60%,#e1e9b600);clip-path:polygon(49% 0,71% 0,100% 100%,0 100%);opacity:var(--drub-door-spill,.4);filter:blur(8px)}
+@media(max-width:800px){.drub-door-frame{right:7%;width:min(57vw,39svh);height:60svh;bottom:8%;padding:10px}.drub-door-opening{inset:10px 10px 2px}.drub-door-wall{bottom:8.5%}.drub-door-floor{height:9%}.drub-door-light-spill{right:0;width:85%;height:10%}.drub-door-camera .drub-door-handle{width:15px;height:36px}}
+@media(max-height:500px) and (orientation:landscape){.drub-door-frame{height:77svh;width:28svh;right:12%}}
+</style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true">DRUB<sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB, naar de bovenkant">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -1504,28 +1531,18 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
 <main id="home">
 <div class="drub-portal-track">
 <section class="web-hero drub-quiet-hero" aria-labelledby="drub-home-title">
- <div class="drub-hall-background" aria-hidden="true">
-  <div class="drub-hall-scene">
-   <img class="drub-hall-photo" src="assets/drub-hall-iphone.webp" alt="" fetchpriority="high" decoding="async" width="1672" height="941">
-   <div class="drub-hall-screen">
-    <div class="drub-hall-site-nav"><b>DRUB<sup>®</sup></b><span>Menu</span></div>
-    <div class="drub-hall-site-copy">
-     <small>WEBDESIGN &amp; WEBSITEBOUW</small>
-     <strong>Geef je bedrijf<br><em>online smoel ;)</em></strong>
-     <span>Benieuwd hoe jouw website eruit kan zien?</span>
-     <span class="drub-hall-site-cta">Vraag gratis een concept aan ↗</span>
-     <span class="drub-hall-site-link">Bekijk projecten ↗</span>
-     <span class="drub-hall-site-benefits">✓ Pas betalen bij oplevering<br>✓ Hosting &amp; onderhoud inbegrepen</span>
-    </div>
-    <div class="drub-hall-site-island"></div>
+ <div class="drub-hall-background drub-door-camera" aria-hidden="true">
+  <div class="drub-door-wall"></div>
+  <div class="drub-door-floor"></div>
+  <div class="drub-door-light-spill"></div>
+  <div class="drub-door-frame">
+   <div class="drub-door-opening">
+    <div class="drub-door-interior"><div class="drub-door-distant-wall"></div><div class="drub-door-interior-floor"></div></div>
+    <div class="drub-door-leaf"><div class="drub-door-face"><div class="drub-door-panel drub-door-panel-top"></div><div class="drub-door-panel drub-door-panel-bottom"></div><div class="drub-door-handle"><i></i></div></div></div>
    </div>
+   <div class="drub-door-threshold"></div>
   </div>
  </div>
- <script>
- (()=>{const frame=document.querySelector('.drub-hall-background'),scene=frame?.querySelector('.drub-hall-scene');if(!scene)return;
- const sync=()=>{const w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return;const scale=Math.max(w/1672,h/941),x=matchMedia('(max-width:800px)').matches?.56:.5;scene.style.transform='translate('+((w-1672*scale)*x)+'px,'+((h-941*scale)*.5)+'px) scale('+scale+')';scene.style.visibility='visible';};
- sync();if('ResizeObserver'in window)new ResizeObserver(sync).observe(frame);window.addEventListener('resize',sync,{passive:true});})();
- </script>
  <div class="drub-portal-vignette" aria-hidden="true"></div>
  <div class="drub-quiet-content">
   <p class="drub-quiet-kicker">Webdesign &amp; websitebouw</p>
@@ -1755,7 +1772,8 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
  if(!hero||!next)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height: 480px) and (orientation: landscape)'),mobile=matchMedia('(max-width: 800px)');
  const clamp=n=>Math.min(1,Math.max(0,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},phase=(n,a,b)=>smooth((n-a)/(b-a));
- const properties=['--drub-portal-camera','--drub-portal-hero-opacity','--drub-portal-origin-x','--drub-portal-origin-y','--drub-portal-shade','--drub-portal-copy','--drub-portal-copy-y','--drub-portal-vignette'];
+ const door=hero.querySelector('.drub-door-frame');if(!door)return;
+ const properties=['--drub-door-angle','--drub-door-spill','--drub-portal-camera','--drub-portal-hero-opacity','--drub-portal-origin-x','--drub-portal-origin-y','--drub-portal-shade','--drub-portal-copy','--drub-portal-copy-y','--drub-portal-vignette'];
  let enabled=false, raf=0, dirty=true,start=0,travel=1,w=0,h=0,targetX=0,targetY=0,maxZoom=1,last=-1,physicalHeight=0,visual=null,lastTime=0,handoffStart=.74;
  const set=(name,value)=>hero.style.setProperty(name,value);
  const measure=()=>{
@@ -1764,17 +1782,16 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
   if(actualHeight!==physicalHeight){physicalHeight=actualHeight;home.style.setProperty('--drub-portal-hero-height',actualHeight+'px');}
   start=window.scrollY+track.getBoundingClientRect().top;
   travel=Math.max(1,track.offsetHeight-actualHeight);
-  const fit=Math.max(w/1672,h/941),offsetX=(w-1672*fit)*(mobile.matches?.56:.5),offsetY=(h-941*fit)*.5;
-  // Centre of the same perspective-mapped screen used in the hallway composition.
-  targetX=offsetX+920.562*fit;targetY=offsetY+639.374*fit;
-  maxZoom=Math.min(22,Math.max(7,w/(125*fit),h/(55*fit)));
+  // Target the open part of the doorway, not the door leaf itself.
+  targetX=door.offsetLeft+door.offsetWidth*.67;targetY=door.offsetTop+door.offsetHeight*.47;
+  maxZoom=Math.min(7,Math.max(2.6,w/(door.offsetWidth*.64),h/(door.offsetHeight*.72)));
   // Use the centre of the virtual lens; the camera path moves beneath it.
   set('--drub-portal-origin-x',(w*.5)+'px');set('--drub-portal-origin-y',(h*.5)+'px');
   handoffStart=clamp((window.scrollY+next.getBoundingClientRect().top-start)/travel);
   dirty=false;last=-1;visual=null;lastTime=0;
  };
  // A cubic camera dolly: the lens moves along a curved path, first forward
- // along the hall, then turns gently and lowers toward the phone.
+ // toward the doorway and passes through the widening opening.
  const bezier=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
  const paint=(now)=>{
   raf=0;if(!enabled)return;if(dirty)measure();
@@ -1793,8 +1810,10 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
   const isMobile=mobile.matches;
   const pathX=bezier(cx,cx+w*(isMobile?.045:.11),targetX+w*(isMobile?.08:.07),targetX,turn);
   const pathY=bezier(cy,cy-h*.028,targetY-h*.145,targetY,turn);
-  // A small natural camera roll accompanies the bend; ease it out as the lens enters the display.
-  const roll=(isMobile?4.5:7.5)*Math.sin(Math.PI*phase(p,.08,.91));
+  // A small natural camera roll accompanies the bend through the threshold.
+  const roll=(isMobile?1.5:2.5)*Math.sin(Math.PI*phase(p,.08,.91));
+  const opening=phase(p,.025,.66);
+  set('--drub-door-angle',(19+76*opening).toFixed(2)+'deg');set('--drub-door-spill',(.40+.55*opening).toFixed(3));
   const copy=1-phase(p,.015,.29);
   set('--drub-portal-camera','rotate('+roll.toFixed(3)+'deg) scale('+zoom.toFixed(4)+') translate3d('+(cx-pathX).toFixed(2)+'px,'+(cy-pathY).toFixed(2)+'px,0)');
   set('--drub-portal-shade',(1-phase(p,.04,.45)).toFixed(3));
