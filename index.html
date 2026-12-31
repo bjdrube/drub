@@ -1449,7 +1449,7 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
 </style>
 <style id="drub-portal-transition">
 /* A scroll-driven camera move through the photographed phone, into the live next chapter. */
-#home.drub-portal-enabled{--drub-portal-travel:105svh;--drub-portal-overlap:30svh;--drub-portal-hero-height:100svh}
+#home.drub-portal-enabled{--drub-portal-travel:120svh;--drub-portal-overlap:32svh;--drub-portal-hero-height:100svh}
 #home.drub-portal-enabled>.drub-portal-track{position:relative;z-index:2;height:calc(var(--drub-portal-hero-height) + var(--drub-portal-travel));pointer-events:none;overflow:visible}
 body.showreel-page.webstudio-page #home.drub-portal-enabled .drub-portal-track>.web-hero.drub-quiet-hero{position:sticky!important;top:0;pointer-events:auto;opacity:var(--drub-portal-hero-opacity,1)}
 body.showreel-page.webstudio-page #home.drub-portal-enabled .drub-portal-track>.web-hero.drub-quiet-hero.drub-portal-inactive{pointer-events:none}
@@ -1461,7 +1461,7 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled .web-hero.drub-quiet
 .drub-portal-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#10161300 24%,#10161342 67%,#101613a0 100%)}
 body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.drub-iphone-cinema{z-index:1;margin-top:calc(0px - var(--drub-portal-hero-height) - var(--drub-portal-overlap))!important}
 #home.drub-portal-enabled .drub-portal-track>.drub-portal-inactive .drub-quiet-content,#home.drub-portal-enabled .drub-portal-track>.drub-portal-inactive .drub-quiet-scroll{visibility:hidden}
-@media(max-width:800px){#home.drub-portal-enabled{--drub-portal-travel:90svh;--drub-portal-overlap:24svh}}
+@media(max-width:800px){#home.drub-portal-enabled{--drub-portal-travel:105svh;--drub-portal-overlap:27svh}}
 </style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true">DRUB<sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB, naar de bovenkant">DRUB<span>®</span></a>
@@ -1756,7 +1756,7 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height: 480px) and (orientation: landscape)'),mobile=matchMedia('(max-width: 800px)');
  const clamp=n=>Math.min(1,Math.max(0,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},phase=(n,a,b)=>smooth((n-a)/(b-a));
  const properties=['--drub-portal-camera','--drub-portal-hero-opacity','--drub-portal-origin-x','--drub-portal-origin-y','--drub-portal-shade','--drub-portal-copy','--drub-portal-copy-y','--drub-portal-vignette'];
- let enabled=false, raf=0, dirty=true,start=0,travel=1,w=0,h=0,targetX=0,targetY=0,maxZoom=1,last=-1,physicalHeight=0;
+ let enabled=false, raf=0, dirty=true,start=0,travel=1,w=0,h=0,targetX=0,targetY=0,maxZoom=1,last=-1,physicalHeight=0,visual=null,lastTime=0,handoffStart=.74;
  const set=(name,value)=>hero.style.setProperty(name,value);
  const measure=()=>{
   w=hero.clientWidth;h=hero.clientHeight;
@@ -1768,22 +1768,40 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
   // Centre of the same perspective-mapped screen used in the hallway composition.
   targetX=offsetX+920.562*fit;targetY=offsetY+639.374*fit;
   maxZoom=Math.min(22,Math.max(7,w/(125*fit),h/(55*fit)));
-  set('--drub-portal-origin-x',targetX+'px');set('--drub-portal-origin-y',targetY+'px');
-  dirty=false;last=-1;
+  // Use the centre of the virtual lens; the camera path moves beneath it.
+  set('--drub-portal-origin-x',(w*.5)+'px');set('--drub-portal-origin-y',(h*.5)+'px');
+  handoffStart=clamp((window.scrollY+next.getBoundingClientRect().top-start)/travel);
+  dirty=false;last=-1;visual=null;lastTime=0;
  };
- const paint=()=>{
+ // A cubic camera dolly: the lens moves along a curved path, first forward
+ // along the hall, then turns gently and lowers toward the phone.
+ const bezier=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+ const paint=(now)=>{
   raf=0;if(!enabled)return;if(dirty)measure();
-  const p=clamp((window.scrollY-start)/travel);
-  if(p===last)return;last=p;
-  const approach=phase(p,.015,.83),zoom=Math.exp(Math.log(maxZoom)*approach),pan=phase(p,.025,.66);
-  const tx=(w*.5-targetX)*pan,ty=(h*.5-targetY)*pan;
-  const copy=1-phase(p,.015,.29),handoff=phase(p,.715,1);
-  set('--drub-portal-camera','translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+zoom.toFixed(4)+')');
+  const raw=clamp((window.scrollY-start)/travel);
+  const dt=lastTime?Math.min(50,Math.max(1,now-lastTime)):16;lastTime=now;
+  // Dampen uneven trackpad and wheel impulses without taking over native scrolling.
+  if(visual===null||window.scrollY>start+travel+h*.12)visual=raw;
+  else visual+=(raw-visual)*(1-Math.exp(-dt/68));
+  if(Math.abs(raw-visual)<.00065)visual=raw;
+  const p=clamp(visual);
+  if(Math.abs(raw-visual)>.00065)request();
+  const handoff=phase(raw,handoffStart,1);
+  if(p===last&&raw===visual)return;last=p;
+  const approach=phase(p,0,.86),zoom=Math.exp(Math.log(maxZoom)*approach);
+  const turn=phase(p,.035,.76),cx=w*.5,cy=h*.5;
+  const isMobile=mobile.matches;
+  const pathX=bezier(cx,cx+w*(isMobile?.045:.11),targetX+w*(isMobile?.08:.07),targetX,turn);
+  const pathY=bezier(cy,cy-h*.028,targetY-h*.145,targetY,turn);
+  // A small natural camera roll accompanies the bend; ease it out as the lens enters the display.
+  const roll=(isMobile?4.5:7.5)*Math.sin(Math.PI*phase(p,.08,.91));
+  const copy=1-phase(p,.015,.29);
+  set('--drub-portal-camera','rotate('+roll.toFixed(3)+'deg) scale('+zoom.toFixed(4)+') translate3d('+(cx-pathX).toFixed(2)+'px,'+(cy-pathY).toFixed(2)+'px,0)');
   set('--drub-portal-shade',(1-phase(p,.04,.45)).toFixed(3));
   set('--drub-portal-copy',copy.toFixed(3));set('--drub-portal-copy-y',(-32*(1-copy)).toFixed(1)+'px');
   set('--drub-portal-vignette',(phase(p,.28,.66)*.75).toFixed(3));
   set('--drub-portal-hero-opacity',(1-handoff).toFixed(3));
-  const inactive=p>.30;
+  const inactive=raw>.30;
   hero.classList.toggle('drub-portal-inactive',inactive);
   if(hero.inert!==inactive)hero.inert=inactive;
  };
@@ -1792,7 +1810,7 @@ body.showreel-page.webstudio-page #home.drub-portal-enabled>#volgende-sectie.dru
  const mode=()=>{
   enabled=!reduce.matches&&!short.matches;
   home.classList.toggle('drub-portal-enabled',enabled);
-  if(enabled){dirty=true;last=-1;request()}
+  if(enabled){dirty=true;last=-1;visual=null;lastTime=0;request()}
   else{hero.inert=false;hero.classList.remove('drub-portal-inactive');properties.forEach(p=>hero.style.removeProperty(p));home.style.removeProperty('--drub-portal-hero-height');physicalHeight=0}
   window.dispatchEvent(new Event('resize'));
  };
