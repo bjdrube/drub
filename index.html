@@ -1274,30 +1274,19 @@ body.showreel-page.webstudio-page .drub-finale-layout .drub-cinema-contact-butto
 .drub-pocket-copy h2{font:500 clamp(43px,6.35vw,108px)/.94 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.075em;text-wrap:initial}
 .drub-pocket-copy>p{font:400 clamp(13px,1.3vw,16px)/1.6 Inter,Arial,sans-serif;max-width:510px;margin:22px 0 0;color:#d4dfd4;text-wrap:pretty}
 .drub-pocket-copy .drub-journey{max-width:550px;margin:clamp(18px,4svh,35px) 0 0}
-.drub-pocket-visual{position:relative;isolation:isolate;width:min(100%,58svh,570px);aspect-ratio:1;justify-self:center;overflow:hidden;border:1px solid #dcebcf38;border-radius:clamp(18px,2.6vw,34px);background:radial-gradient(ellipse at 68% 28%,#738c76 0%,#405d49 30%,#24382d 63%,#18271f 100%);box-shadow:0 25px 65px #080f1460,inset 0 0 40px #dcebcf12;container-type:inline-size}
-.drub-pocket-visual::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#e5f1e20e calc(12.5% - 1px),#e5f1e20e 12.5%),repeating-linear-gradient(0deg,transparent 0,transparent calc(12.5% - 1px),#e5f1e209 calc(12.5% - 1px),#e5f1e209 12.5%);mask-image:radial-gradient(ellipse,#000 20%,transparent 90%)}
-.drub-pocket-orbit{position:absolute;inset:12% 9% 9%;border:1px solid #dcebcf39;border-radius:50%;transform:rotate(-28deg);pointer-events:none}
-.drub-pocket-orbit::after{content:"";position:absolute;inset:-9% -8%;border:1px solid #dcebcf1f;border-radius:50%}
-.drub-pocket-browser{position:absolute;left:8%;top:20%;width:48%;height:34%;z-index:1;transform:rotate(-12deg);border:1px solid #cfe0cbae;border-radius:3cqw;background:#dce7d7;box-shadow:0 3cqw 8cqw #10221966;overflow:hidden;opacity:.90}
-.drub-pocket-browserbar{height:17%;display:flex;align-items:center;justify-content:space-between;padding:0 9%;background:#c2d2c1;color:#384a3d;font:600 max(7px,1.8cqw)/1 Inter,Arial,sans-serif}
-.drub-pocket-browserbar>span{display:flex;gap:.8cqw}
-.drub-pocket-browserbar i{display:block;width:1cqw;height:1cqw;border-radius:100%;background:#6a8471}
-.drub-pocket-browsercontent{display:grid;grid-template-columns:1fr .95fr;gap:8%;height:83%;padding:8%;box-sizing:border-box}
-.drub-pocket-browserphoto{border-radius:1cqw;background:linear-gradient(140deg,#172e2290,#172e2210),url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=630&h=375&dpr=1") center/cover no-repeat,#72927b}
-.drub-pocket-browserlines{display:grid;align-content:center;gap:1.75cqw}
-.drub-pocket-browserlines i{display:block;height:1cqw;background:#869e89;border-radius:2cqw}
-.drub-pocket-browserlines i:nth-child(1){height:3.5cqw;width:90%;background:#3e5b47}
-.drub-pocket-browserlines i:nth-child(3){width:65%}
-.drub-pocket-device{position:absolute;left:36%;top:11%;width:34%;aspect-ratio:.49;padding:1.35cqw;box-sizing:border-box;border-radius:5.1cqw;background:linear-gradient(140deg,#b7c5b8,#343d35 13%,#0d1410 34%,#45564a 76%,#91a293);box-shadow:0 4cqw 10cqw #0a1613a6,inset 0 0 0 1px #e6efe58a,inset 0 0 0 3px #1b271bc2;transform:rotate(-8deg);z-index:3;will-change:transform}
+.drub-pocket-visual{position:relative;isolation:isolate;width:min(100%,58svh,570px);aspect-ratio:1;justify-self:center;overflow:hidden;border:1px solid #dcebcf38;border-radius:clamp(18px,2.6vw,34px);background:#304237 url("assets/drub-jeans-pocket.webp") center/cover no-repeat;box-shadow:0 25px 65px #080f1460;container-type:inline-size}
+.drub-pocket-device-mask{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 35.7%,75% 35.7%,51% 35.9%,26% 35.6%,0 35.6%);overflow:hidden}
+.drub-pocket-visual::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 74%,#0d1b1320 100%)}
+.drub-pocket-device{position:absolute;left:36%;top:2.5%;width:30%;aspect-ratio:.49;padding:1.35cqw;box-sizing:border-box;border-radius:5.1cqw;background:linear-gradient(140deg,#b7c5b8,#343d35 13%,#0d1410 34%,#45564a 76%,#91a293);box-shadow:0 1.8cqw 4cqw #070d09b8,inset 0 0 0 1px #e6efe58a,inset 0 0 0 3px #1b271bc2;transform:rotate(-8deg);z-index:3;will-change:transform}
 .drub-pocket-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4cqw;background:#e8eee4;color:#1c3023;text-align:left}
 .drub-pocket-dynamic{position:absolute;left:35%;top:1.15cqw;width:30%;height:2.55cqw;border-radius:9cqw;background:#0a100b;z-index:2}
 .drub-pocket-status{display:flex;justify-content:space-between;align-items:center;height:8%;padding:0 7%;box-sizing:border-box;font:700 max(5px,1.6cqw)/1 Inter,Arial,sans-serif;color:#142118}
 .drub-pocket-sitenav{display:flex;align-items:center;justify-content:space-between;height:9%;padding:0 7%;font:600 max(5px,1.6cqw)/1 Inter,Arial,sans-serif}
 .drub-pocket-sitenav b{font:800 max(9px,3.8cqw)/1 Inter,Arial,sans-serif;letter-spacing:-.1em}
 .drub-pocket-sitenav sup,.drub-pocket-tag sup{font-size:.38em;vertical-align:top;letter-spacing:0;margin-left:1px}
-.drub-pocket-sitehero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:59%;box-sizing:border-box;padding:8% 7%;background:linear-gradient(100deg,#14251bd4,#203b2e3b),url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=630&h=375&dpr=1") center/cover no-repeat,#304c39;color:#fff}
+.drub-pocket-sitehero{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:59%;box-sizing:border-box;padding:11% 7%;background:linear-gradient(100deg,#14251bd4,#203b2e3b),url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=630&h=375&dpr=1") center/cover no-repeat,#304c39;color:#fff}
 .drub-pocket-sitehero>span{font:600 max(4px,1.25cqw)/1.3 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.drub-pocket-sitehero>strong{display:block;margin:10% 0;font:500 max(11px,5.25cqw)/.93 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.07em}
+.drub-pocket-sitehero>strong{display:block;margin:8% 0;font:500 max(9px,3.8cqw)/.96 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.07em}
 .drub-pocket-sitehero>strong em{font-style:normal;color:#dcebcf}
 .drub-pocket-sitehero>div{display:flex;align-items:center;gap:1.3cqw;padding:1.4cqw 1.7cqw;background:#dcebcf;color:#17291f;border-radius:.9cqw;font:600 max(4px,1.5cqw)/1.2 Inter,Arial,sans-serif}
 .drub-pocket-sitehero svg{width:2.6cqw;height:2.6cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -1307,13 +1296,6 @@ body.showreel-page.webstudio-page .drub-finale-layout .drub-cinema-contact-butto
 .drub-pocket-sitebottom i{height:.6cqw;background:#8da58e;border-radius:1cqw}
 .drub-pocket-sitebottom i:last-child{width:65%}
 .drub-pocket-homebar{position:absolute;bottom:.85cqw;left:33%;width:34%;height:.65cqw;background:#18241a;border-radius:3cqw}
-.drub-pocket-contactcard{position:absolute;z-index:4;right:5%;top:32%;display:flex;align-items:center;gap:1.4cqw;transform:rotate(8deg);border:1px solid #e8f1e4b0;padding:2cqw;border-radius:2.4cqw;background:#dcebcf;color:#20382b;box-shadow:0 2cqw 5cqw #0d1d1665;font:600 max(7px,2cqw)/1.3 Inter,Arial,sans-serif;white-space:nowrap}
-.drub-pocket-contactcard i{display:block;position:relative;width:3.3cqw;height:2.8cqw;border:1px solid #385440;border-radius:.7cqw}
-.drub-pocket-contactcard i::after{content:"";position:absolute;left:.7cqw;bottom:-.75cqw;width:1cqw;height:1cqw;border-left:1px solid #385440;transform:skewY(-35deg)}
-.drub-pocket-front{position:absolute;left:23%;right:19%;top:60%;height:31%;border-radius:3% 3% 30% 30% / 5% 5% 48% 48%;z-index:5;overflow:hidden;border:1px solid #92ac91;background:repeating-linear-gradient(128deg,#d9e8d110 0,#d9e8d110 1px,transparent 1px,transparent 4px),linear-gradient(160deg,#83a286,#567761 53%,#415b47 100%);box-shadow:0 3cqw 7cqw #0e1f17b0,inset 0 1cqw 0 #edf6e13e,inset 0 -1cqw 3cqw #18281c50}
-.drub-pocket-front::before{content:"";position:absolute;inset:7% 5% 8%;border:1px dashed #dcebcfaa;border-top:0;border-radius:2% 2% 32% 32% / 1% 1% 48% 48%}
-.drub-pocket-front::after{content:"";position:absolute;left:0;right:0;top:2.8cqw;height:1px;background:#dcebcf85;box-shadow:0 2px 3px #172b1f55}
-.drub-pocket-tag{position:absolute;bottom:15%;right:13%;font:800 max(9px,3.4cqw)/1 Inter,Arial,sans-serif;letter-spacing:-.1em;color:#dcebcfe6;text-shadow:0 1px #233c2c}
 @media(min-width:701px) and (max-width:1000px){
  .drub-cinema-ready .drub-cinema-title.drub-pocket-scene{padding-inline:6vw;gap:20px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
  .drub-pocket-copy h2{font-size:clamp(39px,6.1vw,65px)}
@@ -1514,23 +1496,18 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
     <div class="drub-journey" aria-label="De bezoekersreis"><span><i></i> Opvallen</span><span><i></i> Vertrouwen wekken</span><span><i></i> In actie komen</span></div>
    </div>
    <div class="drub-pocket-visual" aria-hidden="true">
-    <div class="drub-pocket-orbit"></div>
-    <div class="drub-pocket-browser">
-     <div class="drub-pocket-browserbar"><span><i></i><i></i><i></i></span><b>drub.nl</b></div>
-     <div class="drub-pocket-browsercontent"><div class="drub-pocket-browserphoto"></div><div class="drub-pocket-browserlines"><i></i><i></i><i></i></div></div>
-    </div>
-    <div class="drub-pocket-device">
+    <div class="drub-pocket-device-mask">
+     <div class="drub-pocket-device">
      <div class="drub-pocket-screen">
       <div class="drub-pocket-dynamic"></div>
       <div class="drub-pocket-status"><span>9:41</span><span>•••</span></div>
       <div class="drub-pocket-sitenav"><b>DRUB<sup>®</sup></b><span>Menu +</span></div>
-      <div class="drub-pocket-sitehero"><span>Webdesign &amp; websitebouw</span><strong>Geef je<br>bedrijf<br><em>online smoel ;)</em></strong><div>Start een project <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></div></div>
+      <div class="drub-pocket-sitehero"><span>Webdesign &amp; websitebouw</span><strong>Geef je bedrijf<br><em>online smoel ;)</em></strong><div>Start een project <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></div></div>
       <div class="drub-pocket-sitebottom"><span>Jouw verhaal.</span><b>Een eigen gezicht.</b><div><i></i><i></i></div></div>
       <div class="drub-pocket-homebar"></div>
      </div>
     </div>
-    <div class="drub-pocket-contactcard"><i></i><span>Direct contact</span></div>
-    <div class="drub-pocket-front"><div class="drub-pocket-tag">DRUB<sup>®</sup></div></div>
+    </div>
    </div>
   </div>
     <div class="drub-cinema-mobile-fact">
@@ -1781,7 +1758,7 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
   const pocketReveal=phase(entry,.10,.82);
   opacity(pocketVisual,pocketReveal);
   move(pocketVisual,width*(mobile?.025:.045)*(1-pocketReveal),height*.025*(1-pocketReveal),.96+.04*pocketReveal);
-  move(pocketDevice,0,height*(.025*(1-pocketReveal)-.065*exit),1,-8-4*(1-pocketReveal)+3*exit);
+  move(pocketDevice,0,height*(.012*(1-pocketReveal)-.046*exit),1,-5-2*(1-pocketReveal)+2*exit);
   opacity(phone,showPhone);
   const factIn=phase(phoneProgress,.44,.72),factOut=1-phoneExit;
   opacity(mobileFact,factIn*factOut);
