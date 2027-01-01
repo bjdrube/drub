@@ -1,33 +1,6 @@
-#studio-navigation {
-  position:fixed; inset:0 0 0 auto; margin:0; border:0; border-radius:0;
-  box-sizing:border-box; width:min(600px,100vw); max-width:none;
-  height:100vh; height:100dvh; max-height:none; overflow:auto;
-  padding:max(16px,env(safe-area-inset-top)) 5vw max(28px,env(safe-area-inset-bottom));
-  background:#17291f; color:#faf6ed; overscroll-behavior:contain;
-}
-#studio-navigation[open]{display:flex;flex-direction:column}
-#studio-navigation::backdrop{background:rgb(10 23 14 / .45)}
-html:has(#studio-navigation[open]){overflow:hidden}
-#studio-navigation button {
-  align-self:flex-end; display:flex; align-items:center; gap:14px; padding:0 18px;
-  min-height:46px; background:#faf6ed; color:#17291f; border:0; border-radius:12px;
-  font:600 15px/1 Inter,Arial,sans-serif; cursor:pointer;
-}
-#studio-navigation button span{font-size:22px;font-weight:400}
-#studio-navigation nav{margin:auto 0; padding:40px 0; display:grid}
-#studio-navigation nav a {
-  display:flex; justify-content:space-between; align-items:center; gap:8px;
-  padding:.38em 0; border-bottom:1px solid #faf6ed40; text-decoration:none;
-  font:500 clamp(32px,min(11vw,7.6vh),64px)/1.1 Inter,Arial,sans-serif;
-  letter-spacing:-.06em; color:inherit;
-}
-#studio-navigation nav a span{display:flex}
-#studio-navigation nav svg{width:.68em;height:.68em;stroke:currentColor;stroke-width:1.55;fill:none}
-#studio-navigation nav a:is([aria-current],:hover,:focus-visible){color:#ffb580}
-body#top :is(#studio-navigation a,#studio-navigation button,.drub-menu summary,.drub-top-contact,.drub-hero-actions a,.showreel-logo):focus-visible {
+body#top :is(.drub-top-contact,.drub-hero-actions a,.showreel-logo):focus-visible {
   outline:3px solid #ffb580!important; outline-offset:4px;box-shadow:0 0 0 8px #17291f!important;
 }
-@keyframes studioOpen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes studioFade{from{opacity:0}to{opacity:1}}
 @keyframes studioLine{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 @keyframes studioArrow{
@@ -40,11 +13,6 @@ body#top :is(#studio-navigation a,#studio-navigation button,.drub-menu summary,.
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:studioFade .24s ease-in reverse both}
   ::view-transition-new(root){animation:studioFade .32s ease-out both}
-  #studio-navigation[open]{animation:studioOpen .46s cubic-bezier(.22,.75,.22,1) both}
-  #studio-navigation[open]::backdrop{animation:studioFade .32s both}
-  #studio-navigation[open] nav a{animation:studioLine .38s calc(.11s + var(--order)*55ms) backwards;transition:color .2s}
-  #studio-navigation[open].leaving{animation:studioOpen .22s ease-in reverse both}
-  #studio-navigation[open].leaving::backdrop{animation:studioFade .22s reverse both}
   html:not(.drub-intro-active) #home #drub-home-title>.drub-landing-first{animation-delay:.14s!important}
   html:not(.drub-intro-active) #home #drub-home-title>.drub-landing-second{animation-delay:.3s!important}
   html:not(.drub-intro-active) #home .drub-hero-concept-intro{animation:studioLine .52s .44s backwards}
@@ -53,15 +21,10 @@ body#top :is(#studio-navigation a,#studio-navigation button,.drub-menu summary,.
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   body#top .showreel-logo span{display:inline-block;transition:rotate .35s,scale .35s!important}
   body#top .showreel-logo:hover span{rotate:18deg;scale:1.18}
-  body#top :is(.drub-top-contact,.drub-hero-actions a,.web-cta .web-button,.price-button,.drub-cinema-contact-button,#studio-navigation a):hover svg{animation:studioArrow .4s ease-in-out!important}
+  body#top :is(.drub-top-contact,.drub-hero-actions a,.web-cta .web-button,.price-button,.drub-cinema-contact-button):hover svg{animation:studioArrow .4s ease-in-out!important}
   @media (forced-colors:none){
-    body#top :is(.showreel-logo,.drub-top-contact,.drub-menu summary,.drub-hero-actions a,.web-cta .web-button,.price-button,.drub-cinema-contact-button,#studio-navigation a,#studio-navigation button){
+    body#top :is(.showreel-logo,.drub-top-contact,.drub-hero-actions a,.web-cta .web-button,.price-button,.drub-cinema-contact-button){
       cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L22 14L13 15L9 23Z' fill='%23ffb580' stroke='%2317291f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2,pointer!important;
     }
   }
-}
-@media(max-width:600px){
-  #studio-navigation{padding-inline:6vw}
-  #studio-navigation[open]{animation-duration:.3s}
-  #studio-navigation[open] nav a{animation-delay:calc(.07s + var(--order)*32ms)}
 }
