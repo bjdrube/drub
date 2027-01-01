@@ -12,9 +12,8 @@
     <path d="M0 153 C98 147 200 98 324 122 S471 174 697 140 S988 164 1127 138 S1334 84 1463 119 Q1538 141 1600 132 V185 H0Z" fill="#102018" fill-opacity=".48" stroke="#dcebcf" stroke-opacity=".23"/>
    </svg>
  </div>`;
-  // The sticky stage is shared by the transparent home scenes.
   const hosts = [
-    '.drub-cinema-stage', '.drub-daynight-sky', '.drub-compare',
+    '.drub-daynight-sky',
     '.ph-hero', '.pc-sticky', '.drub-personal-hero', '.web-cta',
     '.price-hero', '.price-scope', '.price-light', '.price-end'
   ];
