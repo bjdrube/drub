@@ -1,7 +1,7 @@
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  const targets = '.drub-top-contact, .drub-hero-concept, .drub-quiet-projects, .web-cta .web-button, .price-button, .drub-cinema-contact-button';
+  const targets = '.drub-top-contact, .web-cta .web-button, .price-button, .drub-cinema-contact-button';
   document.querySelectorAll(targets).forEach(button => {
     let effect;
     function move(x,y) {

@@ -41,7 +41,6 @@ body#top.webstudio-page .web-footer a:is(:hover,:focus-visible){color:var(--stud
 body#top.webstudio-page .web-footer .web-social-button:is(:hover,:focus-visible){color:var(--studio-ink)!important;background:var(--studio-accent)!important}
 /* Action hierarchy */
 body#top.webstudio-page .drub-top-contact,
-body#top.webstudio-page #home .drub-hero-actions .drub-hero-concept,
 body#top.webstudio-page .web-cta .web-button,
 body#top.webstudio-page #volgende-sectie .drub-cinema-contact .drub-cinema-contact-button,
 body#top.webstudio-page .drub-pricing .price-button,
@@ -50,7 +49,6 @@ body#top .drub-contact-panel .drub-intake-submit:not(:disabled){
  background:var(--studio-accent)!important;color:var(--studio-ink)!important;border-color:var(--studio-accent)!important
 }
 body#top.webstudio-page :is(.drub-top-contact,.web-cta .web-button,.drub-pricing .price-button,.drub-contact-panel .drub-intake-submit:not(:disabled)):is(:hover,:focus-visible),
-body#top.webstudio-page #home .drub-hero-actions .drub-hero-concept:is(:hover,:focus-visible),
 body#top.webstudio-page #volgende-sectie .drub-cinema-contact .drub-cinema-contact-button:is(:hover,:focus-visible),
 body#top #drub-concept-dialog :is(.drub-intake-primary,.drub-intake-success-close):is(:hover,:focus-visible){
  background:var(--studio-hover)!important;color:var(--studio-ink)!important;border-color:var(--studio-hover)!important
@@ -59,12 +57,6 @@ body#top :is(button,a,summary):focus-visible{outline:2px solid currentColor;outl
 /* Home */
 body#top #drub-intro{background:var(--studio-paper);color:var(--studio-ink)}
 body#top #drub-intro:before{background:linear-gradient(165deg,var(--studio-paper),var(--studio-sand))}
-body#top #home .web-hero h1#drub-home-title .drub-landing-line,
-body#top #home .drub-quiet-hero :is(.drub-quiet-kicker,.drub-hero-concept-intro,.drub-quiet-projects,.studio-terms summary){color:var(--studio-paper)!important}
-body#top #home .web-hero h1#drub-home-title :is(em,.drub-quiet-wink),
-body#top #home .drub-quiet-hero :is(.drub-quiet-projects,summary):is(:hover,:focus-visible){color:var(--studio-accent)!important}
-body#top #home .studio-terms .drub-hero-usps{background:var(--studio-ink)}
-body#top #home .studio-terms svg{color:var(--studio-accent)}
 body#top .drub-cinema-stage{background:radial-gradient(ellipse at 49% 45%,#34463b,var(--studio-ink) 55%,var(--studio-night))}
 body#top #volgende-sectie :is(.drub-pocket-copy h2,.drub-finale-copy h3,.drub-compare-header h2,.drub-search-copy h2,.drub-trust-copy h2){color:var(--studio-paper)}
 body#top #volgende-sectie :is(.drub-pocket-copy h2,.drub-finale-copy h3,.drub-compare-header h2,.drub-search-copy h2,.drub-trust-copy h2) em,
