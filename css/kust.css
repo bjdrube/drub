@@ -1,0 +1,41 @@
+/* Kustlijn bij de paginatitels */
+body#top .drub-tide {
+  display:inline-block;
+  flex:none;
+  width:clamp(28px,3vw,38px);
+  height:auto;
+  vertical-align:middle;
+  color:currentColor;
+  opacity:.8;
+  pointer-events:none;
+}
+body#top .drub-personal-intro .drub-tide {margin-inline-start:10px}
+body#top :is(.drub-quiet-kicker,.ph-hero .pc-kicker) .drub-tide {color:var(--studio-accent);opacity:.95}
+body#top .price-hero .price-kicker::before,
+body#top .ph-hero .pc-kicker .ph-kicker-dot {display:none!important}
+
+/* De tekening heeft een eigen strook boven de footerlinks. */
+body#top.webstudio-page .web-footer {
+  position:relative;
+  --dune-height:clamp(56px,6.6vw,102px);
+  padding-top:calc(var(--dune-height) + 1.25rem)!important;
+  border-top:0!important;
+}
+body#top.webstudio-page .web-footer::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  width:100%;
+  height:var(--dune-height);
+  background:url("../assets/duinlijn.svg") center / 100% 100% no-repeat;
+  pointer-events:none;
+}
+@media (max-width:760px) {
+  body#top.webstudio-page .web-footer::before {
+    background-size:800px 100%;
+    background-position:81% center;
+  }
+}
+@media (max-width:350px) {
+  body#top .drub-tide {width:23px}
+}
