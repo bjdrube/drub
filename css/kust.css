@@ -54,26 +54,39 @@ body#top.webstudio-page .drub-menu summary {
 }
 
 /* Drie verschoven duinruggen tussen de video en de inhoud. */
-#home .drub-dunes {
+body#top .drub-dunes {
   position:absolute; inset:auto 0 0; height:clamp(92px,17svh,200px);
   overflow:hidden; pointer-events:none; z-index:1; contain:paint;
 }
-#home .drub-dunes svg {
+body#top .drub-dunes svg {
   position:absolute; left:-10%; bottom:-3%; width:120%; max-width:none; height:100%;
   display:block;
 }
-#home .drub-dunes path {vector-effect:non-scaling-stroke}
+body#top .drub-dunes path {vector-effect:non-scaling-stroke}
 @keyframes drubDuneWind {
   from {transform:translate(-3%,1%)}
   to {transform:translate(3%,-2%)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  #home .drub-dunes svg {animation:drubDuneWind 26s ease-in-out -10s infinite alternate}
-  #home .drub-dunes svg:nth-child(2){animation-duration:19s;animation-delay:-13s;animation-direction:alternate-reverse}
-  #home .drub-dunes svg:last-child{animation-duration:15s;animation-delay:-5s}
+  body#top .drub-dunes svg {animation:drubDuneWind 26s ease-in-out -10s infinite alternate}
+  body#top .drub-dunes svg:nth-child(2){animation-duration:19s;animation-delay:-13s;animation-direction:alternate-reverse}
+  body#top .drub-dunes svg:last-child{animation-duration:15s;animation-delay:-5s}
 }
 @media(max-width:700px){
-  #home .drub-dunes{height:clamp(72px,12svh,110px)}
-  #home .drub-dunes svg{width:195%;left:-46%}
+  body#top .drub-dunes{height:clamp(72px,12svh,110px)}
+  body#top .drub-dunes svg{width:195%;left:-46%}
 }
-@media(max-height:500px){#home .drub-dunes{height:60px}}
+@media(max-height:500px){body#top .drub-dunes{height:60px}}
+
+/* Houd de ruggen achter de inhoud, zonder de sticky posities te wijzigen. */
+body#top .dune-host {isolation:isolate}
+body#top .dune-anchor {position:relative}
+body#top .dune-host > .drub-dunes {z-index:-1;opacity:.65}
+body#top .drub-daynight-sky > .drub-dunes {z-index:1}
+body#top .dune-light > .drub-dunes {opacity:.48}
+body#top .dune-light > .drub-dunes path {
+  stroke:#657f68;stroke-opacity:.56;fill-opacity:.13;
+}
+body#top .dune-light > .drub-dunes svg:first-child path {fill:#bda77c;fill-opacity:.24}
+body#top .drub-dunes.dune-paused svg {animation-play-state:paused}
+@media print {body#top .drub-dunes {display:none}}
