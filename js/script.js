@@ -238,7 +238,7 @@ document.querySelectorAll("[data-carousel] .project-carousel-stage").forEach((st
 
 
 // DRUB-menu: betrouwbaar openen op hover op desktop, native tikbediening op mobiel.
-document.querySelectorAll(".drub-menu").forEach((menu) => {
+document.querySelectorAll(".drub-menu:not([data-studio-drawer])").forEach((menu) => {
   const desktopHover = window.matchMedia("(hover: hover) and (min-width: 651px)");
   if (!desktopHover.matches) return;
   menu.addEventListener("pointerenter", (event) => {
