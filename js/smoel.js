@@ -21,7 +21,6 @@
     return visible && motion.matches && !document.hidden && !dialog.open &&
       !contact.classList.contains('is-open') && !document.documentElement.classList.contains('drub-intro-active');
   }
-  const print = root.querySelector('.print');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   // Only the two eyelid curves move. The iris stays fixed in the portrait.
   const aperture = root.querySelector('#dog-lids path');
@@ -66,17 +65,6 @@
   window.addEventListener('scroll',headerState,{passive:true});
   window.addEventListener('resize',headerState);
   headerState();
-  const drift = (x,y) => {
-    print.style.setProperty('--dx',x*0.55+'%');
-    print.style.setProperty('--dy',y*1.1+'%');
-    print.style.setProperty('--angle',x*1.35+y*.6+'deg');
-  };
-  print.addEventListener('pointermove', e => {
-    if (!motion.matches || e.pointerType !== 'mouse') return;
-    const r = print.getBoundingClientRect();
-    drift(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1);
-  });
-  print.addEventListener('pointerleave',()=>drift(0,0));
 })();
 
 
