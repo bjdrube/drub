@@ -788,76 +788,7 @@ body.showreel-page.webstudio-page .drub-cinema-ready .drub-compare-note{margin-t
 
 
 
-<style id="drub-quiet-hero-design">
-/* One screen, one statement. The existing coastal film supplies the movement. */
-body.showreel-page.webstudio-page .web-hero.drub-quiet-hero{
- position:relative;display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;
- width:100%;height:auto;min-height:100vh!important;min-height:100svh!important;
- margin:0!important;padding:clamp(110px,15vh,160px) 7vw clamp(105px,14vh,155px)!important;
- overflow:hidden!important;isolation:isolate;color:#f8f8f1;scroll-snap-align:none!important;
- background:#28352b url("https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&w=1260&h=750&dpr=1") center 55%/cover no-repeat!important;
-}
-body.showreel-page.webstudio-page .drub-quiet-hero .web-hero-ocean{
- position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:cover!important;object-position:center 55%;z-index:0;
- opacity:0;pointer-events:none;transition:opacity .45s ease;
-}
-body.showreel-page.webstudio-page .drub-quiet-hero .web-hero-ocean.is-playing{opacity:1}
-.drub-quiet-hero .web-hero-ocean::-webkit-media-controls,.drub-quiet-hero .web-hero-ocean::-webkit-media-controls-start-playback-button,.drub-quiet-hero .web-hero-ocean::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none!important}
-body.showreel-page.webstudio-page .web-hero.drub-quiet-hero:before{
- content:"";display:block!important;position:absolute;inset:0;z-index:1;pointer-events:none;
- background:linear-gradient(90deg,rgba(13,23,17,.75) 0%,rgba(13,23,17,.57) 48%,rgba(13,23,17,.21) 100%),linear-gradient(0deg,rgba(12,21,15,.20),transparent 40%);
-}
-body.showreel-page.webstudio-page .web-hero.drub-quiet-hero:after{display:none!important;content:none!important}
-.drub-quiet-content{position:relative;z-index:2;width:100%;max-width:1450px;min-width:0;margin-inline:auto}
-.drub-quiet-kicker{display:flex;align-items:center;gap:12px;color:#f5f6ef;margin:0 0 clamp(20px,3vw,34px);font:500 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
-.drub-quiet-kicker:before{content:"";width:24px;height:1px;background:currentColor;opacity:.8}
-body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{
- font:500 clamp(54px,9.3vw,150px)/.97 "Inter Tight",Inter,Arial,sans-serif!important;
- letter-spacing:-.072em!important;margin:0 0 clamp(30px,5vw,55px);max-width:100%;
- color:#f8f8f1!important;text-shadow:0 2px 20px #111b1540;text-wrap:initial;
-}
-#drub-home-title>span{color:#dcebcf}
-.drub-quiet-wink{display:inline-grid;vertical-align:baseline;font-size:1em;line-height:inherit;letter-spacing:-.03em;white-space:nowrap;margin-left:.03em}
-.drub-quiet-wink>span{grid-area:1/1}
-.drub-wink-open{opacity:0}
-.drub-wink-closed{opacity:1}
-@media(prefers-reduced-motion:no-preference){
- .drub-wink-open{animation:drubQuietWinkOpen 3.6s steps(1,end) infinite}
- .drub-wink-closed{animation:drubQuietWinkClosed 3.6s steps(1,end) infinite}
-}
-@keyframes drubQuietWinkOpen{0%,100%{opacity:1}55%{opacity:0}98%{opacity:1}}
-@keyframes drubQuietWinkClosed{0%,100%{opacity:0}55%{opacity:1}98%{opacity:0}}
-.drub-quiet-projects{
- display:inline-flex;align-items:center;gap:33px;min-height:52px;padding:0 19px;box-sizing:border-box;
- border:1px solid #f8f8f1b3;border-radius:99px;background:transparent;color:#f8f8f1!important;
- font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:0;text-decoration:none!important;
- transition:background .25s ease,color .25s ease,border-color .25s ease;
-}
-.drub-quiet-projects svg,.drub-quiet-scroll svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.drub-quiet-projects:hover{background:#f8f8f1;border-color:#f8f8f1;color:#1c3023!important}
-.drub-quiet-scroll{position:absolute;z-index:2;left:0;right:0;margin-inline:auto;bottom:clamp(28px,5vh,55px);display:grid;place-items:center;width:52px;height:52px;border:1px solid #f8f8f170;border-radius:50%;color:#f8f8f1!important;background:transparent;text-decoration:none;transition:background .25s,border-color .25s}
-.drub-quiet-scroll:hover{background:#f8f8f126;border-color:#f8f8f1}
-.drub-quiet-projects:focus-visible,.drub-quiet-scroll:focus-visible{outline:2px solid #f8f8f1;outline-offset:5px}
-@media(max-width:800px){
- body.showreel-page.webstudio-page .web-hero.drub-quiet-hero{padding:105px 7vw max(100px,calc(env(safe-area-inset-bottom) + 85px))!important;background-position:58% center!important}
- body.showreel-page.webstudio-page .drub-quiet-hero .web-hero-ocean{object-position:58% center}
- body.showreel-page.webstudio-page .web-hero.drub-quiet-hero:before{background:linear-gradient(100deg,rgba(13,23,17,.72),rgba(13,23,17,.42)),linear-gradient(0deg,rgba(13,23,17,.19),transparent 50%)}
- body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{font-size:clamp(36px,10.5vw,84px)!important;letter-spacing:-.065em!important}
- .drub-quiet-kicker{font-size:10px;letter-spacing:.10em;gap:9px}
- .drub-quiet-kicker:before{width:18px}
- .drub-quiet-projects{min-height:48px;gap:25px;padding:0 17px;font-size:12px}
- .drub-quiet-scroll{bottom:max(25px,calc(env(safe-area-inset-bottom) + 12px));width:48px;height:48px}
-}
-@media(max-height:500px) and (orientation:landscape){
- body.showreel-page.webstudio-page .web-hero.drub-quiet-hero{padding:85px 7vw 70px!important}
- body.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title{font-size:clamp(39px,8.5vw,80px)!important;margin-bottom:24px}
- .drub-quiet-kicker{margin-bottom:15px}
-}
-@media(prefers-reduced-motion:reduce){
- body.showreel-page.webstudio-page .drub-quiet-hero .web-hero-ocean{display:none!important}
- .drub-quiet-projects,.drub-quiet-scroll{transition:none}
-}
-</style>
+
 
 
 <style id="drub-title-cinematic-landing">
@@ -1436,6 +1367,114 @@ body#top #home .drub-quiet-hero{padding-block:clamp(96px,11svh,130px) max(108px,
 @media(max-width:360px){#home .drub-hero-actions .drub-hero-concept svg{display:none}}
 @media(prefers-reduced-motion:reduce){#home .drub-hero-concept,#home .drub-hero-concept svg{transition:none;transform:none}}
 </style>
+<style id="drub-card-landing">
+/* DRUB deck — warm editorial opening, independent from the project page. */
+body#top.webstudio-page.showreel-page #home .web-hero.drub-card-hero {
+ --deck-paper:#f6f1e7; --deck-ink:#17291f; --deck-muted:#526358;
+ box-sizing:border-box; position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; align-items:stretch;
+ min-height:100vh!important; min-height:100svh!important; height:auto!important; margin:0!important;
+ padding:clamp(98px,12vh,142px) 6.5vw 25px!important; gap:clamp(24px,4vh,58px);
+ background:var(--deck-paper)!important; color:var(--deck-ink)!important;
+ overflow:hidden!important; scroll-snap-align:none!important;
+}
+#home .drub-card-hero::before,#home .drub-card-hero::after{content:none!important;display:none!important}
+.drub-deck-layout{width:100%;max-width:1450px;margin:auto;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:clamp(42px,6vw,104px)}
+.drub-deck-copy{min-width:0}
+.drub-deck-kicker,.drub-deck-head{font:600 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#506358}
+.drub-deck-kicker{margin:0 0 28px}
+body#top.webstudio-page #home .drub-card-hero #drub-home-title{font:600 clamp(46px,6.1vw,98px)/.99 "Inter Tight",Inter,Arial,sans-serif!important;letter-spacing:-.072em!important;margin:0 0 26px!important;color:var(--deck-ink)!important;max-width:none;text-shadow:none!important;text-wrap:initial}
+#home .drub-card-hero #drub-home-title>.drub-landing-first{color:var(--deck-ink)!important}
+#home .drub-card-hero #drub-home-title>.drub-landing-second{color:#607a5f!important}
+.drub-quiet-wink{display:inline-grid;vertical-align:baseline;font-size:.88em;line-height:inherit;letter-spacing:-.07em;white-space:nowrap;margin-left:.06em}
+.drub-quiet-wink>span{grid-area:1/1}
+.drub-wink-open{opacity:0}.drub-wink-closed{opacity:1}
+@media(prefers-reduced-motion:no-preference){.drub-wink-open{animation:drubQuietWinkOpen 3.6s steps(1,end) infinite}.drub-wink-closed{animation:drubQuietWinkClosed 3.6s steps(1,end) infinite}}
+@keyframes drubQuietWinkOpen{0%,100%{opacity:1}55%{opacity:0}98%{opacity:1}}
+@keyframes drubQuietWinkClosed{0%,100%{opacity:0}55%{opacity:1}98%{opacity:0}}
+#home .drub-card-hero .drub-hero-concept-intro{font:400 clamp(15px,1.28vw,19px)/1.57 Inter,Arial,sans-serif;letter-spacing:-.015em;color:var(--deck-muted);max-width:450px;margin:0 0 29px}
+#home .drub-card-hero .drub-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#home .drub-card-hero .drub-hero-actions a:is(.drub-hero-concept,.drub-quiet-projects){display:inline-flex;align-items:center;justify-content:center;gap:15px;font:600 13px/1.3 Inter,Arial,sans-serif;min-height:51px;border-radius:8px;padding:0 16px;text-decoration:none!important;box-shadow:none}
+#home .drub-card-hero .drub-hero-concept{background:var(--deck-ink)!important;border:1px solid var(--deck-ink);color:#fff!important}
+#home .drub-card-hero .drub-hero-concept:is(:hover,:focus-visible){background:#35513d!important}
+#home .drub-card-hero .drub-quiet-projects{border:1px solid #17291f55;color:var(--deck-ink)!important;background:transparent}
+#home .drub-card-hero .drub-quiet-projects:hover{background:#e8e4d7}
+#home .drub-card-hero svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.drub-deck-gallery{min-width:0;max-width:660px;width:100%;margin-inline:auto}
+.drub-deck-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 7px 12px;border-bottom:1px solid #17291f25;letter-spacing:.055em;text-transform:none;font-size:12px}
+.drub-deck-index{font-variant-numeric:tabular-nums;font-weight:500;color:#526358}
+.drub-deck-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:1.32;min-height:230px;touch-action:pan-y;--tilt-x:0deg;--tilt-y:0deg;perspective:1200px}
+.drub-deck-card{box-sizing:border-box;position:absolute;display:flex;flex-direction:column;left:8%;top:9%;width:82%;height:79%;overflow:hidden;border-radius:13px;background:var(--card-bg);color:var(--card-ink)!important;text-decoration:none!important;box-shadow:0 20px 38px #17291f20,0 1px 5px #17291f1a;transform-origin:50% 50%;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .3s;will-change:transform;outline-offset:3px}
+.drub-deck-card[data-pos="0"]{z-index:5;transform:translate(0,11%) rotate(-2deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));opacity:1}
+.drub-deck-card[data-pos="1"]{z-index:4;transform:translate(10%,-3%) rotate(9deg) scale(.92);pointer-events:none;opacity:1}
+.drub-deck-card[data-pos="2"]{z-index:3;transform:translate(17%,-10%) rotate(16deg) scale(.82);pointer-events:none;opacity:1}
+.drub-deck-card:is([data-pos="3"],[data-pos="4"],[data-pos="5"]){z-index:1;transform:translate(22%,-16%) rotate(19deg) scale(.68);opacity:0;pointer-events:none;visibility:hidden}
+.drub-deck-card[data-pos="0"]:hover{box-shadow:0 26px 48px #17291f35,0 1px 5px #17291f1a}
+.drub-deck-art{min-height:0;flex:1;display:grid;align-items:center;padding:6% 6% 3.5%;overflow:hidden}
+.drub-deck-browser{height:100%;border-radius:7px;overflow:hidden;background:var(--card-paper);box-shadow:0 10px 24px #121e2630;display:flex;flex-direction:column;min-height:0}
+.drub-deck-browserbar{flex:0 0 18px;display:flex;align-items:center;gap:3px;padding:0 7px;background:#fff9;color:var(--card-ink);font:500 6px/1 Inter,Arial,sans-serif;white-space:nowrap}
+.drub-deck-browserbar i{display:block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.32}
+.drub-deck-browserbar span{margin-left:auto;margin-right:auto;opacity:.75}
+.drub-deck-minisite{min-height:0;flex:1;display:flex;flex-direction:column;gap:0;overflow:hidden;background:var(--card-paper);color:var(--card-ink);container-type:inline-size}
+.drub-deck-mini-nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 10px;border-bottom:1px solid #0001}
+.drub-deck-mini-nav b{font:800 clamp(10px,4cqw,20px)/1 "Inter Tight",Arial,sans-serif;letter-spacing:-.06em}
+.drub-deck-mini-nav span{font:500 7px/1 Inter,Arial,sans-serif}
+.drub-deck-mini-main{flex:1;min-height:0;display:grid;grid-template-columns:52% 48%;align-items:stretch}
+.drub-deck-mini-copy{align-self:center;display:flex;flex-direction:column;align-items:flex-start;padding:8% 10%;gap:6px;min-width:0;overflow:hidden}
+.drub-deck-mini-copy small{font:600 clamp(5px,2.1cqw,10px)/1.15 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.drub-deck-mini-copy strong{font:700 clamp(16px,9cqw,46px)/.99 "Inter Tight",Arial,sans-serif;letter-spacing:-.07em;overflow-wrap:normal}
+.drub-deck-art--serif .drub-deck-mini-copy strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.045em}
+.drub-deck-mini-copy p{font:500 clamp(6px,2.45cqw,12px)/1.3 Inter,Arial,sans-serif;margin:0;color:inherit}
+.drub-deck-mini-action{display:flex;align-items:center;gap:3px;background:var(--card-ink);color:var(--card-paper);border-radius:3px;padding:5px 6px;margin-top:3px;font:600 clamp(6px,2cqw,9px)/1 Inter,Arial,sans-serif;white-space:nowrap}
+#home .drub-deck-mini-action svg{width:8px;height:8px}
+.drub-deck-mini-main img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;background:var(--card-bg)}
+.drub-deck-card-label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6% 4.5%;flex:0 0 auto}
+.drub-deck-card-label>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drub-deck-card-label strong{font:700 clamp(15px,1.65vw,24px)/1 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.04em}
+.drub-deck-card-label small{font:500 10px/1.2 Inter,Arial,sans-serif}
+.drub-deck-card-label i{display:grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:50%}
+.drub-deck-control{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 7px 0}
+.drub-deck-pagination,.drub-deck-arrows{display:flex;align-items:center;gap:8px}
+.drub-deck-pagination{gap:0}
+.drub-deck-pagination button,.drub-deck-arrows button{appearance:none;display:grid;place-items:center;padding:0;cursor:pointer;background:transparent;border:0;color:var(--deck-ink);font:inherit;transition:background .2s,transform .2s}
+.drub-deck-pagination button{width:30px;height:38px}
+.drub-deck-pagination button span{width:8px;height:8px;border-radius:99px;background:#879a7d;transition:width .25s,background .25s}
+.drub-deck-pagination button[aria-pressed=true] span{width:24px;background:var(--deck-ink)}
+.drub-deck-arrows button{width:44px;height:44px;border:1px solid #17291f40;border-radius:50%}
+.drub-deck-arrows button:hover{background:var(--deck-ink);color:#fff;transform:translateY(-2px)}
+.drub-deck-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.drub-deck-foot{width:100%;max-width:1450px;margin:0 auto;border-top:1px solid #17291f30;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+#home .drub-card-hero .drub-hero-usps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;row-gap:11px;width:auto;max-width:none;margin:0;padding:0;border:0;list-style:none;color:var(--deck-ink)}
+#home .drub-card-hero .drub-hero-usps li{font:500 12px/1.35 Inter,Arial,sans-serif;display:flex;align-items:center;gap:7px;margin:0;padding:0}
+#home .drub-card-hero .drub-hero-usps svg{stroke:#587857;width:17px;height:17px;flex-basis:17px}
+.drub-deck-scroll{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--deck-ink)!important;font:500 11px/1.3 Inter,Arial,sans-serif;white-space:nowrap;text-decoration:none}
+#home .drub-deck-scroll svg{box-sizing:content-box;border:1px solid #17291f40;border-radius:50%;padding:10px;transition:background .2s,color .2s}
+#home .drub-deck-scroll:hover svg{background:var(--deck-ink);color:#fff}
+@media(min-width:1051px) and (min-height:700px){#home .drub-card-hero .drub-hero-usps{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;max-width:1000px;gap:25px}}
+@media(max-width:1050px){.drub-deck-layout{gap:6vw}.drub-deck-mini-main{grid-template-columns:56% 44%}.drub-deck-mini-copy{gap:4px}.drub-deck-mini-copy p{display:none}.drub-deck-mini-nav{padding:7px 8px}.drub-deck-card-label i{width:28px;height:28px}.drub-deck-browserbar{flex-basis:14px}}
+@media(max-width:760px){
+ body#top.webstudio-page.showreel-page #home .web-hero.drub-card-hero{padding:96px 6vw 24px!important;gap:26px;min-height:100svh!important}
+ .drub-deck-layout{grid-template-columns:minmax(0,1fr);gap:31px;max-width:560px}
+ .drub-deck-kicker{margin-bottom:13px;font-size:10px}
+ body#top.webstudio-page #home .drub-card-hero #drub-home-title{font-size:clamp(43px,10.1vw,65px)!important;margin-bottom:16px!important;letter-spacing:-.065em!important}
+ #home .drub-card-hero .drub-hero-concept-intro{margin-bottom:19px;font-size:14px;max-width:390px}
+ #home .drub-card-hero .drub-hero-actions a:is(.drub-hero-concept,.drub-quiet-projects){min-height:44px;padding:0 12px;font-size:12px;gap:7px}
+ #home .drub-card-hero .drub-hero-actions a svg{display:block;width:15px;height:15px}
+ .drub-deck-gallery{max-width:510px}
+ .drub-deck-stage{aspect-ratio:1.35;min-height:0}
+ .drub-deck-card{border-radius:10px}
+ .drub-deck-head{font-size:11px}
+ .drub-deck-card-label strong{font-size:clamp(15px,4.4vw,23px)}
+ .drub-deck-card-label small{font-size:9px}
+ .drub-deck-arrows button{width:42px;height:42px}
+ .drub-deck-foot{max-width:560px;align-items:flex-start;flex-direction:column;gap:17px;padding-top:15px}
+ #home .drub-card-hero .drub-hero-usps{width:100%;gap:10px 13px}
+ #home .drub-card-hero .drub-hero-usps li{font-size:11px;align-items:flex-start}
+ .drub-deck-scroll{align-self:center}
+}
+@media(max-width:365px){body#top.webstudio-page #home .drub-card-hero #drub-home-title{font-size:39px!important}.drub-deck-kicker{margin-bottom:10px}#home .drub-card-hero .drub-hero-actions{gap:8px}#home .drub-card-hero .drub-hero-actions a:is(.drub-hero-concept,.drub-quiet-projects){font-size:11px;padding:0 9px}.drub-deck-mini-copy strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.drub-deck-card,.drub-deck-pagination button span,.drub-deck-arrows button,#home .drub-deck-scroll svg{transition:none!important}.drub-deck-card[data-pos="0"]{transform:translate(0,11%) rotate(-2deg)}}
+
+</style>
 </head><body class="showreel-page webstudio-page" id="top">
 <div id="drub-intro" aria-label="DRUB"><div class="drub-coast-dune drub-coast-dune--far" aria-hidden="true"></div><div class="drub-coast-dune drub-coast-dune--near" aria-hidden="true"></div><div class="drub-coast-mark" aria-hidden="true">DRUB<sup>®</sup></div></div>  <a class="showreel-logo" href="index.html" aria-label="DRUB, naar de bovenkant">DRUB<span>®</span></a>
   <button class="drub-top-contact" type="button" aria-haspopup="dialog" aria-controls="drub-contact-modal">Start een project <span aria-hidden="true"><svg class="drub-arrow-icon" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
@@ -1475,25 +1514,101 @@ body#top #home .drub-quiet-hero{padding-block:clamp(96px,11svh,130px) max(108px,
     </section>
   </div>
 <main id="home">
-<section class="web-hero drub-quiet-hero" aria-labelledby="drub-home-title">
- <video class="web-hero-ocean" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8371485/beach-beautiful-cereal-color-8371485.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/8371485/8371485-uhd_2732_1440_25fps.mp4" type="video/mp4"></video>
- <div class="drub-quiet-content">
-  <p class="drub-quiet-kicker">Webdesign &amp; websitebouw</p>
+<section class="web-hero drub-card-hero" aria-labelledby="drub-home-title">
+ <div class="drub-deck-layout">
+  <div class="drub-deck-copy">
+   <p class="drub-deck-kicker">Webdesign &amp; websitebouw</p>
   <h1 id="drub-home-title"><span class="drub-landing-line drub-landing-first">Geef je bedrijf</span><span class="drub-landing-line drub-landing-second">online smoel <span class="drub-quiet-wink" aria-hidden="true"><span class="drub-wink-open">:)</span><span class="drub-wink-closed">;)</span></span></span></h1>
-  <p class="drub-hero-concept-intro">Binnen drie dagen zie je hoe jouw website eruit kan zien.</p>
+  <p class="drub-hero-concept-intro">Binnen drie dagen zie je hoe jouw website eruit kan zien. Ontvang jouw gratis concept via een persoonlijke link.</p>
   <div class="drub-hero-actions">
    <a class="drub-hero-concept" href="mailto:info@drub.nl?subject=Conceptaanvraag%20website&amp;body=Hoi%20DRUB!%20Ik%20wil%20graag%20een%20eerste%20websiteconcept%20aanvragen.%0A%0AMijn%20bedrijf%20of%20initiatief%3A%0AMijn%20wensen%3A%0AEventuele%20website%20of%20voorbeelden%3A%0A" aria-haspopup="dialog" aria-controls="drub-concept-dialog">Gratis concept aanvragen <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
    <a class="drub-quiet-projects" href="projecten.html">Bekijk projecten <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
   </div>
+  </div>
+  <div class="drub-deck-gallery" aria-label="Websiteconcepten van DRUB" aria-roledescription="carrousel">
+   <div class="drub-deck-head"><span>Concepten van DRUB</span><span class="drub-deck-index" aria-hidden="true">01 / 06</span></div>
+   <div class="drub-deck-stage"><a href="projecten.html#garden" class="drub-deck-card" data-card="0" data-project-name="Veld &amp; Vorm" data-project-category="Tuinarchitect" data-pos="0" aria-current="true" style="--card-bg:#c9d6ad;--card-ink:#203d2c;--card-paper:#f9f4e4" aria-label="Bekijk concept Veld &amp; Vorm, Tuinarchitect">
+    <div class="drub-deck-art drub-deck-art--serif" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>veld &amp; vorm / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>Veld &amp; Vorm</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Tuinarchitect</small><strong>Ruimte om te groeien.</strong><p>Een tuin die bij je past.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="assets/veld-vorm-giethoorn.webp" alt="" loading="eager" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>Veld &amp; Vorm</strong><small>Tuinarchitect</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a><a href="projecten.html#transport" class="drub-deck-card" data-card="1" data-project-name="Routiq" data-project-category="Transportbedrijf" data-pos="1" aria-hidden="true" tabindex="-1" style="--card-bg:#b1c8ed;--card-ink:#172b51;--card-paper:#f4f7fb" aria-label="Bekijk concept Routiq, Transportbedrijf">
+    <div class="drub-deck-art drub-deck-art--sans" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>routiq / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>Routiq</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Transportbedrijf</small><strong>Verder dan vandaag.</strong><p>Transport zonder omwegen.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="assets/routiq-scania-nl.webp" alt="" loading="eager" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>Routiq</strong><small>Transportbedrijf</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a><a href="projecten.html#creator" class="drub-deck-card" data-card="2" data-project-name="Novi / Studio" data-project-category="Influencer" data-pos="2" aria-hidden="true" tabindex="-1" style="--card-bg:#e8bdcf;--card-ink:#2e182e;--card-paper:#f9ebf1" aria-label="Bekijk concept Novi / Studio, Influencer">
+    <div class="drub-deck-art drub-deck-art--serif" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>novi / studio / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>Novi / Studio</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Influencer</small><strong>Puur. Mezelf.</strong><p>Mijn wereld, mijn verhaal.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="https://images.pexels.com/photos/28484976/pexels-photo-28484976/free-photo-of-urban-streetwear-fashion-portrait-at-dusk.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="" loading="lazy" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>Novi / Studio</strong><small>Influencer</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a><a href="projecten.html#plaster" class="drub-deck-card" data-card="3" data-project-name="STRÄK" data-project-category="Stukadoorsbedrijf" data-pos="3" aria-hidden="true" tabindex="-1" style="--card-bg:#f1a86e;--card-ink:#272522;--card-paper:#f8f2e9" aria-label="Bekijk concept STRÄK, Stukadoorsbedrijf">
+    <div class="drub-deck-art drub-deck-art--sans" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>sträk / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>STRÄK</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Stukadoorsbedrijf</small><strong>Strak is strak.</strong><p>Vakwerk zonder poespas.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="https://images.pexels.com/photos/5691594/pexels-photo-5691594.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="" loading="lazy" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>STRÄK</strong><small>Stukadoorsbedrijf</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a><a href="projecten.html#bike" class="drub-deck-card" data-card="4" data-project-name="Spaak &amp; Co." data-project-category="Fietsenmaker" data-pos="4" aria-hidden="true" tabindex="-1" style="--card-bg:#d3df8a;--card-ink:#1e3426;--card-paper:#f5f7df" aria-label="Bekijk concept Spaak &amp; Co., Fietsenmaker">
+    <div class="drub-deck-art drub-deck-art--sans" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>spaak &amp; co. / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>Spaak &amp; Co.</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Fietsenmaker</small><strong>Blijf in beweging.</strong><p>Jouw fiets, onze passie.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="https://images.pexels.com/photos/10263877/pexels-photo-10263877.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="" loading="lazy" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>Spaak &amp; Co.</strong><small>Fietsenmaker</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a><a href="projecten.html#atelier" class="drub-deck-card" data-card="5" data-project-name="Atelier Lune" data-project-category="Naaiatelier" data-pos="5" aria-hidden="true" tabindex="-1" style="--card-bg:#d1beba;--card-ink:#544039;--card-paper:#f9f2e9" aria-label="Bekijk concept Atelier Lune, Naaiatelier">
+    <div class="drub-deck-art drub-deck-art--serif" aria-hidden="true">
+     <div class="drub-deck-browser"><div class="drub-deck-browserbar"><i></i><i></i><i></i><span>atelier lune / concept</span></div>
+      <div class="drub-deck-minisite"><div class="drub-deck-mini-nav"><b>Atelier Lune</b><span>Menu +</span></div>
+       <div class="drub-deck-mini-main"><div class="drub-deck-mini-copy"><small>Naaiatelier</small><strong>Gemaakt voor jou.</strong><p>Maatwerk met aandacht.</p><span class="drub-deck-mini-action">Ontdek meer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+       <img src="https://images.pexels.com/photos/6461151/pexels-photo-6461151.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="" loading="lazy" decoding="async" width="1260" height="840"></div>
+      </div>
+     </div>
+    </div>
+    <div class="drub-deck-card-label"><span><strong>Atelier Lune</strong><small>Naaiatelier</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></i></div>
+   </a></div>
+   <div class="drub-deck-control">
+    <div class="drub-deck-pagination" aria-label="Kies een websiteconcept">
+     <button type="button" data-deck-go="0" aria-label="Veld &amp; Vorm" aria-pressed="true"><span></span></button><button type="button" data-deck-go="1" aria-label="Routiq" aria-pressed="false"><span></span></button><button type="button" data-deck-go="2" aria-label="Novi / Studio" aria-pressed="false"><span></span></button><button type="button" data-deck-go="3" aria-label="STRÄK" aria-pressed="false"><span></span></button><button type="button" data-deck-go="4" aria-label="Spaak &amp; Co." aria-pressed="false"><span></span></button><button type="button" data-deck-go="5" aria-label="Atelier Lune" aria-pressed="false"><span></span></button>
+    </div>
+    <div class="drub-deck-arrows">
+     <button type="button" data-deck-step="-1" aria-label="Vorig concept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+     <button type="button" data-deck-step="1" aria-label="Volgend concept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <span class="drub-deck-live" aria-live="polite" aria-atomic="true"></span>
+  </div>
+ </div>
+ <div class="drub-deck-foot">
   <ul class="drub-hero-usps" aria-label="De voordelen van DRUB">
    <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10 3.5 3.5 7.5-7.5"/></svg><span>30 min. gratis tekstaanpassingen per maand</span></li>
    <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10 3.5 3.5 7.5-7.5"/></svg><span>Pas betalen bij oplevering</span></li>
    <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10 3.5 3.5 7.5-7.5"/></svg><span>Hosting &amp; onderhoud inbegrepen</span></li>
    <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10 3.5 3.5 7.5-7.5"/></svg><span>Een uniek ontwerp op maat</span></li>
   </ul>
+  <a class="drub-deck-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie">Verder ontdekken <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
  </div>
- 
- <a class="drub-quiet-scroll" href="#volgende-sectie" aria-label="Scroll naar de volgende sectie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
 </section>
 
 <section class="drub-iphone-cinema" id="volgende-sectie" aria-labelledby="drub-iphone-cinema-title">
@@ -1913,63 +2028,7 @@ body#top #home .drub-quiet-hero{padding-block:clamp(96px,11svh,130px) max(108px,
 })();
 </script>
 
-<script id="drub-video-start">
-(()=>{
- const video=document.querySelector(".web-hero-ocean");
- if(!video)return;
- const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
- const show=()=>{if(heroVisible&&!document.hidden&&!reduce.matches&&!video.paused)video.classList.add("is-playing")};
- const hide=()=>video.classList.remove("is-playing");
- let pending=false;
- const hero=video.closest(".web-hero");
- const bounds=hero?.getBoundingClientRect();
- let heroVisible=!bounds||(bounds.bottom>0&&bounds.top<window.innerHeight);
- const play=()=>{
-  if(reduce.matches||document.hidden||!heroVisible){hide();return}
-  if(!video.paused&&!video.ended){if(video.readyState>=2)show();return}
-  if(pending)return;
-  video.defaultMuted=true;video.muted=true;video.playsInline=true;video.controls=false;
-  try{
-   const result=video.play();
-   if(result&&typeof result.then==="function"){
-    pending=true;
-    result.then(()=>{pending=false;if(!heroVisible||document.hidden||reduce.matches){video.pause();hide()}else show()}).catch(()=>{pending=false;hide()});
-   }
-  }catch(error){pending=false;hide()}
- };
- video.addEventListener("playing",show);
- video.addEventListener("pause",hide);
- video.addEventListener("error",hide);
- video.addEventListener("canplay",play);
- window.addEventListener("pageshow",play);
- document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){video.pause();hide()}else play();
- });
- // Safari may not start inline autoplay while the DRUB intro hides the main page.
- const observer=new MutationObserver(()=>{
-  if(!document.documentElement.classList.contains("drub-intro-active")){
-   play();observer.disconnect();
-  }
- });
- if(document.documentElement.classList.contains("drub-intro-active")){
-  observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
- }
- // Retry on a user's real interaction without interfering with navigation.
- ["pointerdown","touchend","click","keydown"].forEach(event=>{
-  document.addEventListener(event,play,{capture:true,passive:true});
- });
- if(hero&&"IntersectionObserver" in window){
-  new IntersectionObserver(entries=>{
-   heroVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>.015;
-   if(heroVisible)play();else{video.pause();hide()}
-  },{threshold:[0,.015]}).observe(hero);
- }
- const motionChanged=()=>{if(reduce.matches){video.pause();hide()}else play()};
- if(reduce.addEventListener)reduce.addEventListener("change",motionChanged);
- else if(reduce.addListener)reduce.addListener(motionChanged);
- if(reduce.matches){video.pause();hide()}else play();
-})();
-</script>
+
 
 
 
@@ -2183,4 +2242,60 @@ body#top #home .drub-quiet-hero{padding-block:clamp(96px,11svh,130px) max(108px,
  });
  showStep(0,false);
 })();</script>
+<script id="drub-card-landing-script">
+(()=>{
+ const gallery=document.querySelector(".drub-deck-gallery");
+ if(!gallery)return;
+ const cards=[...gallery.querySelectorAll(".drub-deck-card")], dots=[...gallery.querySelectorAll("[data-deck-go]")], stage=gallery.querySelector(".drub-deck-stage");
+ const counter=gallery.querySelector(".drub-deck-index"),live=gallery.querySelector(".drub-deck-live");
+ let active=0, pointerStart=null, suppressClick=false, wheelAt=0;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ const select=(index,announce=true)=>{
+  const previous=cards[active];
+  active=(index+cards.length)%cards.length;
+  cards.forEach((card,i)=>{
+   const pos=(i-active+cards.length)%cards.length;
+   card.dataset.pos=String(pos);
+   card.tabIndex=pos===0?0:-1;
+   card.setAttribute("aria-hidden",String(pos!==0));
+   if(pos===0)card.setAttribute("aria-current","true");else card.removeAttribute("aria-current");
+  });
+  dots.forEach((dot,i)=>dot.setAttribute("aria-pressed",String(i===active)));
+  counter.textContent=String(active+1).padStart(2,"0")+" / "+String(cards.length).padStart(2,"0");
+  if(announce)live.textContent=cards[active].dataset.projectName+" — "+cards[active].dataset.projectCategory+", concept "+(active+1)+" van "+cards.length;
+  if(document.activeElement===previous&&previous!==cards[active])cards[active].focus({preventScroll:true});
+ };
+ gallery.querySelectorAll("[data-deck-step]").forEach(b=>b.addEventListener("click",()=>select(active+Number(b.dataset.deckStep))));
+ dots.forEach(b=>b.addEventListener("click",()=>select(Number(b.dataset.deckGo))));
+ gallery.addEventListener("keydown",event=>{
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+  event.preventDefault();
+  select(event.key==="Home"?0:event.key==="End"?cards.length-1:active+(event.key==="ArrowRight"?1:-1));
+ });
+ stage.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};suppressClick=false});
+ stage.addEventListener("pointerup",e=>{
+  if(!pointerStart||e.pointerId!==pointerStart.id)return;
+  const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){suppressClick=true;select(active+(dx<0?1:-1))}
+ });
+ stage.addEventListener("pointercancel",()=>{pointerStart=null;suppressClick=false});
+ stage.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}},true);
+ stage.addEventListener("dragstart",e=>e.preventDefault());
+ stage.addEventListener("wheel",e=>{
+  if(Math.abs(e.deltaX)<Math.abs(e.deltaY)||Math.abs(e.deltaX)<15)return;
+  e.preventDefault();
+  const now=performance.now();if(now-wheelAt<440)return;
+  wheelAt=now;select(active+(e.deltaX>0?1:-1));
+ },{passive:false});
+ stage.addEventListener("pointermove",e=>{
+  if(reduce.matches||e.pointerType!=="mouse")return;
+  const r=stage.getBoundingClientRect();
+  stage.style.setProperty("--tilt-x",((.5-(e.clientY-r.top)/r.height)*4).toFixed(2)+"deg");
+  stage.style.setProperty("--tilt-y",(((e.clientX-r.left)/r.width-.5)*5).toFixed(2)+"deg");
+ });
+ stage.addEventListener("pointerleave",()=>{stage.style.setProperty("--tilt-x","0deg");stage.style.setProperty("--tilt-y","0deg")});
+ select(0,false);
+})();
+
+</script>
 </body></html>
