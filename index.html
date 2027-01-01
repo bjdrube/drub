@@ -1581,6 +1581,8 @@ body#top.webstudio-page #home .drub-card-hero #drub-home-title{font:600 clamp(46
 </div>
 <div class="poster-bottom"><p>Webdesign en websitebouw<br>Katwijk aan Zee</p>
 <button type="button" data-open-concept aria-haspopup="dialog" aria-controls="drub-concept-dialog">Gratis concept aanvragen <svg class="poster-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><span>Binnen drie dagen.</span></div></section>
+<section id="drub-motion-showcase" aria-label="Interactieve ontwerpstudies" style="height:420vh;position:relative;background:#0a0a0b;overflow:visible"><div style="position:sticky;top:0;height:100svh;overflow:hidden"><iframe id="drub-motion-frame" src="motion.html" title="Cinematografische ontwerpstudies" style="width:100%;height:100%;border:0;display:block;pointer-events:none" loading="lazy"></iframe></div></section><script>(()=>{const section=document.getElementById('drub-motion-showcase'),frame=document.getElementById('drub-motion-frame');if(matchMedia('(prefers-reduced-motion: reduce)').matches){section.hidden=true;frame.remove();return}let queued=false;function send(){queued=false;const r=section.getBoundingClientRect();const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));frame.contentWindow?.postMessage({type:'drub-motion',progress:p},location.origin)}function schedule(){if(!queued){queued=true;requestAnimationFrame(send)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);frame.addEventListener('load',send);schedule()})();</script>
+
 <section class="web-hero drub-card-hero" aria-labelledby="drub-home-title">
  <div class="drub-deck-layout">
   <div class="drub-deck-copy">
