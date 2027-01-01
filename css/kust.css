@@ -27,7 +27,7 @@ body#top.webstudio-page .web-footer::before {
   inset:0 0 auto;
   width:100%;
   height:var(--dune-height);
-  background:url("../assets/duinlijn.svg") center / 100% 100% no-repeat;
+  background:url("../assets/duinlijn.svg?v=2") center / 100% 100% no-repeat;
   pointer-events:none;
 }
 @media (max-width:760px) {
@@ -39,3 +39,41 @@ body#top.webstudio-page .web-footer::before {
 @media (max-width:350px) {
   body#top .drub-tide {width:23px}
 }
+
+/* Het compacte menu blijft op alle pagina’s aan de menuknop vastzitten. */
+body#top.webstudio-page .drub-menu-panel {
+  position:absolute; inset:100% 0 auto auto;
+  width:min(220px,90vw); height:auto;
+  border-radius:30px 39px 33px 40px / 24px 30px 38px 29px;
+}
+body#top.webstudio-page .drub-menu summary {
+  border-radius:22px 28px 24px 19px / 23px 21px 24px 22px;
+}
+@media(max-width:650px){
+  body#top.webstudio-page .drub-menu-panel{width:min(205px,90vw)}
+}
+
+/* Drie verschoven duinruggen tussen de video en de inhoud. */
+#home .drub-dunes {
+  position:absolute; inset:auto 0 0; height:clamp(92px,17svh,200px);
+  overflow:hidden; pointer-events:none; z-index:1; contain:paint;
+}
+#home .drub-dunes svg {
+  position:absolute; left:-10%; bottom:-3%; width:120%; max-width:none; height:100%;
+  display:block;
+}
+#home .drub-dunes path {vector-effect:non-scaling-stroke}
+@keyframes drubDuneWind {
+  from {transform:translate(-3%,1%)}
+  to {transform:translate(3%,-2%)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #home .drub-dunes svg {animation:drubDuneWind 26s ease-in-out -10s infinite alternate}
+  #home .drub-dunes svg:nth-child(2){animation-duration:19s;animation-delay:-13s;animation-direction:alternate-reverse}
+  #home .drub-dunes svg:last-child{animation-duration:15s;animation-delay:-5s}
+}
+@media(max-width:700px){
+  #home .drub-dunes{height:clamp(72px,12svh,110px)}
+  #home .drub-dunes svg{width:195%;left:-46%}
+}
+@media(max-height:500px){#home .drub-dunes{height:60px}}
