@@ -3,6 +3,7 @@
 <meta charset="utf-8"><script>(()=>{const root=document.documentElement;let played=false;try{played=!!sessionStorage.getItem("drubIntroPlayed");sessionStorage.setItem("drubIntroPlayed","1")}catch(e){}if(played||matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("drub-intro-done");return}root.classList.add("drub-intro-active");setTimeout(()=>{if(root.classList.contains("drub-intro-active")){root.classList.add("drub-intro-done");root.classList.remove("drub-intro-active");setTimeout(()=>document.getElementById("drub-intro")?.remove(),700)}},3600)})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="DRUB bouwt onderscheidende websites voor ondernemers en bedrijven. Van strategie en webdesign tot realisatie en livegang."><title>DRUB | Webdesign en websitebouw</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,60,500&amp;display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/webstudio.css"><link rel="stylesheet" href="css/dirt-inspired.css?v=8"><link rel="stylesheet" href="css/iphone-showcase.css?v=1"><link rel="stylesheet" href="css/drub-core.css?v=1"><link rel="stylesheet" href="css/planet-layout-fix.css?v=1">
 <script src="js/drub-motion.js?v=3" defer></script>
@@ -1426,13 +1427,13 @@ body.showreel-page.webstudio-page .drub-trust-visual p.drub-trust-caption{margin
 body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero{padding:85px 6.8vw!important;align-items:center;min-height:100svh!important}
 #home .drub-quiet-hero .drub-quiet-content{max-width:none;width:100%;margin:0;pointer-events:none}
 #home .drub-quiet-content :is(a,summary,details){pointer-events:auto}
-body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-title{font:500 min(8.15vw,14svh)/.98 "Inter Tight",Arial,sans-serif!important;letter-spacing:-.061em!important;margin:0 0 3.8svh!important;text-shadow:none}
+body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-title{font:600 min(7.85vw,13.7svh)/1.04 "Manrope",Arial,sans-serif!important;letter-spacing:-.058em!important;margin:0 0 3.8svh!important;text-shadow:none}
 #home #drub-home-title .drub-landing-line{white-space:nowrap;overflow:visible;letter-spacing:inherit}
 #home #drub-home-title .drub-landing-second{color:#faf5e8}
-#home #drub-home-title em{font:italic 500 1.16em/.8 "Cormorant Garamond",Georgia,serif;color:#f6d69d;letter-spacing:-.06em}
+#home #drub-home-title em{font:italic 500 1.045em/.88 "Newsreader",Georgia,serif;color:#f6d69d;letter-spacing:-.06em}
 #home #drub-home-title .drub-quiet-wink{font-size:.77em;color:#f6d69d;letter-spacing:-.055em}
-#home .drub-quiet-kicker{font:500 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.16em;margin:0 0 3.3svh;color:#e3ddca}
-#home .drub-hero-concept-intro{font:400 clamp(15px,1.22vw,21px)/1.45 Inter,Arial,sans-serif;letter-spacing:-.025em;color:#eae7dc;max-width:38vw;margin-bottom:3.5svh}
+#home .drub-quiet-kicker{font:600 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.16em;margin:0 0 3.3svh;color:#e3ddca}
+#home .drub-hero-concept-intro{font:500 clamp(15px,1.22vw,21px)/1.45 Manrope,Arial,sans-serif;letter-spacing:-.025em;color:#eae7dc;max-width:38vw;margin-bottom:3.5svh}
 #home .drub-hero-actions{gap:clamp(20px,2.4vw,48px)}
 #home .drub-hero-actions .drub-hero-concept,#home .drub-hero-actions .drub-quiet-projects{display:inline-flex!important;align-items:center!important;gap:20px!important;font:550 14px/1.2 Inter,Arial,sans-serif!important;min-height:54px!important;padding:0 22px!important;border:0!important;border-radius:6px!important;background:#f8f2e4!important;color:#1c2118!important;transition:background .28s,transform .28s!important}
 #home .drub-hero-actions .drub-quiet-projects{padding:0!important;color:#faf6ec!important;background:none!important;gap:10px!important}
@@ -1452,7 +1453,7 @@ body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-t
 #home .drub-quiet-hero :focus-visible{outline:2px solid #ffdc99!important;outline-offset:5px}
 @media(max-aspect-ratio: 1/1),(max-width:700px) and (orientation:portrait){
  body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero{align-items:flex-start;padding:clamp(83px,11svh,134px) 6vw 0!important;min-height:max(100svh,610px)!important}
- body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-title{font-size:min(14.1vw,8.35svh)!important;margin:0 0 2.3svh!important}
+ body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-title{font-size:min(12.85vw,8.1svh)!important;margin:0 0 2.3svh!important}
  #home .drub-quiet-kicker{font-size:9px;letter-spacing:.15em;margin-bottom:2svh}
  #home .drub-hero-concept-intro{font-size:14px;max-width:90%;margin-bottom:2.1svh}
  #home .drub-hero-actions{gap:17px!important}
@@ -1470,7 +1471,7 @@ body.showreel-page.webstudio-page #home .web-hero.drub-quiet-hero h1#drub-home-t
 }
 </style>
 <style>
-body.showreel-page.webstudio-page #home .web-hero h1#drub-home-title em{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;color:#f6d69d!important;letter-spacing:-.055em!important}
+body.showreel-page.webstudio-page #home .web-hero h1#drub-home-title em{font-family:"Newsreader",Georgia,serif!important;font-style:italic!important;font-weight:500!important;color:#f6d69d!important;letter-spacing:-.035em!important}
 @media(max-width:450px){
 #home .drub-hero-actions{flex-wrap:nowrap!important;gap:14px!important}
 #home .drub-hero-actions .drub-hero-concept,#home .drub-hero-actions .drub-quiet-projects{font-size:clamp(11px,3vw,13px)!important;letter-spacing:-.02em!important;white-space:nowrap!important;gap:5px!important}
