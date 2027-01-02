@@ -48,7 +48,7 @@ const PROJECTS = [
  ["luma","Luma","Lichtkunst","Een online expositie waarin licht de weg wijst.","Hoe bekijk je een lichtinstallatie op een scherm? In dit ontwerp krijgt ieder werk de hele ruimte. De naam van de kunstenaar komt pas in beeld als je de muis stilhoudt.","De lichtbanen vormen de basis van de navigatie. Op een telefoon blader je met je duim van installatie naar installatie.","Een lus van glasachtige blauwe en paarse draden"],
  ["puls","Puls","Podium","Een concertagenda die leest als een affiche.","De eerstvolgende show staat levensgroot in beeld. Met één tik wissel je tussen het programma van vanavond en de rest van de maand.","De ritmische strepen komen terug op het digitale ticket. De aanvangstijd en het zaalnummer blijven ook in een donkere foyer goed leesbaar.","Zwarte ritmische golven op vermiljoen"],
  ["seve","Sève","Objectdesign","Een digitale collectie voor een atelier dat met hars werkt.","Het oppervlak van een object verandert met de lichtinval. In dit winkelconcept opent elk ontwerp daarom met een close-up van het materiaal.","Naast de detailfoto staat het object op schaal. Kies een kleur en je ziet meteen hoe het licht door de verschillende lagen valt.","Een sculptuur van doorschijnende groene schijven"]
-].map(([id,title,client,line,body,more,alt],i)=>({id,title,client,line,body,more,year:"Concept",role:"Webdesign",image:"assets/film"+i*2+".webp",second:"assets/film"+(i*2+1)+".webp",imageAlt:title+" — "+alt,secondAlt:alt}))
+].map(([id,title,client,line,body,more,alt],i)=>({id,title,client,line,body,more,year:"Concept",role:"Webdesign",image:"assets/"+id+"-laptop.jpg",second:"assets/film"+(i*2+1)+".webp",imageAlt:"Laptop met het websiteontwerp voor "+title,secondAlt:alt}))
 const SERVICES=[
  {title:"Structuur",word:"PLAN",line:"Welke vraag brengt iemand naar je site?"},
  {title:"Webdesign",word:"VORM",line:"Letter, kleur en beeld geven je merk een eigen stem."},
@@ -1383,6 +1383,13 @@ export default function IridescentPortfolioTemplate({
       const d = n.dataset.drop || "br"
       const st = { kind, key: "", cx: x + r.width / 2, cy: y + r.height / 2, hx: r.width / 2, hy: r.height / 2, u: 1, v: 1, r: Math.min(28, r.width * 0.06), q: [0, 0, 1, 1], pic: n.dataset.pic || "", sx: d[1] === "r" ? 1 : -1, sy: d[0] === "b" ? 1 : -1, room: n.dataset.room ? 1e3 : 8 } as Stop
       if (kind === 1) {
+        // Keep the entire front-facing laptop inside the animated film.
+        if (st.pic.endsWith("-laptop.jpg")) {
+          st.hx = Math.min(st.hx, st.hy * 1.5)
+          st.hy = st.hx / 1.5
+          st.r = Math.min(24, st.hy * .09)
+          return st
+        }
         // a plate that touches the side of the view runs on past it
         if (r.right > o.right - 2) { st.cx += 20; st.hx += 20 }
         if (mode === "stations" && r.bottom > o.bottom - 2) { st.cy += 20; st.hy += 20 }
@@ -2158,6 +2165,15 @@ export default function IridescentPortfolioTemplate({
     <div ref={root} className={"ip " + className} style={{ height }} data-flat={flat ? "" : undefined}>
       <style>{CSS}</style><style>{`
 .ip .ip-s0 .ip-pour{top:var(--nav);bottom:var(--nav)}
+.ip .ip-flat img[src$="-laptop.jpg"]{object-fit:contain;border-radius:0}
+.ip .ip-pj-top{height:calc(var(--nav) + 12px + min(63cqw,76cqh))}
+@container (max-width:760px) and (max-aspect-ratio:1/1){
+ .ip .ip-p2 .ip-pour,.ip .ip-wk-pin .ip-pour{right:var(--g)}
+ .ip .ip-pj-top .ip-pour{left:var(--g);right:var(--g);bottom:0;top:calc(var(--nav) + 12px);height:auto;width:auto}
+ .ip .ip-wk-side{height:calc(var(--nav) + 64cqw)}
+ .ip .ip-pj-next{padding-top:calc(60cqw + 24px)}
+ .ip .ip-pj-next .ip-pour{height:60cqw}
+}
 .ip .dr-next{position:absolute;bottom:4%;left:50%;translate:-50% 0;font:300 35px/1 system-ui;width:54px;height:58px;text-align:center;z-index:3}
 .ip .ip-nav nav{gap:clamp(16px,3vw,48px)}
 .ip .ip-foot ul{flex-wrap:wrap}
