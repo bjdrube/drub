@@ -1,0 +1,101 @@
+html.drub-home-page,html.drub-home-page body.ontwerp{overflow-x:clip!important;scroll-snap-type:none!important;scroll-padding-top:0}
+.ontwerp main{overflow:visible!important}
+.ontwerp main>section{scroll-snap-align:none!important}
+.ontwerp{--breed:min(88vw,1360px);--ruimte:clamp(88px,11vw,185px);--displayfont:"Inter Tight",Inter,Arial,sans-serif}
+.ontwerp :is(.atelier,.apparaten,.maker,.slot){font:400 16px/1.58 Inter,Arial,sans-serif;color:#29271e}
+.ontwerp .kop,.ontwerp .slot button{font:500 clamp(54px,7.3vw,122px)/.94 var(--displayfont);letter-spacing:-.069em;margin:0}
+.ontwerp .kop em,.ontwerp .slot em{font:italic 600 1.08em/.93 var(--drub-serif);letter-spacing:-.055em;color:#884721}
+.ontwerp :is(.introductie,.schermtekst)>p,.ontwerp .gesprek p{max-width:43ch;font-size:clamp(16px,1.34vw,21px);line-height:1.55;letter-spacing:-.025em;margin:0}
+.ontwerp .atelier{padding:var(--ruimte) 0 8vw;background:#f6f1e7}
+.introductie,.schermtekst,.maker,.slot{width:var(--breed);margin:auto}
+.introductie{text-align:center}
+.ontwerp .introductie>p{margin:30px auto 0;color:#605747}
+.proef{width:min(86vw,1270px);margin:38px auto 0;text-align:center}
+.keuze{display:flex;justify-content:center;gap:32px;margin-bottom:32px}
+.keuze button,.slot button{border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.keuze button{font:500 15px/1.3 Inter,sans-serif;padding:12px 0;border-bottom:2px solid transparent;color:#706659}
+.keuze button[aria-pressed=true]{color:#25241d;border-color:currentColor}
+.diepte{perspective:1500px}
+.ontwerpvlak{position:relative;container-type:inline-size;isolation:isolate;aspect-ratio:1.8;text-align:left;background:#e4e6d6;color:#fffcf0;overflow:hidden;transform-origin:50% 50%}
+.ontwerpvlak img,.route img{position:absolute;inset:0;object-fit:cover;height:100%;width:100%;z-index:-1}
+.tuinfoto{filter:brightness(.63)}
+.ontwerpvlak .vormfoto{left:auto;width:52%;clip-path:inset(0 100% 0 0)}
+.ontwerpvlak img,.ontwerpvlak .tuinzin,.ontwerpvlak .tuinkop,.ontwerpvlak .tuinvoet{transition:clip-path .75s cubic-bezier(.76,0,.24,1),color .5s,transform .75s}
+.tuinkop,.tuinvoet{position:absolute;inset:6% 5% auto;display:flex;justify-content:space-between;align-items:center;font:500 1.2cqw/1.2 Inter,sans-serif}
+.tuinkop strong{font:500 3.4cqw/1 var(--drub-serif);letter-spacing:-.05em}
+.tuinvoet{top:auto;bottom:7%}
+.tuinzin{position:absolute;left:5%;top:50%;transform:translateY(-42%)}
+.tuinzin small{font:500 1cqw/1 Inter;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2cqw}
+.tuinzin b{font:500 9.6cqw/.83 var(--drub-serif);letter-spacing:-.05em}
+.tuinfoto{clip-path:inset(0)}
+[data-mode=vorm] .tuinfoto{clip-path:inset(0 0 0 100%)}
+[data-mode=vorm] .vormfoto{clip-path:inset(0)}
+[data-mode=vorm] :is(.tuinkop strong,.tuinzin,.tuinvoet span:first-child){color:#1b3526}
+[data-mode=vorm] .tuinzin b{font:600 6.7cqw/.95 var(--displayfont);letter-spacing:-.075em}
+[data-mode=vorm] .ontwerpvlak i{font-style:normal}
+[data-mode=vorm] .tuinkop strong{font:650 2.6cqw/1 var(--displayfont);letter-spacing:-.06em}
+[data-mode=vorm] :is(.tuinkop,.tuinvoet)>span:last-child{text-shadow:0 1px 5px #000}
+.ontwerp .uitleg{margin:24px auto 0;max-width:60ch;color:#5a5345;font-size:15px;min-height:3.2em}
+.ontwerp .apparaten{background:#121414;color:#faf6ef;padding:var(--ruimte) 0 8vw;text-align:center;overflow:clip}
+.schermtekst,.gesprek{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;text-align:left;align-items:end}
+.ontwerp .schermtekst>p{color:#cbc9c3;margin-bottom:.3em}
+.ontwerp .apparaten em{color:#e2af7f}
+.opstelling{width:min(86vw,1280px);aspect-ratio:1.69;position:relative;margin:7vw auto 5vw;container-type:inline-size}
+.beeldscherm,.telefoon{position:absolute;background:#090a0b;border:2px solid #878786;box-shadow:inset 0 0 0 1px #222,0 1.5vw 3vw #0007;padding:1.1%;border-radius:1.6cqw;left:1%;width:86%;aspect-ratio:1.78;top:0}
+.beeldscherm:before,.beeldscherm:after{content:"";position:absolute;background:#686967;z-index:0;top:100%;left:42%;width:16%;height:17%;clip-path:polygon(15% 0,85% 0,98% 100%,2% 100%)}
+.beeldscherm:after{top:116%;left:33%;width:34%;height:1%;background:#c1c0bd;clip-path:none}
+.telefoon{left:auto;right:2%;top:auto;bottom:0;width:22%;aspect-ratio:.49;padding:.7%;border-radius:3.3cqw;border-color:#aaa}
+.telefoon:after{content:"";position:absolute;top:4%;left:35%;width:30%;height:3.6%;background:black;border-radius:20px}
+.route{position:relative;isolation:isolate;overflow:hidden;text-align:left;height:100%;background:#112843;color:#fff;border-radius:.65cqw;container-type:inline-size}
+.route img{object-position:68% 66%;filter:brightness(.73)}
+.route>div{display:flex;justify-content:space-between;align-items:center;padding:3.6cqw 5cqw;font-size:1.4cqw;background:#102441}
+.route strong{font:800 3.1cqw/1 Inter;letter-spacing:-.065em}
+.route i{font-style:normal;color:#ff8c39}
+.route b{position:absolute;left:5%;bottom:24%;font:700 9cqw/.86 var(--displayfont);letter-spacing:-.07em}
+.route small{position:absolute;left:5%;bottom:8%;font:600 1.45cqw/1 Inter;padding:1.4cqw 2cqw;background:#ff923f;color:#142239}
+.telefoon .route{border-radius:2.55cqw}
+.telefoon .route>div{padding:19cqw 7cqw 6cqw;font-size:6cqw}
+.telefoon .route strong{font-size:8cqw}
+.telefoon img{object-position:71% center}
+.telefoon .route b{left:7%;font-size:20cqw;bottom:21%}
+.telefoon .route small{left:7%;right:7%;bottom:6%;font-size:5.7cqw;padding:5.5cqw;text-align:center}
+.inktlink{font:500 16px/1.3 Inter,sans-serif;display:inline-flex;gap:20px;align-items:center;border-bottom:1px solid currentColor;padding:8px 0;color:inherit}
+.inktlink span,.slot button span{display:inline-block;transition:transform .35s}
+.inktlink:hover span,.slot button:hover span{transform:translate(5px,-5px)}
+.ontwerp .maker{padding:var(--ruimte) 0}
+.ontwerp .maker h2{font-size:clamp(53px,8.5vw,154px)}
+.gesprek{align-items:start;margin-top:6vw;grid-template-columns:1fr .85fr;gap:12%}
+.ontwerp .gesprek>p{font:500 clamp(28px,3.2vw,52px)/1.13 var(--displayfont);letter-spacing:-.045em}
+.ontwerp .gesprek div p{margin-bottom:1.3em;color:#574f43}
+.ontwerp .slot{padding:6vw 0 3vw;border-top:1px solid #bfb29f}
+.ontwerp .slot button{display:flex;align-items:baseline;gap:.2em;width:100%;font-size:min(10vw,148px);white-space:nowrap;letter-spacing:-.073em}
+.slot button span{margin-left:auto;font:400 .82em/1 Inter}
+.slot nav{margin-top:7vw;display:flex;flex-wrap:wrap;gap:18px 32px;font-size:14px}
+.slot nav a:first-child{margin-right:auto}
+.slot nav a:hover{text-decoration:underline}
+@media(max-width:760px){
+.ontwerp .kop,.ontwerp .maker h2{font-size:clamp(38px,9vw,67px)}
+.ontwerp .introductie>p{margin-top:23px}
+.proef{width:90vw;margin-top:22px}
+.keuze{gap:23px;margin-bottom:22px}.keuze button{font-size:14px}
+.ontwerpvlak{aspect-ratio:.8}
+.tuinkop strong{font-size:8cqw}.tuinkop>span,.tuinvoet>span:last-child{display:none}
+.tuinvoet{font-size:3.6cqw}.tuinzin small{font-size:2.5cqw;margin-bottom:4cqw}.tuinzin b{font-size:15cqw}
+[data-mode=vorm] .vormfoto{width:100%;height:45%;top:auto;bottom:0}
+[data-mode=vorm] .tuinzin{transform:translateY(-116%)}
+[data-mode=vorm] .tuinzin b{font-size:11.5cqw}
+[data-mode=vorm] .tuinkop strong{font-size:6cqw}
+[data-mode=vorm] .tuinvoet span:first-child{color:white;background:#193823;padding:3cqw}
+.ontwerp .uitleg{font-size:14px;margin:17px 5% 38px;min-height:4.7em}
+.schermtekst,.gesprek{display:block}
+.ontwerp .schermtekst>p,.ontwerp .gesprek>div{margin-top:25px}
+.opstelling{width:91vw;margin:55px auto 38px;aspect-ratio:1.02}
+.beeldscherm{width:97%;left:0;top:0;border-width:1px}
+.telefoon{width:37%;right:1%;padding:1.15%;border-radius:5.5cqw}
+.telefoon .route{border-radius:4cqw}
+.ontwerp .apparaten{padding-bottom:72px}
+.gesprek{margin-top:40px}
+.ontwerp .slot{padding:45px 0 32px}
+.slot nav{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.ontwerp main :is(.ontwerpvlak *,.inktlink span,.slot button span){transition:none!important}html.drub-home-page{scroll-behavior:auto}}
