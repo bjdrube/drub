@@ -377,3 +377,9 @@ body.drub-studio-home .pc-site-mobile .nd-log-title>p{font-size:4cqw;margin-top:
 .pc-site-mobile .nd-log-services{display:flex;flex-direction:column;padding:4cqw 6cqw;gap:3cqw}
 .pc-site-mobile .nd-log-services>div{padding-left:2cqw;border-width:2px}.pc-site-mobile .nd-log-services small{font-size:2.5cqw}.pc-site-mobile .nd-log-services b{font-size:4.5cqw;margin:1cqw 0}.pc-site-mobile .nd-log-services span{font-size:3.2cqw}
 .pc-site-mobile .nd-log-quote{flex-direction:column;align-items:stretch;padding:4cqw 6cqw;font-size:3.6cqw;text-align:center;gap:2cqw}.pc-site-mobile .nd-log-quote>b{padding:3cqw}
+
+/* Original project mockup icons stay miniature within their preview. */
+.os-work .pc-design-arrow{display:inline-block;width:1em;height:1em;min-width:0;flex:none;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.os-manifest .os-inline-photo:not(.os-inline-leaf) img{object-position:center 7%}
+.os-manifest .os-inline-leaf img{object-position:1% 1%;transform:scale(1.65);transform-origin:top left}
+.os-preview-image{min-height:0;flex:1}
