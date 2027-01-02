@@ -1056,7 +1056,7 @@ function About({ kit, about }: { kit: Kit; about: IridescentFact[] }) {
             <div className="ip-copy">
               <div className="ip-ab-in">
                 <Big as={i ? "h2" : "h1"} focus={!i} text={a.title} />
-                <div data-m="1"><p className="ip-say">{a.line}</p>{i === about.length - 1 ? <To kit={kit} to="contact" className="ip-go"><span className="ip-t">Mail de studio</span></To> : null}</div>
+                <div data-m="1"><p className="ip-say">{a.line}</p>{about === PRICES && i === 0 ? <a href="/plans-and-pricing/" className="ip-go"><span className="ip-t">Bekijk het prijsontwerp ↗</span></a> : null}{i === about.length - 1 ? <To kit={kit} to="contact" className="ip-go"><span className="ip-t">Mail de studio</span></To> : null}</div>
               </div>
               {i === about.length - 1 ? <Foot kit={kit} /> : null}
             </div>
