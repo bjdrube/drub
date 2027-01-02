@@ -1,0 +1,213 @@
+/* DRUB — Overstory-inspired visual system. Local artwork, existing DRUB content and interactions. */
+body.drub-overstory.webstudio-page {
+  --drub-ink:#28271e; --drub-paper:#f6f1e7; --drub-warm:#e7d8bd;
+  --drub-amber:#9a582b; --drub-dark:#34281f; --drub-muted:#756854;
+  --drub-primary:#edc58e; --drub-primary-hover:#f8dfb5; --drub-primary-ink:#342218;
+  --drub-serif:"Cormorant Garamond",Georgia,serif;
+  --drub-canopy:url("../assets/drub-canopy.webp"); 
+  background:var(--drub-paper)!important; color:var(--drub-ink);
+  --drub-header-button-height:46px; --drub-header-button-top:20px;
+}
+body.drub-overstory.webstudio-page .showreel-logo {
+  color:var(--drub-ink)!important; mix-blend-mode:normal!important; background:var(--drub-paper)!important;
+  padding:9px 13px!important; border:1px solid #34281f26; border-radius:99px;
+  left:5vw!important; top:var(--drub-header-button-top)!important; transform:none!important;
+  font-size:clamp(20px,2.1vw,30px)!important; line-height:1!important; z-index:1003;
+}
+body.drub-overstory.webstudio-page :is(.drub-top-contact,.drub-menu summary) {
+  border-radius:99px!important; mix-blend-mode:normal!important; animation:none!important;
+  background:var(--drub-paper)!important; color:var(--drub-ink)!important;
+  border:1px solid #34281f33!important; box-shadow:0 3px 20px #2820180f!important;
+  font-size:11px!important; letter-spacing:0!important; text-transform:none!important;
+}
+body.drub-overstory.webstudio-page .drub-top-contact {
+  background:var(--drub-dark)!important;color:var(--drub-paper)!important;
+  border-color:var(--drub-dark)!important; min-width:0;
+}
+body.drub-overstory.webstudio-page .drub-top-contact>span {background:#edc58e!important;color:var(--drub-dark)!important;border-color:transparent!important}
+body.drub-overstory.webstudio-page .drub-top-contact:hover {background:#694326!important;border-color:#694326!important}
+body.drub-overstory.webstudio-page .drub-menu[open] summary {background:var(--drub-dark)!important;color:var(--drub-paper)!important}
+body.drub-overstory.webstudio-page .drub-menu-panel {background:var(--drub-paper)!important;border:1px solid #352b222b!important;border-radius:20px!important;color:var(--drub-ink)!important;box-shadow:0 16px 55px #2b21182b!important}
+body.drub-overstory.webstudio-page .drub-menu-panel a {color:var(--drub-ink)!important;border-radius:8px!important}
+body.drub-overstory.webstudio-page .drub-menu-panel a:is(:hover,:focus-visible) {background:#eadbc3!important;color:var(--drub-ink)!important}
+body.drub-overstory.webstudio-page .drub-menu-panel a span {color:var(--drub-amber)!important}
+/* Look upwards into the canopy; the existing logo loader and title reveal stay intact. */
+.drub-overstory .drub-canopy-rise {position:relative;background:var(--drub-paper);height:100svh}
+.drub-overstory .drub-canopy-rise.is-canopy-motion {height:155svh}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero {
+  position:sticky!important;top:0;display:grid;place-items:center;justify-content:center;text-align:center;
+  height:100svh!important;min-height:100svh!important;background:#d7e5e9!important;
+  color:var(--drub-ink)!important;padding:95px 5vw 90px!important;isolation:isolate;
+}
+.drub-overstory .drub-canopy-art {
+  position:absolute;z-index:-1;left:50%;top:50%;width:100%;height:100%;
+  background:var(--drub-canopy) center center/cover no-repeat;
+  transform:translate(calc(-50% + var(--canopy-x,0px)),calc(-50% + var(--canopy-y,0px))) rotate(var(--canopy-angle,0deg)) scale(var(--canopy-scale,1.04));
+  transform-origin:center;will-change:transform;pointer-events:none;
+}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero::before {
+  background:radial-gradient(ellipse at center,#f8f3e8bb 0%,#f8f3e853 38%, transparent 68%)!important;
+  z-index:0!important;
+}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero::after {
+  content:""!important;display:block!important;position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,transparent 35%,#f6f1e7 100%);
+  opacity:var(--canopy-mist,0);
+}
+.drub-overstory .drub-quiet-content {max-width:1000px;text-align:center;opacity:var(--canopy-copy,1);transform:translateY(var(--canopy-copy-y,0px));will-change:opacity,transform}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title {
+  color:#26271f!important;text-shadow:0 1px 18px #f8f5e89c!important;
+  font:500 clamp(43px,7.8vw,114px)/.86 "Inter Tight",Inter,Arial,sans-serif!important;
+  letter-spacing:-.072em!important;margin:0 auto 34px!important;text-align:center;
+}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title span {color:inherit!important}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title .drub-landing-second {
+  font-family:var(--drub-serif)!important;font-size:1.13em;font-weight:600;letter-spacing:-.055em;font-style:italic; color:#724420!important;
+}
+.drub-overstory #drub-home-title .drub-quiet-wink {font:500 .52em/1 Inter,sans-serif;vertical-align:middle;letter-spacing:-.07em}
+body.drub-overstory.showreel-page.webstudio-page .drub-quiet-hero .drub-quiet-kicker {
+  justify-content:center;color:#362c23!important;letter-spacing:.11em;font-size:11px;margin:0 0 23px
+}
+.drub-overstory .drub-quiet-kicker::before {display:none!important}
+body.drub-overstory.showreel-page.webstudio-page .drub-quiet-hero .drub-quiet-projects {
+  background:#34281f!important;border-color:#34281f!important;color:#fffaf0!important;min-height:54px;padding:0 19px 0 24px;
+  box-shadow:0 8px 28px #34281f30;border-radius:99px!important;
+}
+body.drub-overstory.showreel-page.webstudio-page .drub-quiet-hero .drub-quiet-projects:hover {background:#78502f!important;border-color:#78502f!important}
+body.drub-overstory.showreel-page.webstudio-page .drub-quiet-hero .drub-quiet-scroll {background:#f6f1e7!important;color:#34281f!important;border-color:#34281f40!important;z-index:4}
+#drub-intro {background:#34281f!important;color:#f6f1e7!important}
+.drub-overstory .drub-shutter-slice {color:#edc58e!important}
+@media (orientation:portrait) {
+  .drub-overstory .drub-canopy-art {width:100svh;height:100vw;--canopy-angle:90deg}
+}
+@media(max-width:700px) {
+  body.drub-overstory.webstudio-page {--drub-header-button-top:14px;--drub-header-button-height:41px;--drub-header-button-gap:7px;--drub-menu-button-width:71px}
+  body.drub-overstory.webstudio-page .showreel-logo {font-size:21px!important;padding:9px 9px!important}
+  body.drub-overstory.webstudio-page .drub-top-contact {font-size:10px!important;padding:7px 9px!important;gap:6px}
+  body.drub-overstory.webstudio-page .drub-menu summary {font-size:10px!important;padding-inline:11px!important}
+  body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero h1#drub-home-title {font-size:clamp(40px,10.3vw,75px)!important;line-height:.96!important;margin-bottom:26px!important}
+  body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero .drub-quiet-kicker {font-size:10px}
+  .drub-overstory .drub-canopy-rise.is-canopy-motion {height:140svh}
+}
+@media (max-width:350px) {body.drub-overstory.webstudio-page .showreel-logo{font-size:18px!important;padding:10px 7px!important}body.drub-overstory.webstudio-page .drub-top-contact {font-size:9px!important}}
+/* The existing scroll-led product sequence becomes an autumn, paper-toned chapter. */
+body.drub-overstory.showreel-page.webstudio-page #volgende-sectie.drub-iphone-cinema {background:var(--drub-paper)!important;color:var(--drub-ink)!important}
+.drub-overstory .drub-cinema-stage {background:radial-gradient(ellipse at 50% 35%,#fffaf1 0%,#f3e9d8 55%,#e1c8a9 100%)!important}
+.drub-overstory .drub-cinema-glow {background:radial-gradient(ellipse at 50% 47%,#fff8eeb0,transparent 46%)!important}
+body.drub-overstory.showreel-page.webstudio-page :is(.drub-cinema-title h2,.drub-laptop-heading h3,.drub-search-message h3,.drub-compare-header h2) {color:var(--drub-ink)!important}
+body.drub-overstory.showreel-page.webstudio-page :is(.drub-cinema-title h2 em,.drub-compare-header h2 em) {color:var(--drub-amber)!important;font-family:var(--drub-serif)!important;font-style:italic!important;font-weight:600!important;letter-spacing:-.06em!important}
+body.drub-overstory.showreel-page.webstudio-page :is(.drub-cinema-title>p,.drub-laptop-fact p,.drub-cinema-mobile-fact p,.drub-search-message p,.drub-compare-header p,.drub-compare-controls label,.drub-compare-card-caption,.drub-compare-range-row>span) {color:#4e4131!important}
+body.drub-overstory.showreel-page.webstudio-page :is(.drub-laptop-fact strong,.drub-cinema-mobile-fact strong,.drub-search-stat) {color:#9a582b!important}
+body.drub-overstory.showreel-page.webstudio-page :is(.drub-laptop-fact small,.drub-cinema-mobile-fact small,.drub-search-message>small,.drub-search-example-note,.drub-compare-note,.drub-compare-controls output,.drub-compare-card-caption small) {color:#695a48!important}
+.drub-overstory .drub-cinema-sources {background:#e8d7bd!important;color:#5a4935!important}
+.drub-overstory .drub-cinema-sources a {color:#654022!important}
+.drub-overstory :is(.drub-phone-hero,.drub-laptop-hero) {background:linear-gradient(0deg,#f8f0df38,#f8f0df80),var(--drub-canopy) center/cover!important;color:#30251a!important}
+.drub-overstory :is(.drub-phone-hero h3,.drub-laptop-hero>strong) {color:#30251a!important;text-shadow:0 1px 12px #fff9}
+.drub-overstory :is(.drub-phone-hero h3 em,.drub-laptop-hero>strong em) {color:#864c24!important;font-family:var(--drub-serif)!important;font-style:italic!important}
+.drub-overstory .drub-phone-cta {border-color:#34281f!important;background:#34281f!important;color:#fffaf0!important}
+.drub-overstory .drub-compare-range-row input::-webkit-slider-runnable-track {background:linear-gradient(90deg,#c8af8f,#9a582b)}
+.drub-overstory .drub-compare-range-row input::-moz-range-track {background:linear-gradient(90deg,#c8af8f,#9a582b)}
+.drub-overstory .drub-compare-range-row input::-webkit-slider-thumb {background:#f6f1e7;border-color:#9a582b}
+.drub-overstory .drub-compare-range-row input::-moz-range-thumb {background:#f6f1e7;border-color:#9a582b}
+body.drub-overstory.showreel-page.webstudio-page .drub-cinema-contact {background:linear-gradient(90deg,#302217c9,#30221799),var(--drub-canopy) center/cover!important;color:#fff8eb!important}
+.drub-overstory .drub-cinema-contact h3 em {font-family:var(--drub-serif)!important;font-style:italic!important;font-weight:600!important;color:#edc58e!important}
+/* Project showcases retain their distinct concept palettes. */
+body.drub-overstory.projects-page .project-main {background:var(--drub-paper)!important}
+body.drub-overstory.projects-page .pc-intro {background:linear-gradient(0deg,#45302285,#f6f1e74d 72%),var(--drub-canopy) center/cover!important;color:var(--drub-ink)!important;isolation:isolate}
+body.drub-overstory.projects-page .pc-intro::after {background:radial-gradient(ellipse at center,#f8f3e8be,transparent 72%)!important;mask-image:none!important;z-index:-1}
+body.drub-overstory.projects-page .pc-intro h1 {color:#29271d!important;letter-spacing:-.07em!important;font-size:clamp(50px,8.5vw,120px)!important;text-shadow:0 1px 12px #ffffff5e}
+body.drub-overstory.projects-page .pc-intro h1 em {font-family:var(--drub-serif)!important;font-size:1.09em;font-weight:600!important;font-style:italic!important;color:#794520!important;letter-spacing:-.06em}
+body.drub-overstory.projects-page .pc-intro :is(.pc-kicker,.pc-intro-inner>p:not(.pc-kicker)) {color:#332a21!important}
+body.drub-overstory.projects-page .pc-index a {background:#f6f1e7e8!important;border-color:#34281f35!important;color:#36281d!important}
+body.drub-overstory.projects-page .pc-index a:hover {background:#34281f!important;color:#fffaf0!important}
+body.drub-overstory.projects-page .pc-scroll {background:#f6f1e7!important;border-color:#34281f60!important;color:#34281f!important}
+body.drub-overstory.projects-page #creator.pc-scene {--previous:#c6a783}
+body.drub-overstory.projects-page .pc-copy h2 {font-family:var(--drub-serif)!important;font-weight:600!important;letter-spacing:-.045em!important}
+body.drub-overstory.projects-page .pc-open {border-radius:99px!important}
+body.drub-overstory.projects-page .pc-note {background:var(--drub-paper)!important;color:var(--drub-ink)!important}
+body.drub-overstory.projects-page .pc-dialog {background:var(--drub-paper)!important;color:var(--drub-ink)!important;border-radius:20px!important}
+/* Pricing: natural paper, ink, and amber. No changes to the prices or billing controls. */
+body.drub-overstory.pricing-page .drub-pricing {--paper:var(--drub-paper);--ink:var(--drub-ink);color:var(--drub-ink)!important;background:var(--drub-paper)!important}
+body.drub-overstory.pricing-page .drub-pricing .price-hero {background:radial-gradient(ellipse at 86% 12%,#eacda8 0%,transparent 55%),var(--drub-paper)!important}
+body.drub-overstory.pricing-page .drub-pricing :is(h1,h2) {color:var(--drub-ink)}
+body.drub-overstory.pricing-page .drub-pricing :is(h1,h2) em {font-family:var(--drub-serif)!important;font-style:italic!important;font-weight:600!important;letter-spacing:-.05em!important;color:var(--drub-amber)!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-lead,.price-kicker,.price-anchor,.price-journey-hint,.price-journey-description>span) {color:#695741!important}
+body.drub-overstory.pricing-page .drub-pricing .price-card {background:#3a2a20!important;border-color:#785039!important;color:#fff4e5;box-shadow:0 16px 38px #68472e24!important}
+body.drub-overstory.pricing-page .drub-pricing .price-payment-options {background:#2b211b!important;border-color:#70563c!important}
+body.drub-overstory.pricing-page .drub-pricing .price-payment-options input:checked+.price-payment-choice {background:#f1d4ae!important;border-color:#f1d4ae!important;color:#34281f!important}
+body.drub-overstory.pricing-page .drub-pricing .price-payment-options input:checked+.price-payment-choice small {color:#634c37!important}
+body.drub-overstory.pricing-page .drub-pricing .price-payment-options input:not(:checked)+.price-payment-choice:hover {background:#593b28!important}
+body.drub-overstory.pricing-page .drub-pricing .price-card :is(.price-renewal strong,.price-pay-on-delivery) {color:#f3cfa0!important}
+body.drub-overstory.pricing-page .drub-pricing .price-card :is(.price-card-note,.price-tax,.price-terms small,.price-renewal p,.price-renewal small,.price-renewal strong span,.price-payment-choice small,.price-amount>span,.price-amount>span>span,.price-payment-switch legend) {color:#e1cbb4!important}
+body.drub-overstory.pricing-page .drub-pricing .price-payment-options input:checked+.price-payment-choice small {color:#634c37!important}
+body.drub-overstory.pricing-page .drub-pricing .price-card :is(.price-terms,.price-renewal) {border-color:#8f7057!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-button,.price-card .price-button) {border-radius:99px!important;background:#edc58e!important;color:#34281f!important;border-color:#edc58e!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-button,.price-card .price-button):hover {background:#f9e3bd!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-journey-description strong,.price-journey-heading h2) {color:#34281f!important}
+body.drub-overstory.pricing-page .drub-pricing .price-journey-node {background:#f6f1e7!important;border-color:#c5a67d!important;color:#81522c!important}
+body.drub-overstory.pricing-page .drub-pricing .price-journey-steps li.is-current .price-journey-node {background:#8c562d!important;color:#fffaf0!important;border-color:#8c562d!important}
+body.drub-overstory.pricing-page .drub-pricing .price-journey-progress::after {background:#a36a37!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-journey-detail,.price-journey-detail:after) {background:#3a2a20!important;border-color:#8f7057!important}
+body.drub-overstory.pricing-page .drub-pricing .price-scope {background:#3a2a20!important;color:#f6f1e7!important}
+body.drub-overstory.pricing-page .drub-pricing .price-scope :is(h2,.price-heading>p,.price-kicker) {color:#f6f1e7!important}
+body.drub-overstory.pricing-page .drub-pricing .price-scope h2 em {color:#edc58e!important}
+body.drub-overstory.pricing-page .drub-pricing .price-scope-card:not(.extra) {background:#f7ecdb!important;color:#34281f!important;border-color:#f7ecdb!important}
+body.drub-overstory.pricing-page .drub-pricing .price-scope-card.extra {background:#4b3628!important;border-color:#8f7057!important;color:#f6f1e7!important}
+body.drub-overstory.pricing-page .drub-pricing .price-light {background:var(--drub-paper)!important}
+body.drub-overstory.pricing-page .drub-pricing .price-conditions {background:#eee3d2!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-change-card,.price-fact) {background:#fffaf1!important;border-color:#d5c4ac!important;color:var(--drub-ink)!important}
+body.drub-overstory.pricing-page .drub-pricing .price-change-card:first-child {background:#e8d8bd!important}
+body.drub-overstory.pricing-page .drub-pricing .price-terms-options {background:#e5d3b8!important;border-color:#d2b48f!important}
+body.drub-overstory.pricing-page .drub-pricing .price-terms-options input:checked+span {background:#34281f!important}
+body.drub-overstory.pricing-page .drub-pricing :is(.price-faq-group,.price-faq-group h4,.price-terms-overview,.price-journey) {border-color:#cdbb9e!important}
+body.drub-overstory.pricing-page .drub-pricing .price-end {background:linear-gradient(90deg,#34281fdf,#34281fa3),var(--drub-canopy) center/cover!important;color:#fff7e6!important}
+body.drub-overstory.pricing-page .drub-pricing .price-end h2 {color:#fff7e6!important}
+body.drub-overstory.pricing-page .drub-pricing .price-end h2 em {color:#edc58e!important}
+/* The founder stays the focal point; warm paper and forest-shadow details. */
+body.drub-overstory.about-page.webstudio-page .drub-personal-hero {background:radial-gradient(ellipse at 50% 58%,#e5ccaa 0%,#f6f1e7 65%)!important;color:var(--drub-ink)!important}
+body.drub-overstory.about-page.webstudio-page .drub-personal-intro {mix-blend-mode:normal!important}
+body.drub-overstory.about-page.webstudio-page .drub-personal-intro h1 {color:var(--drub-ink)!important}
+body.drub-overstory.about-page.webstudio-page .drub-personal-intro h1 em {color:var(--drub-amber)!important;font-family:var(--drub-serif)!important;font-weight:600!important;font-style:italic!important}
+body.drub-overstory.about-page.webstudio-page .drub-personal-intro .web-kicker {color:#76614a!important}
+.drub-overstory .drub-portrait-halo {background:radial-gradient(circle,#f0d7b6,#d5b68f 70%,#e5cbaa)!important;border-color:#c09f72!important}
+.drub-overstory .drub-portrait-halo::after {border-color:#c09f7240}
+.drub-overstory .drub-speech-card,.drub-overstory .drub-speech-card::before {background:#fffaf1!important;border-color:#d0ba9a!important}
+.drub-overstory .drub-speech-card h2,.drub-overstory .drub-founder-identity strong {color:#34281f!important}
+.drub-overstory .drub-speech-card p,.drub-overstory .drub-founder-identity p,.drub-overstory .drub-founder-location,.drub-overstory .drub-story-indicator {color:#64543c!important}
+.drub-overstory .drub-story-control {border-color:#bca07c!important;color:#34281f!important}
+.drub-overstory .drub-story-control:hover {background:#34281f!important;color:#fffaf1!important}
+body.drub-overstory.webstudio-page .web-cta {background:linear-gradient(90deg,#34281fd9,#34281fa6),var(--drub-canopy) center/cover!important;color:#fff7e6!important}
+body.drub-overstory.webstudio-page .web-cta :is(h2,p) {color:#fff7e6!important}
+body.drub-overstory.webstudio-page .web-cta h2 em {font-family:var(--drub-serif)!important;font-style:italic!important;font-weight:600!important;color:#edc58e!important}
+body.drub-overstory.webstudio-page .web-cta .web-button {background:#edc58e!important;border-color:#edc58e!important;color:#34281f!important;animation:none;border-radius:99px!important}
+body.drub-overstory.webstudio-page .web-cta .web-button span {color:inherit!important}
+/* Contact dialog (including the progressively enhanced contact panel). */
+body.drub-overstory.webstudio-page .drub-contact-backdrop {background:#2b2017b8!important}
+body.drub-overstory.webstudio-page .drub-contact-panel {--contact-ink:#34281f;--contact-paper:#faf3e6;--contact-sage:#e9d1ae;background:#faf3e6!important;color:#34281f!important;border-color:#d0b894!important;border-radius:24px!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-visual {background:linear-gradient(120deg,#38261edc,#38261e90),var(--drub-canopy) center/cover!important}
+body.drub-overstory.webstudio-page .drub-contact-panel h2 em {font-family:var(--drub-serif)!important;font-style:italic!important;font-weight:600!important;color:#9a582b!important;letter-spacing:-.04em!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-visual h2 em {color:#edc58e!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-close {background:#f6f1e7!important;color:#34281f!important;border-color:#b89974!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-option:not(.drub-contact-whatsapp):hover {background:#e8d8bd!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-phone {background:#f0e1ca!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-whatsapp,body.drub-overstory.webstudio-page .drub-contact-callback-link {background:#80502d!important;border-color:#80502d!important;color:#fffaf1!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-whatsapp:hover {background:#633c23!important}
+body.drub-overstory.webstudio-page .drub-contact-panel .drub-contact-whatsapp small {color:#f3e5d1!important}
+body.drub-overstory.webstudio-page .web-footer {background:#30251e!important;color:#f6f1e7!important;border-color:transparent!important}
+body.drub-overstory.webstudio-page .web-footer :is(.wordmark,.footer-drub-logo) {color:#f6f1e7!important}
+body.drub-overstory.webstudio-page .web-footer :is(.web-footer-line,.web-footer-social>span) {color:#d8bfa1!important;border-color:#d8bfa13b!important}
+body.drub-overstory.webstudio-page .web-footer .web-social-button {background:transparent!important;border:1px solid #d8bfa16b!important;color:#f6f1e7!important;border-radius:99px!important;animation:none!important}
+body.drub-overstory.webstudio-page .web-footer .web-social-button:hover {background:#f6f1e7!important;color:#34281f!important}
+body.drub-overstory.webstudio-page :focus-visible {outline-color:#a66a36!important}
+@media (prefers-reduced-motion:reduce) {
+  .drub-overstory .drub-canopy-rise,.drub-overstory .drub-canopy-rise.is-canopy-motion {height:100svh}
+  .drub-overstory .drub-canopy-art,.drub-overstory .drub-quiet-content {will-change:auto}
+  .drub-overstory .drub-quiet-content {opacity:1!important;transform:none!important}
+}
+/* Final tonal details. */
+body.drub-overstory.pricing-page .drub-pricing .price-end p {color:#ebdac4!important}
+body.drub-overstory.pricing-page .drub-pricing .price-contour {background:#3a2a20!important}
+body.drub-overstory.pricing-page .drub-pricing .price-contour::before {background:#c9a67e!important}
+.drub-overstory .drub-daynight-sky {background:linear-gradient(90deg,#37261ad1,#593c2455),radial-gradient(ellipse at 80% 16%,#edcb89,#aa7047 34%,#54402f 75%)!important}
+.drub-overstory .drub-daynight-horizon {background:linear-gradient(to bottom,transparent,#34281f9c 75%,#34281f),var(--drub-canopy) center/cover!important}
+.drub-overstory .drub-daynight-message h3 em {font-family:var(--drub-serif)!important;font-style:italic!important;color:#edc58e!important}
