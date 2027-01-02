@@ -211,3 +211,16 @@ body.drub-overstory.pricing-page .drub-pricing .price-contour::before {backgroun
 .drub-overstory .drub-daynight-sky {background:linear-gradient(90deg,#37261ad1,#593c2455),radial-gradient(ellipse at 80% 16%,#edcb89,#aa7047 34%,#54402f 75%)!important}
 .drub-overstory .drub-daynight-horizon {background:linear-gradient(to bottom,transparent,#34281f9c 75%,#34281f),var(--drub-canopy) center/cover!important}
 .drub-overstory .drub-daynight-message h3 em {font-family:var(--drub-serif)!important;font-style:italic!important;color:#edc58e!important}
+/* Final integration overrides: remove inherited two-column and blend modes. */
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero {
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero .drub-quiet-content {grid-column:1/-1;justify-self:center;width:100%;margin-inline:auto}
+body.drub-overstory.showreel-page.webstudio-page .web-hero.drub-quiet-hero::after {width:auto!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;transform:none!important;mask-image:none!important;animation:none!important}
+body.drub-overstory.webstudio-page .showreel-logo {-webkit-text-fill-color:var(--drub-ink)!important;text-shadow:none!important}
+body.drub-overstory.webstudio-page .drub-menu,
+body.drub-overstory.webstudio-page .drub-menu:not([open]):not(:hover):not(:focus-within) {mix-blend-mode:normal!important;isolation:isolate!important;color:var(--drub-ink)!important}
+body.drub-overstory.webstudio-page .drub-top-contact:not(:hover):not(:focus-visible):not(:active),
+body.drub-overstory.showreel-page.webstudio-page .drub-top-contact {background:#34281f!important;border-color:#34281f!important;color:#fffaf0!important}
+body.drub-overstory.webstudio-page .drub-menu:not([open]) summary {background:#f6f1e7!important;color:#34281f!important;border-color:#34281f33!important}
+body.drub-overstory.webstudio-page .drub-menu:is(:hover,[open],:focus-within) summary {background:#34281f!important;color:#fffaf0!important;border-color:#34281f!important}
